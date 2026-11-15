@@ -1,0 +1,144 @@
+# Prior work
+
+A Claude instance searched the web once for each finding in this repository. Everything
+here was read through an automated page reader, which can misreport. The first section
+lists what I went back and read again myself; the second lists leads from that search
+that I did not re-check. Verify anything before citing it.
+
+## Read twice
+
+**Langton's Ant Project**, <https://langtonsant.es/>.
+A volunteer computing project cataloguing highways of multi-colour ants. Its home page
+reports more than 370 million rules tested, more than 43 million forming highways, and
+over 875,000 distinct highway types, each rule run for at least 10⁸ iterations. It
+classifies highways by period, drift and winding. This dwarfs the census here.
+
+**CrazyDubya/projects, `langtons_highway`**, pull request 19, merged 22 September 2026,
+<https://github.com/CrazyDubya/projects/pull/19>.
+All 4,095 rules of length 1 to 12 starting with R, 2×10⁷ steps each: 468 certified
+highways, 3,365 with none within budget, 250 that grew off the grid, 12 proved periodic;
+135 distinct periods, the longest 1,968; drifts "usually diagonal but not always". Its
+[README](https://raw.githubusercontent.com/CrazyDubya/projects/main/langtons_highway/README.md)
+says period 18 is shared by 128 rules. The pull request says it was generated with
+Claude Code. Its rule set includes repeated and single-letter strings, which this census
+leaves out; at the same budget of 2×10⁷ steps this census has 503 highways among 4,015
+rules.
+
+**timClicks/turmite-autoresearch**, <https://github.com/timClicks/turmite-autoresearch>.
+The README says AI agents wrote most of the code, analyses, notes and draft paper under
+the author's direction. Its notes report 555 confirmed primitive highways with 171
+distinct periods at a 10⁸-step budget and say 95.7% of them are diagonal. They list 560
+primitive rules of length 5 to 12 in a "log" class, 556 of them "tethered", describe
+the occupancy of the bound state as exponential, and record the explanation and the
+fitted constants as open. They also report highways first appearing between 10⁹ and
+10¹⁰ steps (for example `RRRLR` near 8.8×10⁹ with period 332), and that 22 of 38 such
+late detections were artefacts of a finite board.
+
+How this census compares: 556 highways with onset before 10⁸ steps (571 by 2×10⁸), 180
+distinct periods, 25 of 571 not diagonal, 558 ants within 128 cells of home. The three
+censuses differ in rule set, budget and detection rule, so only rough agreement is
+expected, and it is there.
+
+**Gajardo, Lutfalla and Rao, "Ants on the highway"**, <https://arxiv.org/abs/2409.10124>.
+Theorem 1: for k > 1 the ant L²ᵏR has a "fundamental" highway of period 16k + 2 with
+drift (±1, ±1) and a "harmonic" highway of period 32k + 4 with drift (±2, ±2). Remark 3
+states that L²ᵏ⁺¹R has a highway of period 32k + 20 by the same method. Remark 2 notes
+that LLR has only the period-18 highway. The paper reports that LLRL reaches its highway
+after 256,100 steps from the blank grid (this census: `RRLR`, onset 256,241, period 384)
+and that LLRLRL shows none after 10¹⁰ steps. All highways it describes are diagonal. It
+gives no growth rates.
+
+**Gale, Propp, Sutherland and Troubetzkoy, "Further Travels with My Ant"** (1995),
+<https://arxiv.org/abs/math/9501233>.
+For a rule string that, read cyclically, consists of runs of even length, the ant
+returns to its starting cell infinitely often and the configuration is bilaterally
+symmetric each time. The written proof covers strings beginning with an even run of L's
+and says the other case is similar. The paper also states the theorem (credited to
+Bunimovich and Troubetzkoy) that an ant's track is always unbounded.
+
+**Lutfalla, "Sideways on the highways"** (2025), <https://arxiv.org/abs/2505.05426>.
+For the ants LLRRRL and LLRLRLL, started from prepared finite patterns rather than the
+blank grid, it exhibits diagonal highways, non-diagonal highways and other growing
+structures, as a limit on generalising the highway conjecture. From the blank grid the
+mirror images of those two ants do this in the census here: `RRLLLR` builds a diagonal
+highway of period 896 after 64,416,371 steps, and `RRLRLRR` builds a wedge.
+
+**Prokof'ev and Svistunov, "Worm algorithms for classical statistical models"** (2001),
+<https://arxiv.org/abs/cond-mat/0103146>.
+Monte Carlo sampling of high-temperature expansions by moving the end points of an open
+path. Collevecchio, Garoni, Hyndman and Tokarev, "The worm algorithm for the Ising model
+is rapidly mixing" (2014), <https://arxiv.org/abs/1409.4484>, state the stationary law
+(weight x^|A| with x = tanh β on bond sets with zero or two odd vertices) and the
+expression of the two-point function in terms of it. The randomised gate walk in
+[`derivation.md`](derivation.md) is an algorithm of this kind. Three searches for a link
+between Langton-type ants and the Ising model, or for a deterministic worm algorithm,
+found nothing.
+
+**Beffara and Duminil-Copin, "The self-dual point of the two-dimensional random-cluster
+model is critical for q ≥ 1"** (2010), <https://arxiv.org/abs/1006.5073>.
+Proves that the critical point of the q-state Potts model on the square lattice is the
+self-dual one, β_c = log(1 + √q), and that correlations decay exponentially below it.
+For q = 4 that is e^K − 1 = 2, the value used in [`derivation.md`](derivation.md).
+
+**Delfino and Grinza, "Universal ratios along a line of critical points. The
+Ashkin–Teller model"** (2003), <https://arxiv.org/abs/hep-th/0309129>.
+Its second section describes the Ashkin–Teller model as two Ising models coupled by a
+four-spin interaction, with the four-state Potts model on the line where the two- and
+four-spin couplings are equal, and its introduction says the model is not solved on the
+lattice away from criticality. (Authors and title checked on the abstract page; the
+statements are from the search engine's extract of the paper.)
+
+**heimskr/langton**, <https://github.com/heimskr/langton>.
+The README says of RLR: "I've computed 20 trillion steps so far and there's still no
+highway." No date or convention is given.
+
+**Wikipedia, "Langton's ant"**, <https://en.wikipedia.org/wiki/Langton%27s_ant>.
+Lists RLR as growing chaotically, with no highway known.
+
+## Leads not re-checked
+
+- A draft manuscript in turmite-autoresearch claims that most chaotic non-highway rules
+  grow in width like t^(1/3). The theory instance here independently saw exponents near
+  0.33 for sub-threshold rules.
+- Bou-Rabee and Peres (2026), <https://arxiv.org/abs/2608.23545>, are reported to prove a
+  radius of order t^(1/3) for rotor walks on Z² with random initial arrows.
+- A one-dimensional relative: Bunimovich's "walks in rigid environments", where a
+  scatterer flips after r visits. A 2003 thesis by Khlabystova is reported to find a
+  logarithmically growing second moment for even r.
+  <https://harrell.math.gatech.edu/GP/Dissert/KhlabystovaS03.pdf>
+- Etse (MFCS 2026) is reported to prove that the two-colour ant leaves any d-cell domain
+  within 2^d steps, which bounds growth below by a logarithm for that ant.
+- Tim Hutton's turmite-trajectories repository is reported to show LLRR after 10⁹ steps
+  and relate its outline to a nephroid. <https://github.com/timhutton/turmite-trajectories>
+- Dean Hickerson's 2009 post to the Golly mailing list is reported to describe long
+  rules run to 3×10¹² steps. <https://sourceforge.net/p/golly/mailman/message/23800641/>
+- Lutfalla's note on LLLR gives 105 steps before the period-52 highway, and Ian
+  Stewart's 1997 lecture gives 150 steps for LLR; this census has 79 and 39. The
+  definitions of "start" presumably differ.
+
+- The phase diagram of the symmetric Ashkin–Teller model beyond its Potts point, where
+  the rules with two coupled parities sit. Huang, Deng, Jacobsen and Salas, "The
+  Hintermann–Merlini–Baxter–Wu and the infinite-coupling-limit Ashkin–Teller models"
+  (2012), <https://arxiv.org/abs/1210.2537>, say (per the page reader, which covered
+  most but not all of the paper) that the self-dual curve is critical only up to the
+  Potts point, and that two critical curves leave that point, generally believed to be
+  of Ising type, whose exact location is open. That between them the product of the two
+  spins is ordered while each spin is not is the mathematical referee's reading, which
+  the reader also offered as an inference and not as a statement of the paper.
+- Rakala, Damle and Dhar, "Statistical properties of worm algorithms for two dimensional
+  frustrated Ising models", <https://arxiv.org/abs/1812.11861>, treat the head of a worm
+  at a critical point as a walker in a logarithmic potential and get a dynamical
+  exponent above 2. Possibly relevant to the power-law growth of the all-even ants with
+  as many L's as R's. Seen only as a search extract.
+
+## Searches that found nothing
+
+No source was found for: reading cells as gates between corners (the underlying arcs
+picture is the Truchet-tile representation of Gale et al.); a formula for the growth
+rate of slow ants; a criterion for which ants are slow; a connection between these ants
+and the Ising model; the onset rule 24m + 7 for the R…RL family; an OEIS
+entry on multi-colour highway periods. Queries tried included "logarithmic", "grows very
+slowly", "counter" and "odometer" with Langton's ant and with specific rule strings, and
+searches of MathOverflow, Math.SE and the conwaylife forums. Two later queries for a
+link between Langton-type ants and the Potts or Ashkin–Teller models also found nothing.
+That is a handful of queries, not a survey.

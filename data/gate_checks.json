@@ -1,0 +1,77 @@
+{
+ "lattice_constant": [
+  {
+   "rule": "RRRLL",
+   "s": "4",
+   "kappa": 4.816422231937068,
+   "bootstrap_se": 0.0005923423084974931,
+   "lowest_corner": 4.705572636801283,
+   "highest_corner": 4.940349934385352,
+   "corners": 288,
+   "cell_misfit": 2.7122610655716825e-05,
+   "ising": 4.816666666666666,
+   "tree": 4.75
+  },
+  {
+   "rule": "RRRRRLL",
+   "s": "6",
+   "kappa": 6.519269021105904,
+   "bootstrap_se": 0.0008669327644711216,
+   "lowest_corner": 6.3709378093292015,
+   "highest_corner": 6.761025016582201,
+   "corners": 124,
+   "cell_misfit": 9.312682942236265e-06,
+   "ising": 6.519047619047619,
+   "tree": 6.5
+  },
+  {
+   "rule": "RRRRRRRLL",
+   "s": "8",
+   "kappa": 8.382800798513301,
+   "bootstrap_se": 0.0014168630093498167,
+   "lowest_corner": 8.21085929606614,
+   "highest_corner": 8.575333101159798,
+   "corners": 84,
+   "cell_misfit": 1.1921703224126588e-05,
+   "ising": 8.382936507936508,
+   "tree": 8.375
+  }
+ ],
+ "gate_balance": [
+  {
+   "rule": "RRRLL",
+   "steps": 4000000,
+   "worst_imbalance": 233,
+   "crossings_at_that_gate": 33679,
+   "left_turns": 1599490
+  },
+  {
+   "rule": "RRRRRLL",
+   "steps": 4000000,
+   "worst_imbalance": 346,
+   "crossings_at_that_gate": 145652,
+   "left_turns": 1142594
+  },
+  {
+   "rule": "RRRRRRLRL",
+   "steps": 4000000,
+   "worst_imbalance": 104,
+   "crossings_at_that_gate": 7608,
+   "left_turns": 888183
+  },
+  {
+   "rule": "RRRRLL",
+   "steps": 4000000,
+   "worst_imbalance": 39220,
+   "crossings_at_that_gate": 156954,
+   "left_turns": 1333024
+  },
+  {
+   "rule": "RRRRRRLL",
+   "steps": 4000000,
+   "worst_imbalance": 24460,
+   "crossings_at_that_gate": 153458,
+   "left_turns": 999797
+  }
+ ]
+}

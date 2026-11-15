@@ -1,0 +1,35 @@
+[
+ {
+  "lattice": "hexagonal",
+  "pattern": "CCCCOCO",
+  "s": 2.5,
+  "kappa": 3.3182961481867057,
+  "error": 0.00032755811249189474,
+  "vertices": 282,
+  "ising": 3.3184190154205604,
+  "tree": 3.3,
+  "reached_boundary": false
+ },
+ {
+  "lattice": "triangular",
+  "pattern": "CCCCCOO",
+  "s": 6.0,
+  "kappa": 7.125555947795102,
+  "error": 0.0013287332226760797,
+  "vertices": 234,
+  "ising": 7.126666666666667,
+  "tree": 6.833333333333333,
+  "reached_boundary": false
+ },
+ {
+  "lattice": "square",
+  "pattern": "CCCOO",
+  "s": 4.0,
+  "kappa": 4.816526105507992,
+  "error": 0.0005624645837725104,
+  "vertices": 208,
+  "ising": 4.816666666666666,
+  "tree": 4.75,
+  "reached_boundary": false
+ }
+]

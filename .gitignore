@@ -1,0 +1,13 @@
+ant
+visits
+reach
+resample
+__pycache__/
+.pytest_cache/
+data/thumbs/
+*.bin
+independent/derivation/tmp/
+independent/derivation/gw
+independent/derivation/gwx
+independent/derivation/gwh
+independent/derivation/gws

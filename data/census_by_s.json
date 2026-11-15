@@ -1,0 +1,51 @@
+{
+ "s > 3": {
+  "rules": 179,
+  "within 128 cells": 171,
+  "highway": 5,
+  "tidy paver": 3,
+  "other": 0
+ },
+ "s > 3, all runs even": {
+  "rules": 80,
+  "within 128 cells": 80,
+  "highway": 0,
+  "tidy paver": 0,
+  "other": 0
+ },
+ "s = 3": {
+  "rules": 196,
+  "within 128 cells": 174,
+  "highway": 10,
+  "tidy paver": 11,
+  "other": 1
+ },
+ "s = 3, all runs even": {
+  "rules": 24,
+  "within 128 cells": 0,
+  "highway": 0,
+  "tidy paver": 0,
+  "other": 24
+ },
+ "1+sqrt2 < s < 3": {
+  "rules": 186,
+  "within 128 cells": 133,
+  "highway": 18,
+  "tidy paver": 10,
+  "other": 25
+ },
+ "s < 1+sqrt2": {
+  "rules": 1991,
+  "within 128 cells": 0,
+  "highway": 322,
+  "tidy paver": 152,
+  "other": 1517
+ },
+ "no even pairing": {
+  "rules": 1359,
+  "within 128 cells": 0,
+  "highway": 216,
+  "tidy paver": 102,
+  "other": 1041
+ }
+}
