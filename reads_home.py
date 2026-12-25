@@ -1,6 +1,6 @@
 """Which colourings of the four cells around home does an ant ever show? Writes data/reads_home.json.
 
-    python3 reads_home.py            # about three minutes
+    python3 reads_home.py            # about two minutes
 
 Under the count, every colouring of the four cells with the same classes is equally likely whenever the
 ant circles home. For each rule of at most 8 letters in reads_check.py this counts, over 10^9 steps, the
@@ -19,9 +19,10 @@ STEPS = 10 ** 9
 
 
 def one(rule):
-    result = reads.run(rule, [STEPS], side=2048, radius=0)[0]
+    early, result = reads.run(rule, [STEPS // 10, STEPS], side=2048, radius=0)
     classes = reads.classes_string(rule)
     row = dict(parities=slow.parity_kind(rule), steps=STEPS, **reads.home_colourings(result["f3"], classes))
+    row["after_a_tenth_of_the_steps"] = {k: v for k, v in reads.home_colourings(early["f3"], classes).items() if k in ("seen", "allowed")}
     # the least-read colouring among those allowed, as a fraction of an equal share of its class pattern
     by_pattern, least = {}, 1.0
     for (d, *colours), k in result["f3"].items():
@@ -64,9 +65,10 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         rows = dict(zip(rules, pool.map(one, rules)))
     (pathlib.Path(__file__).parent / "data" / "reads_home.json").write_text(json.dumps(rows, indent=1) + "\n")
-    print("| rule | parities | reads at home | class patterns seen | colourings seen | colourings those patterns allow | least-read allowed colouring, as a share of equal |\n|---|---|---|---|---|---|---|")
+    print("| rule | parities | reads at home | class patterns seen | colourings seen (after 10^8 steps) | colourings those patterns allow (after 10^8) | least-read allowed colouring, as a share of equal |\n|---|---|---|---|---|---|---|")
     for rule, r in rows.items():
-        print(f"| `{rule}` | {r['parities']} | {r['reads']:.2e} | {r['patterns']} | {r['seen']} | {r['allowed']} | {r['least_share_of_equal']} |")
+        e = r["after_a_tenth_of_the_steps"]
+        print(f"| `{rule}` | {r['parities']} | {r['reads']:.2e} | {r['patterns']} | {r['seen']} ({e['seen']}) | {r['allowed']} ({e['allowed']}) | {r['least_share_of_equal']} |")
     print("\nthe situation in which the left-turning share is furthest from the count's (at least 10^5 reads of the class)")
     for rule, r in rows.items():
         m = r["most_one_sided"]

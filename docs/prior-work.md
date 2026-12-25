@@ -140,7 +140,8 @@ Read directly:
 - Josh Miller, <https://github.com/josh150/ant-ising-count> (commit `dcdccef`, 24 December
   2026). A Lean 4 proof that counting the states of an ant such as `RRRLL` that share the
   blank start's parity gives the Ising correlation, on any finite graph and on every
-  torus with even sides, for words with an even number of L's. Its README says that
+  torus with even sides, for words with an even number of L's and fewer than half their
+  phases marked. Its README says that
   [`derivation.md`](derivation.md) had the count first, with a written proof for finite
   graphs without self-loops, and that the Lean covers double edges and self-loops too.
   New there: a theorem (`criterion`) that a steady law for RᵃLL shows the same visible
@@ -148,7 +149,7 @@ Read directly:
   an unmarked site, the next move adds a mark with chance 1/(a + 1); and the observation
   that the blank `RRRLL` ant on the 4 × 4 torus fails it (31.9% of the time at its start
   square against 28.1%). The README says AI systems wrote the mathematics and the Lean
-  and that no person has reviewed them. Only the README was read here; the Lean was not
+  and that no person has independently reviewed the mathematics. Only the README was read here; the Lean was not
   built. [`reads.md`](reads.md) is the reply to it.
 - Bartosz Naskręcki, <https://nasqret.github.io/langton/> and
   <https://github.com/nasqret/langton> (data files as of 25 December 2026). A page of
