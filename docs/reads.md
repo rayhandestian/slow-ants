@@ -131,6 +131,9 @@ left-turning colour 6, where the count says one in four.
 
 ## The all-even ants keep to a small part of what the two parities allow
 
+*Answered later the same day: the part is the mirror-symmetric states, and the reason is
+a theorem of 1995. See [`mirror.md`](mirror.md). The section is left as it was written.*
+
 `reads_home.py` counts, over 10⁹ steps, how many colourings of the four cells around home
 an ant ever shows on the steps when it circles home, against how many the class patterns
 it shows would allow.
@@ -279,5 +282,5 @@ again.
   of the left-turning share from 1/4 is 0.00003 at 10¹⁰ steps and still falling.
 - The all-even finding says that the two-parity count is the wrong count for those ants.
   It does not say what the right one is, and the smaller set they keep to is observed
-  around home over 10⁹ steps, not derived.
+  around home over 10⁹ steps, not derived. ([`mirror.md`](mirror.md) supplies both.)
 - The criteria for "follows" and "fails" were fixed after looking at two rules.

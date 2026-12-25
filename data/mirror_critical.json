@@ -1,0 +1,87 @@
+{
+ "predicted_factor_per_decade": 1.4678,
+ "rules": {
+  "RRLL": [
+   {
+    "steps": 1000000,
+    "edge": false,
+    "returns": 16823,
+    "asymmetric": 0,
+    "return_share": 0.016823
+   },
+   {
+    "steps": 10000000,
+    "edge": false,
+    "returns": 114920,
+    "asymmetric": 0,
+    "return_share": 0.011492,
+    "falls_by": 1.4639
+   },
+   {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 783430,
+    "asymmetric": 0,
+    "return_share": 0.0078343,
+    "falls_by": 1.4669
+   },
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "returns": 5394592,
+    "asymmetric": 0,
+    "return_share": 0.00539459,
+    "falls_by": 1.4523
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "returns": 37375038,
+    "asymmetric": 0,
+    "return_share": 0.0037375,
+    "falls_by": 1.4434
+   }
+  ],
+  "RRRRLLLL": [
+   {
+    "steps": 1000000,
+    "edge": false,
+    "returns": 18987,
+    "asymmetric": 0,
+    "return_share": 0.018987
+   },
+   {
+    "steps": 10000000,
+    "edge": false,
+    "returns": 127816,
+    "asymmetric": 0,
+    "return_share": 0.0127816,
+    "falls_by": 1.4855
+   },
+   {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 877062,
+    "asymmetric": 0,
+    "return_share": 0.00877062,
+    "falls_by": 1.4573
+   },
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "returns": 6030045,
+    "asymmetric": 0,
+    "return_share": 0.00603005,
+    "falls_by": 1.4545
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "returns": 41645162,
+    "asymmetric": 0,
+    "return_share": 0.00416452,
+    "falls_by": 1.448
+   }
+  ]
+ }
+}

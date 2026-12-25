@@ -1,0 +1,89 @@
+"""The mirror symmetry of ants whose runs are all even: a wrapper around the C program `mirror`, and the
+statistics used by mirror_check.py. See docs/mirror.md.
+
+Gale, Propp, Sutherland and Troubetzkoy (1995) proved that an ant whose rule has only runs of even length
+comes back to its start again and again, and that the board is mirror-symmetric each time. The mirror line
+is the bottom side of the starting cell: (x, y) <-> (x, 1 - y), with y downward."""
+import pathlib
+import subprocess
+import tempfile
+from collections import Counter
+
+from slow import colour_parities
+
+BIN = pathlib.Path(__file__).parent / "mirror"
+NUMBERS = ("steps", "edge", "home", "returns", "asymmetric", "up_elsewhere", "down")
+
+
+def classes_string(rule):
+    return "".join(str(l + 2 * r) for l, r in colour_parities(rule))
+
+
+def even_runs(rule):
+    """Every run of equal letters, read round the rule cyclically, has even length (and there are two letters)."""
+    if len(set(rule)) < 2:
+        return False
+    start = next(i for i in range(len(rule)) if rule[i] != rule[i - 1])
+    turned = rule[start:] + rule[:start]
+    runs, length = [], 1
+    for a, b in zip(turned, turned[1:]):
+        if a == b:
+            length += 1
+        else:
+            runs.append(length)
+            length = 1
+    runs.append(length)
+    return all(k % 2 == 0 for k in runs)
+
+
+def parse(path):
+    out = dict(steps=0, edge=0, home=0, returns=0, asymmetric=0, up_elsewhere=0, down=0, f1=Counter(), f2=Counter(), f3=Counter())
+    with open(path) as f:
+        for line in f:
+            tag, *rest = line.split()
+            v = [int(s) for s in rest]
+            if tag in NUMBERS:
+                out[tag] = v[0]
+            else:
+                out[tag.lower()][tuple(v[:-1])] = v[-1]
+    out["edge"] = bool(out["edge"])
+    return out
+
+
+def run(rule, checkpoints, side, radius=0, mode="ant", seed=0):
+    """Counts at each checkpoint (see mirror.c). mode: "ant"; "plain" (each cell's colour redrawn within its
+    class before every read); "mirror" (redrawn within its class, together with its mirror image, before its
+    first read in each loop). A run that reaches the edge of the board stops there, with edge=True."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = pathlib.Path(tmp) / "mirror"
+        cmd = [str(BIN), rule, classes_string(rule), ",".join(str(int(c)) for c in checkpoints), str(int(side)),
+               str(int(radius)), mode, str(int(seed)), str(out)]
+        done = subprocess.run(cmd, capture_output=True, text=True)
+        if done.returncode != 0:
+            raise RuntimeError(done.stderr.strip() or f"mirror exited with {done.returncode}")
+        files = [pathlib.Path(f"{out}.{i}") for i in range(len(checkpoints))]
+        return [parse(p) for p in files if p.exists()]
+
+
+def home_colourings_count(r, l):
+    """How many colourings of the four cells around home an all-even ant with r letters R and l letters L can
+    show on the steps where it circles home, by arrival heading (up, right, down, left). Worked out by Claude
+    Opus 5.6 from the mirror symmetry, as upper bounds; that all are reached is observed."""
+    n = r + l
+    up = n * n
+    right = r * n + (l // 2) * (n + r // 2)
+    down = r * r + (l // 2) * (3 * r // 2) + (l // 2) * (3 * r // 2 + l // 2) + l * l // 2
+    return [up, right, down, right]
+
+
+def two_sample(a, b, least=1000):
+    """Chi-square for 'two tables of counts have the same shares', over the keys with at least `least`
+    counts in the two tables together. Not calibrated for these counts, which are not independent draws:
+    compare its value for two runs of the same randomised ant."""
+    keys = sorted(k for k in set(a) | set(b) if a.get(k, 0) + b.get(k, 0) >= least)
+    ta, tb = sum(a.get(k, 0) for k in keys), sum(b.get(k, 0) for k in keys)
+    chi2 = 0.0
+    for k in keys:
+        pooled = (a.get(k, 0) + b.get(k, 0)) / (ta + tb)
+        chi2 += (a.get(k, 0) / ta - b.get(k, 0) / tb) ** 2 / (pooled * (1 / ta + 1 / tb))
+    return dict(chi2=chi2, dof=len(keys) - 1)

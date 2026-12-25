@@ -570,8 +570,9 @@ holds, and "one excursion, one lap" does not.
 - Why all-even ants share the resampled ant's row factor and threshold without sharing
   its measure, and what their columns do. (Answered in part in December 2026,
   [`reads.md`](reads.md): they keep to a small part of the states the two parities allow, so
-  the count is taken over too many states. Which further quantities are conserved, if
-  that is the reason, and what counting with them gives, is open.)
+  the count is taken over too many states. Answered the same month in [`mirror.md`](mirror.md): at every return
+  the board is mirror-symmetric, and the ant follows the count over mirror-symmetric
+  states as far as measured.)
 - The thresholds of the coupled rules. The referee's reading of the literature is that
   beyond the Potts point there is a phase in which the product of the two spins is
   ordered and each alone is not, and that there the four-point function above would not
