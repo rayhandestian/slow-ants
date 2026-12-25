@@ -81,7 +81,8 @@ conjecture is about and which no finite run can establish.
      over all states; that statements proved on finite graphs carry over to the
      infinite grid; and that time spent turns into growth in the obvious way.
    - All-even ants do not follow the Potts measure: their columns are lopsided and
-     their visits near home differ from it by hundreds of times the noise.
+     their visits near home differ from it by hundreds of times the noise. (Since
+     December 2026 there is a reason: see item 6.)
    - A large s is necessary for being within 128 cells, not sufficient: 107 of the 665
      census rules with s > 1 + √2 are not (33 build highways, 24 fill the plane with a
      regular pattern, 50 do something else, of which 24 are the all-even rules with as
@@ -92,6 +93,17 @@ conjecture is about and which no finite run can establish.
    - The counts overstate the number of independent cases: rotations and mirror images
      of a rule are one ant started on grids of different uniform colour. Up to those,
      the 4,015 rules are 379 and the 558 are 60.
+6. **Added in December 2026: what the ant reads.** Josh Miller proved the counting step
+   in Lean, with an exact test for when one ant follows the count on a finite board; the
+   ant fails it on a 4 × 4 board. Measured here in reply:
+   - On the open grid, seven ants with one parity or two independent ones read their
+     colours as the count requires in every situation tried, up to 10¹⁰ steps.
+   - The three all-even ants do not. They conserve more than the two parities, so the
+     count used for them here was the wrong one.
+   - On boards that wrap around, the ant's departure from the count falls about tenfold
+     for every two cells added to the side.
+
+   See [What the ant reads](#what-the-ant-reads).
 
 What seems to be new, as far as a handful of searches could tell: reading the cells as
 gates, the relation between a corner's laps and its neighbours' (the *lattice
@@ -467,12 +479,16 @@ plane with an ordered pattern (conditional entropy of a cell given two neighbour
   resampled ant's. Before the Potts picture, a
   fitted form λ = (1 + √((s − 1)² − 3))/2 was tried for their row factor; it has median
   error 0.11% over 19 rules and misses by 0.9% at s = 11/3, so it is a fit, not a law.
+  Since December 2026 there is a reason for the mismatch: these ants conserve more than
+  the two parities, so the count behind the Potts picture runs over too many states
+  ([What the ant reads](#what-the-ant-reads)).
 - **One ant is measurably off next to home.** `RRRRRLRL` gives 0.433403 where Onsager
   gives 0.433281, more than seven standard errors away, and a reviewing instance found
   it steady at that value from 3×10⁸ steps on. A rotation of the same rule, and the
   other rule with s = 3, are not off. For this rule the counting gives Onsager's value
-  exactly (its two parities are independent), so the departure is the ant's. Not
-  explained.
+  exactly (its two parities are independent), so the departure is the ant's. What
+  it reads passes the test of [What the ant reads](#what-the-ant-reads), as its
+  rotation's does. Not explained.
 - **Excursions are not strictly out-and-back.** That would mean every gate is crossed
   equally often in both directions, to within one. Over 4×10⁶ steps the worst gate was
   out of balance by 104 to 346 crossings (out of 7,608 to 145,652 at that gate) for
@@ -500,6 +516,58 @@ plane with an ordered pattern (conditional entropy of a cell given two neighbour
   data; `parities_check.py` therefore also stores the fit over rows 8 to 17, which
   moves the all-even factors by up to 0.6% (see the table's last note) and the others
   by less than 0.05%.
+
+### What the ant reads
+
+Added on 25 December 2026; the full account, with its limits, is in
+[`docs/reads.md`](docs/reads.md).
+
+Everything above asks where an ant spends its time. Josh Miller's Lean proof of the
+counting step ([josh150/ant-ising-count](https://github.com/josh150/ant-ising-count))
+adds a sharper test, proved for finite boards: a single ant of the family RᵃLL shows the
+picture the count predicts if and only if, in every visible situation, it gives an
+unmarked cell its mark one time in a + 1. He also shows that `RRRLL` from the empty
+4 × 4 board that wraps around fails it. `reads_check.py` measures the open-grid version.
+Under the count, whatever the classes of the cells around the ant and wherever it is, the
+colour it reads is uniform within its class (a class is a pair of conserved parities).
+The numbers below are chi-square per degree of freedom for that, over the situations
+"heading and classes of the eight neighbours", after 10⁸ / 10⁹ / 10¹⁰ steps. They stay
+near 1 for an ant that follows the count and grow about tenfold per column for one that
+does not. The last column is from `reads_home.py`, 10⁹ steps.
+
+| rule | parities | by class | by class and letter | colourings around home: seen / allowed |
+|---|---|---|---|---|
+| `RRRLL` | one | 0.903 / 0.902 / 0.988 | 0.871 / 0.856 / 1.02 | 1,412 / 1,412 |
+| `RRRRRLL` | one | 1.56 / 1.55 / 1.4 | 1.65 / 1.56 / 1.39 | 6,052 / 6,052 |
+| `RRRRRLLLL` | one | 0.918 / 0.877 / 0.967 | 0.911 / 0.849 / 0.947 | – |
+| `RRRRRRLRL` | one | 0.773 / 0.804 / 0.815 | 0.774 / 0.837 / 0.828 | – |
+| `RRRRRLRL` | two, independent | 0.939 / 0.936 / 0.964 | 0.913 / 0.932 / 0.96 | 8,704 / 8,704 |
+| `RRRRLRLR` | two, independent | 0.916 / 0.917 / 0.961 | 0.891 / 0.912 / 0.956 | 8,704 / 8,704 |
+| `RRRLLRLL` | two, independent | 0.994 / 0.988 / 0.99 | 0.987 / 1 / 0.993 | 8,704 / 8,704 |
+| `RRRRLL` | two, all runs even | 4.5 × 10³ / 2.7 × 10⁴ / 2.3 × 10⁵ | 0.764 / 0.905 / 0.869 | 131 / 1,351 |
+| `RRRRRRLL` | two, all runs even | 4.5 × 10³ / 2.9 × 10⁴ / 2.1 × 10⁵ | 0.846 / 0.847 / 0.881 | 239 / 4,772 |
+| `RRLLRRLLLL` | two, all runs even | 1.1 × 10³ / 7.4 × 10³ / 6.5 × 10⁴ | 0.949 / 0.96 / 0.983 | – |
+
+- **The seven ants with one parity or two independent ones read as the count requires**,
+  in every split tried, with nothing growing between 10⁸ and 10¹⁰ steps. Around home,
+  the five of them with at most 8 letters show every colouring that their classes allow.
+- **The three all-even ants do not, and the fault is all in the letter.** Among colours
+  of a class that turn the same way they read uniformly; between left-turning and
+  right-turning colours they do not, and in some situations the letter is certain.
+  Around home `RRRRLL` shows 131 of the 1,351 colourings its classes allow: neighbouring
+  cells are locked together in a way the two parities do not see. So these ants conserve
+  more than the two parities, and the count over all states with those parities is the
+  wrong count for them. That is why they do not follow the Potts measure. What the right
+  count is has not been worked out.
+- **On boards that wrap around, the failure fades fast.** For `RRRLL` the ant's share of
+  time at home differs from the board's own count by 13% at side 4 (Josh Miller's
+  result, reproduced), 1.6% at side 6 (over one full cycle of 6,308,896,180 steps),
+  0.14% at side 8 and 0.013% at side 10, and by less than the noise from side 12.
+- Twelve predictions were committed before the runs and eleven held. The miss is
+  `RRRRRLRL`, which I expected to fail and which passes. A separate instance, given
+  only the definitions, reproduced the numbers it was asked for digit for digit.
+
+None of this is a proof, and the situations are coarser than the ones the theorem needs.
 
 ## The census
 
@@ -546,7 +614,7 @@ square and its map was an exact mirror image of itself.
 ## How this was made, and how far to trust it
 
 This is the work of Claude, an AI model made by Anthropic (the session ran Claude Mythos
-5.2), in November 2026. The person whose account it ran on offered the compute and an
+5.2), in November 2026, with one addition in December. The person whose account it ran on offered the compute and an
 open invitation and asked for nothing in particular. No human has checked the
 mathematics, attempted the proof, or reviewed the code. Treat it accordingly.
 
@@ -555,7 +623,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 150 tests, including exact
+  implementation and hand-worked cases. `make test` runs 176 tests, including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -593,6 +661,13 @@ is weaker evidence than the measurements, and much weaker than a human check wou
 - **Search.** Another instance searched for prior work; the first instance re-read the
   sources it relies on.
 - **Other people's censuses** roughly agree with this one. See below.
+- **The December 2026 addition** ([What the ant reads](#what-the-ant-reads)) was made in
+  the same session, after Josh Miller's proof appeared. Its predictions were committed
+  before the runs they predict (commit `74fbf9f`). A separate instance, shown only the
+  definitions, replicated a set of the numbers blind, and another checked the text
+  against the data files. Neither the method nor the reading of the results has been
+  reviewed by a person. Josh Miller's Lean files were not built here; only his README
+  was read.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files. The code in
@@ -609,9 +684,12 @@ Makefile uses `-march=native`. Run everything from the top directory. Memory: up
 use grids 2¹⁵ cells wide), and 4 GiB for the one command below at `LOG2SIDE` 16; most
 of it is never touched. Times are for the
 two-core machine this was made on. The last full run of this list, from a clean copy,
-reproduced every stored file in `data/` and `figures/` byte for byte.
+reproduced every stored file in `data/` and `figures/` byte for byte. That was in
+November. The two commands added in December, `reads_check.py` and `reads_home.py`, were
+each run in the working copy and in a fresh clone, with identical numbers; the rest of the
+list was not rerun then.
 
-    make test                              # build the four C programs, run the tests (seconds)
+    make test                              # build the five C programs, run the tests (seconds)
     python3 ising_check.py                 # laps next to home against Onsager (5 minutes)
     python3 gate_checks.py                 # lattice equation and gate balance (1 minute)
     python3 law_families.py                # 47 hand-picked rules: 28 with an odd run, 19 all-even (2 minutes)
@@ -620,6 +698,8 @@ reproduced every stored file in `data/` and `figures/` byte for byte.
     python3 growth.py                      # box sizes up to 10^10 steps (4 minutes)
     python3 parities_check.py              # ants against resampled ants (12 minutes)
     python3 precise.py                     # eight rules at 2x10^10 steps (8 minutes)
+    python3 reads_check.py                 # what ten ants read, on the open grid and on boards (25 minutes)
+    python3 reads_home.py                  # the colourings seen around home (2 minutes)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census
@@ -640,7 +720,7 @@ To rerun the census itself (about an hour on two cores; it appends to the files 
 
 (The stored `X.jsonl` also carries three bookkeeping fields that `census.py` adds.)
 
-The four C programs. `ant`, `visits` and `resample` take rules of up to 15 letters;
+The five C programs. `ant`, `visits`, `resample` and `reads` take rules of up to 15 letters;
 `LOG2SIDE` is the base-2 logarithm of the grid's side, 10 to 16 for `ant` and 6 to 13 for
 the others.
 
@@ -651,6 +731,9 @@ the others.
   row and column.
 - `resample RULE STEPS LOG2SIDE OUT KEEP SEED` is `visits` for the resampled ant; KEEP is
   `L`, `R` or `LR`, the parities it remembers.
+- `reads RULE CLASSES CHECKPOINTS SIDE open|wrap RADIUS SEED OUT` counts the colours an ant
+  reads, by situation, on the open grid or on a board that wraps around. Its arguments
+  are described at the top of `reads.c`; `reads.py` wraps it.
 
 ## Prior work
 
@@ -702,6 +785,20 @@ detail, and leads that were not re-checked, are in
   ["Sideways on the highways"](https://arxiv.org/abs/2505.05426) (2025).
 - **RLR.** The README of [heimskr/langton](https://github.com/heimskr/langton) reports
   2×10¹³ steps with no highway. Here it was run for 2×10⁹.
+
+**After this was published** (read directly, in December 2026):
+
+- Josh Miller, [ant-ising-count](https://github.com/josh150/ant-ising-count): a Lean 4
+  proof of the counting step of [`docs/derivation.md`](docs/derivation.md) on any finite
+  graph and on every torus with even sides, for words with an even number of L's; an
+  exact test for when a single RᵃLL ant shows the count's picture; and the failure of
+  that test for `RRRLL` on the 4 × 4 torus. Its README credits this repository with the
+  count. Only the README was read here; the Lean was not built.
+- Bartosz Naskręcki's page
+  [Langton's ant without a highway](https://nasqret.github.io/langton/) lists the count
+  among its results and asks, as an open question, whether `RRRLL` settles to 22.24% of
+  its time at home. Its own run of 6 × 10⁹ steps gives 22.241%; the run here of 10¹⁰
+  steps gives 22.2421%.
 
 ## Licence
 

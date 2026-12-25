@@ -140,6 +140,9 @@ are those of the uniform measure. This is an ergodic hypothesis, and on small gr
 is plainly false: on a 4-cycle with pattern `CCOO` the orbit from the blank start visits
 32 of the 320 allowed states and gives lap ratios 1/3, 1/9, 1/3 where the measure gives
 15/41, 9/41, 15/41 (referee). Nothing here proves it on the grid.
+A direct test of it on the grid, on what the ant reads and not only on where it is, was
+added in December 2026 ([`reads.md`](reads.md)): ants with one parity or two independent
+ones pass it up to 10¹⁰ steps, and ants with all runs even fail it.
 
 **A2. The infinite grid. (ASSUMED.)**
 Everything proved is about finite graphs. On the infinite grid there is no uniform
@@ -564,7 +567,10 @@ holds, and "one excursion, one lap" does not.
 
 - A proof of A1 or A2 for any rule on the square lattice.
 - Why all-even ants share the resampled ant's row factor and threshold without sharing
-  its measure, and what their columns do.
+  its measure, and what their columns do. (Answered in part in December 2026,
+  [`reads.md`](reads.md): they conserve more than the two parities, so the count is
+  taken over too many states. Which further quantities are conserved, and what counting
+  with them gives, is open.)
 - The thresholds of the coupled rules. The referee's reading of the literature is that
   beyond the Potts point there is a phase in which the product of the two spins is
   ordered and each alone is not, and that there the four-point function above would not

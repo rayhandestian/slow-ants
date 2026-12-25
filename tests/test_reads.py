@@ -212,3 +212,9 @@ def test_letter_gap_is_the_mean_distance_of_the_left_turning_share_from_its_expe
     assert reads.letter_gap([one], "RRRLL", least=40) == pytest.approx(0.05)
     assert reads.letter_gap([one, two], "RRRLL", least=40) == pytest.approx(0.05 * 40 / 160)
     assert reads.letter_gap([one], "RRRLL", least=41) is None
+
+
+def test_home_colourings_counts_what_is_seen_against_what_the_classes_seen_allow():
+    # heading 0: classes (0,0,1,1) allow 2 * 2 colourings and two are seen; heading 1: classes (1,1,1,1) allow one
+    f3 = Counter({(0, 0, 0, 2, 2): 5, (0, 1, 0, 2, 2): 7, (1, 2, 2, 2, 2): 3})
+    assert reads.home_colourings(f3, "001") == dict(patterns=2, seen=3, allowed=5, reads=15)

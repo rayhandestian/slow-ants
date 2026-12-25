@@ -65,6 +65,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.2223814,
+    "letter_gap": 0.0002323,
     "tests": {
      "all reads": {
       "chi2": 0.034,
@@ -126,6 +127,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.2223823,
+    "letter_gap": 8.09e-05,
     "tests": {
      "all reads": {
       "chi2": 0.006,
@@ -187,6 +189,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.2224211,
+    "letter_gap": 2.76e-05,
     "tests": {
      "all reads": {
       "chi2": 0.001,
@@ -250,6 +253,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.4333136,
+    "letter_gap": 0.0001578,
     "tests": {
      "all reads": {
       "chi2": 0.013,
@@ -315,6 +319,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.4333299,
+    "letter_gap": 5.02e-05,
     "tests": {
      "all reads": {
       "chi2": 0.002,
@@ -380,6 +385,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.433332,
+    "letter_gap": 2.27e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -447,6 +453,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.1486125,
+    "letter_gap": 0.0003248,
     "tests": {
      "all reads": {
       "chi2": 0.213,
@@ -509,6 +516,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.1486363,
+    "letter_gap": 0.000112,
     "tests": {
      "all reads": {
       "chi2": 0.043,
@@ -571,6 +579,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.148612,
+    "letter_gap": 3.09e-05,
     "tests": {
      "all reads": {
       "chi2": 0.008,
@@ -625,6 +634,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.1485108,
+    "letter_gap": 0.0002805,
     "tests": {
      "all reads": {
       "chi2": 0.19,
@@ -687,6 +697,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.1485966,
+    "letter_gap": 8.9e-05,
     "tests": {
      "all reads": {
       "chi2": 0.036,
@@ -749,6 +760,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.1486124,
+    "letter_gap": 2.74e-05,
     "tests": {
      "all reads": {
       "chi2": 0.006,
@@ -803,6 +815,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.0687319,
+    "letter_gap": 0.0029652,
     "tests": {
      "all reads": {
       "chi2": 0.558,
@@ -847,6 +860,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.0687547,
+    "letter_gap": 0.0013445,
     "tests": {
      "all reads": {
       "chi2": 0.121,
@@ -891,6 +905,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.0687177,
+    "letter_gap": 0.0004951,
     "tests": {
      "all reads": {
       "chi2": 0.023,
@@ -952,6 +967,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.0689042,
+    "letter_gap": 0.002878,
     "tests": {
      "all reads": {
       "chi2": 0.587,
@@ -996,6 +1012,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.0687373,
+    "letter_gap": 0.0013127,
     "tests": {
      "all reads": {
       "chi2": 0.133,
@@ -1040,6 +1057,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.0687221,
+    "letter_gap": 0.0004958,
     "tests": {
      "all reads": {
       "chi2": 0.025,
@@ -1101,6 +1119,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.0687227,
+    "letter_gap": 0.003067,
     "tests": {
      "all reads": {
       "chi2": 0.714,
@@ -1145,6 +1164,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.0687031,
+    "letter_gap": 0.001395,
     "tests": {
      "all reads": {
       "chi2": 0.155,
@@ -1189,6 +1209,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.068712,
+    "letter_gap": 0.0005187,
     "tests": {
      "all reads": {
       "chi2": 0.029,
@@ -1250,6 +1271,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.3707403,
+    "letter_gap": 0.1278954,
     "tests": {
      "all reads": {
       "chi2": 0.018,
@@ -1309,6 +1331,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.3707441,
+    "letter_gap": 0.1274369,
     "tests": {
      "all reads": {
       "chi2": 0.003,
@@ -1368,6 +1391,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.3707339,
+    "letter_gap": 0.1272256,
     "tests": {
      "all reads": {
       "chi2": 0.001,
@@ -1429,6 +1453,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.5236402,
+    "letter_gap": 0.1327589,
     "tests": {
      "all reads": {
       "chi2": 0.011,
@@ -1490,6 +1515,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.5236274,
+    "letter_gap": 0.1323623,
     "tests": {
      "all reads": {
       "chi2": 0.002,
@@ -1551,6 +1577,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.5236275,
+    "letter_gap": 0.1322218,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -1614,6 +1641,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.1339734,
+    "letter_gap": 0.106362,
     "tests": {
      "all reads": {
       "chi2": 0.849,
@@ -1672,6 +1700,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.1340032,
+    "letter_gap": 0.1058134,
     "tests": {
      "all reads": {
       "chi2": 0.143,
@@ -1730,6 +1759,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.1340078,
+    "letter_gap": 0.1056002,
     "tests": {
      "all reads": {
       "chi2": 0.019,
@@ -1792,6 +1822,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.222493,
+    "letter_gap": 0.0002678,
     "tests": {
      "all reads": {
       "chi2": 1.592,
@@ -1853,6 +1884,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.2223533,
+    "letter_gap": 9.9e-05,
     "tests": {
      "all reads": {
       "chi2": 3.69,
@@ -1916,6 +1948,7 @@
     "steps": 100000000,
     "period": null,
     "home_share": 0.3349684,
+    "letter_gap": 0.0015873,
     "tests": {
      "all reads": {
       "chi2": 5.672,
@@ -1960,6 +1993,7 @@
     "steps": 1000000000,
     "period": null,
     "home_share": 0.3348936,
+    "letter_gap": 0.0005791,
     "tests": {
      "all reads": {
       "chi2": 3.319,
@@ -2021,6 +2055,7 @@
     "steps": 12860,
     "period": 12860,
     "home_share": 0.3186625,
+    "letter_gap": null,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2063,6 +2098,7 @@
     "steps": 6308896180,
     "period": 6308896180,
     "home_share": 0.2394732,
+    "letter_gap": 0.0023182,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2122,6 +2158,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.2259589,
+    "letter_gap": 0.0001983,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2181,6 +2218,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.2232471,
+    "letter_gap": 4.06e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2240,6 +2278,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.2226208,
+    "letter_gap": 2.94e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2299,6 +2338,7 @@
     "steps": 10000000000,
     "period": null,
     "home_share": 0.2224218,
+    "letter_gap": 2.72e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2360,6 +2400,7 @@
     "steps": 110292,
     "period": 110292,
     "home_share": 0.4678308,
+    "letter_gap": 0.0065346,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2402,6 +2443,7 @@
     "steps": 3000000000,
     "period": null,
     "home_share": 0.4353282,
+    "letter_gap": 0.000402,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2465,6 +2507,7 @@
     "steps": 3000000000,
     "period": null,
     "home_share": 0.4334866,
+    "letter_gap": 4.06e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2528,6 +2571,7 @@
     "steps": 3000000000,
     "period": null,
     "home_share": 0.4333415,
+    "letter_gap": 4.33e-05,
     "tests": {
      "all reads": {
       "chi2": 0.0,
@@ -2649,6 +2693,15 @@
   "RRLLRRLLLL": {
    "by class": "fails",
    "by class and letter": "follows"
+  }
+ },
+ "board_verdicts": {
+  "RRRRRLL": {
+   "falls": [
+    31.5,
+    70.6
+   ],
+   "at_least_fivefold": true
   }
  }
 }

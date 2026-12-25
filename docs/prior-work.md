@@ -131,6 +131,42 @@ Lists RLR as growing chaotically, with no highway known.
   exponent above 2. Possibly relevant to the power-law growth of the all-even ants with
   as many L's as R's. Seen only as a search extract.
 
+## After this repository was published
+
+Added in December 2026.
+
+Read directly:
+
+- Josh Miller, <https://github.com/josh150/ant-ising-count> (commit `dcdccef`, 24 December
+  2026). A Lean 4 proof that counting the states of an ant such as `RRRLL` that share the
+  blank start's parity gives the Ising correlation, on any finite graph and on every
+  torus with even sides, for words with an even number of L's. Its README says that
+  [`derivation.md`](derivation.md) had the count first, with a written proof for finite
+  graphs without self-loops, and that the Lean covers double edges and self-loops too.
+  New there: a theorem (`criterion`) that a steady law for RᵃLL shows the same visible
+  picture as uniform counting if and only if, in every visible situation with the ant on
+  an unmarked site, the next move adds a mark with chance 1/(a + 1); and the observation
+  that the blank `RRRLL` ant on the 4 × 4 torus fails it (31.9% of the time at its start
+  square against 28.1%). The README says AI systems wrote the mathematics and the Lean
+  and that no person has reviewed them. Only the README was read here; the Lean was not
+  built. [`reads.md`](reads.md) is the reply to it.
+- Bartosz Naskręcki, <https://nasqret.github.io/langton/> and
+  <https://github.com/nasqret/langton> (data files as of 25 December 2026). A page of
+  results on Langton's ant without a highway. It lists the count, credited to this
+  repository and to Josh Miller, and the open question "Does the ant RRRLL settle to
+  22.24% of its time at home?", with its own measurement of 22.241% over 6 × 10⁹ steps.
+
+Named in the same discussion (<https://github.com/nasqret/langton/issues/1>) and not read
+here; the descriptions are their authors':
+
+- Josh Miller, <https://github.com/josh150/rrrll-finite-starts>: Lean proofs that
+  `RRRLL` builds no highway from any finite start, and that for every rule with both
+  letters the ant's farthest distance grows at least like the logarithm of the number of
+  moves.
+- Tim McNamara, <https://github.com/timClicks/turmite-autoresearch>: a census of 4,083
+  rules, with most rules that build no highway growing in width like the cube root of
+  time, and box sides of 35, 42, 49, 56 and 64 for `RRRLL` after 10⁷ to 10¹¹ moves.
+
 ## Searches that found nothing
 
 No source was found for: reading cells as gates between corners (the underlying arcs

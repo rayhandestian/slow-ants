@@ -177,3 +177,22 @@ def letter_gap(situations, rule, least=1000):
             weighted += abs(sum(by_colour.get(c, 0) for c in left) - total * len(left) / len(colours))
             reads += total
     return weighted / reads if reads else None
+
+
+def home_colourings(f3, groups):
+    """How many colourings of the four cells around home were seen, against how many the class patterns
+    seen allow. Under the count every colouring with the same heading and the same four classes is
+    equally likely, so with enough reads the two numbers agree."""
+    size = Counter(groups)
+    patterns, seen = {}, 0
+    for (d, *colours), k in f3.items():
+        if k:
+            seen += 1
+            patterns[(d,) + tuple(groups[c] for c in colours)] = 1
+    allowed = 0
+    for (d, *qs) in patterns:
+        ways = 1
+        for q in qs:
+            ways *= size[q]
+        allowed += ways
+    return dict(patterns=len(patterns), seen=seen, allowed=allowed, reads=sum(f3.values()))
