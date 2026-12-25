@@ -609,8 +609,8 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   built to sample that count (the count is stationary for it; that nothing else is, is
   not shown). Over 10⁹ steps the real ant is as close to it as two runs of it are to each
   other, on three tables, and its share of time at home agrees within 0.07%. The
-  randomised ant without the mirror, which samples the count this README conjectured, is
-  off by 4 to 30 percent in that share.
+  randomised ant without the mirror, built to sample the count this README conjectured,
+  is off by 4 to 30 percent in that share.
 - **Not every all-even ant does.** Each of the three rules has a run of length 2. For
   rules whose runs are all multiples of 4, such as `RRRRRRRRLLLL`, the instance that
   refereed this section found, and `mirror_fours.py` confirms, that the ant's positions
