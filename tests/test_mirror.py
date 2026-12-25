@@ -18,13 +18,16 @@ def reference(rule, steps):
     grid = {}
     at = lambda x, y: grid.get((x, y), 0)
     x = y = d = 0
-    out = dict(home=0, returns=0, asymmetric=0, up_elsewhere=0, down=0, f1=Counter(), f2=Counter(), f3=Counter())
+    out = dict(home=0, returns=0, asymmetric=0, up_elsewhere=0, down=0, cells=0, f1=Counter(), f2=Counter(), f3=Counter())
+    visited = set()
     for _ in range(steps):
         if (x, y, d) == (0, 0, 0):
             out["returns"] += 1
             out["asymmetric"] += any(at(px, 1 - py) != v for (px, py), v in grid.items())
         out["up_elsewhere"] += (y == 0 and d == 0 and x != 0)
         out["down"] += (y == 1 and d == 2)
+        visited.add((x, y))
+        out["cells"] = len(visited)
         c = at(x, y)
         key = sum(cls[at(x + ex, y + ey)] << (2 * i) for i, (ex, ey) in enumerate(NEIGHBOURS))
         out["f1"][(x, y, d)] += 1
@@ -43,7 +46,7 @@ def test_the_ant_matches_the_reference(rule):
     want = reference(rule, 5000)
     got = mirror.run(rule, [5000], side=256, radius=300)[0]
     assert got["steps"] == 5000 and not got["edge"]
-    for name in ("home", "returns", "asymmetric", "up_elsewhere", "down", "f1", "f2", "f3"):
+    for name in ("home", "returns", "asymmetric", "up_elsewhere", "down", "cells", "f1", "f2", "f3"):
         assert got[name] == want[name], name
 
 

@@ -12,7 +12,7 @@ from collections import Counter
 from slow import colour_parities
 
 BIN = pathlib.Path(__file__).parent / "mirror"
-NUMBERS = ("steps", "edge", "home", "returns", "asymmetric", "up_elsewhere", "down")
+NUMBERS = ("steps", "edge", "home", "returns", "asymmetric", "up_elsewhere", "down", "cells")
 
 
 def classes_string(rule):
@@ -37,7 +37,7 @@ def even_runs(rule):
 
 
 def parse(path):
-    out = dict(steps=0, edge=0, home=0, returns=0, asymmetric=0, up_elsewhere=0, down=0, f1=Counter(), f2=Counter(), f3=Counter())
+    out = dict(steps=0, edge=0, home=0, returns=0, asymmetric=0, up_elsewhere=0, down=0, cells=0, f1=Counter(), f2=Counter(), f3=Counter())
     with open(path) as f:
         for line in f:
             tag, *rest = line.split()

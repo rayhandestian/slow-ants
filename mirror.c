@@ -18,6 +18,7 @@
      asymmetric A      returns at which some cell differs from its mirror image
      up_elsewhere U    steps entering the row of the start with heading up, not in the starting cell
      down D            steps entering the row below the start with heading down
+     cells V           distinct cells read so far
      F1 dx dy d k      reads of the cell (dx, dy), arriving with heading d, within RADIUS of the start
      F2 h key d c k    reads of colour c by half (0: the start's row and above; 1: below), heading d and the
                        classes of the eight neighbours packed as in reads.c
@@ -40,15 +41,16 @@ static int n, S, R, n4;
 static uint64_t *F1, *F2, *F3;
 
 static int dump(const char *out, int index, uint64_t steps, int edge, uint64_t home, uint64_t returns,
-                uint64_t asymmetric, uint64_t up_elsewhere, uint64_t down) {
+                uint64_t asymmetric, uint64_t up_elsewhere, uint64_t down, uint64_t cells) {
     char name[4096];
     snprintf(name, sizeof name, "%s.%d", out, index);
     FILE *f = fopen(name, "w");
     if (!f) { perror(name); return 1; }
     fprintf(f, "steps %llu\n", (unsigned long long)steps);
     if (edge) fprintf(f, "edge 1\n");
-    fprintf(f, "home %llu\nreturns %llu\nasymmetric %llu\nup_elsewhere %llu\ndown %llu\n", (unsigned long long)home,
-            (unsigned long long)returns, (unsigned long long)asymmetric, (unsigned long long)up_elsewhere, (unsigned long long)down);
+    fprintf(f, "home %llu\nreturns %llu\nasymmetric %llu\nup_elsewhere %llu\ndown %llu\ncells %llu\n", (unsigned long long)home,
+            (unsigned long long)returns, (unsigned long long)asymmetric, (unsigned long long)up_elsewhere, (unsigned long long)down,
+            (unsigned long long)cells);
     int w = 2 * R + 1;
     for (int j = 0; j < w; j++) for (int i = 0; i < w; i++) for (int d = 0; d < 4; d++) {
         uint64_t k = F1[((size_t)j * w + i) * 4 + d];
@@ -92,20 +94,20 @@ int main(int argc, char **argv) {
     if (ncheck < 1 || S < 8 || S > 8192 || R < 0 || mode < 0) { fprintf(stderr, "bad arguments\n"); return 2; }
 
     int x0 = S / 2, y0 = S / 2, w = 2 * R + 1;
-    uint8_t *g = calloc((size_t)S * S, 1);
+    uint8_t *g = calloc((size_t)S * S, 1), *seen = calloc((size_t)S * S, 1);
     uint32_t *stamp = mode == 2 ? calloc((size_t)S * S, sizeof(uint32_t)) : NULL;
     n4 = n * n * n * n;
     F1 = calloc((size_t)w * w * 4, sizeof(uint64_t));
     F2 = calloc((size_t)2 * 65536 * 4 * n, sizeof(uint64_t));
     F3 = n <= 12 ? calloc((size_t)4 * n4, sizeof(uint64_t)) : NULL;
-    if (!g || !F1 || !F2 || (mode == 2 && !stamp) || (n <= 12 && !F3)) { fprintf(stderr, "out of memory\n"); return 1; }
+    if (!g || !seen || !F1 || !F2 || (mode == 2 && !stamp) || (n <= 12 && !F3)) { fprintf(stderr, "out of memory\n"); return 1; }
     const int dx[4] = {0, 1, 0, -1}, dy[4] = {-1, 0, 1, 0};
     const int hx[4] = {x0, x0 + 1, x0 + 1, x0}, hy[4] = {y0, y0, y0 + 1, y0 + 1};
     size_t hp[4];
     for (int d = 0; d < 4; d++) hp[d] = (size_t)hy[d] * S + hx[d];
 
     int x = x0, y = y0, d = 0, edge = 0;
-    uint64_t t = 0, home = 0, returns = 0, asymmetric = 0, up_elsewhere = 0, down = 0;
+    uint64_t t = 0, home = 0, returns = 0, asymmetric = 0, up_elsewhere = 0, down = 0, cells = 0;
     int64_t differing = 0;              /* pairs of mirror-image cells with different colours */
     uint32_t tour = 0;
     for (int k = 0; k < ncheck && !edge; k++) {
@@ -114,6 +116,7 @@ int main(int argc, char **argv) {
             if (x == x0 && y == y0 && d == 0) { returns++; tour++; asymmetric += differing != 0; }
             else if (y == y0 && d == 0) up_elsewhere++;
             if (y == y0 + 1 && d == 2) down++;
+            if (!seen[p]) { seen[p] = 1; cells++; }
             int c = g[p];
             if (mode == 1) {
                 int q = cls[c];
@@ -151,7 +154,7 @@ int main(int argc, char **argv) {
             t++;
             if (x < 2 || y < 2 || x >= S - 2 || y >= S - 2) { edge = 1; break; }
         }
-        if (dump(out, k, t, edge, home, returns, asymmetric, up_elsewhere, down)) return 1;
+        if (dump(out, k, t, edge, home, returns, asymmetric, up_elsewhere, down, cells)) return 1;
     }
     return 0;
 }

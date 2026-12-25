@@ -246,24 +246,38 @@ tenfold lengthening of the run, and measured 1.464 and 1.467 for `RRLL` between 
 10⁸ steps. It called this heuristic. `mirror_critical.py` runs `RRLL` further and a second
 such rule, `RRRRLLLL`, that had not been run.
 
-| rule | steps | returns | with an asymmetric board | share of steps that are returns | falls by |
-|---|---|---|---|---|---|
-| `RRLL` | 10⁶ | 16,823 | 0 | 0.016823 |  |
-| `RRLL` | 10⁷ | 114,920 | 0 | 0.011492 | 1.4639 |
-| `RRLL` | 10⁸ | 783,430 | 0 | 0.007834 | 1.4669 |
-| `RRLL` | 10⁹ | 5,394,592 | 0 | 0.005395 | 1.4523 |
-| `RRLL` | 10¹⁰ | 37,375,038 | 0 | 0.003737 | 1.4434 |
-| `RRRRLLLL` | 10⁶ | 18,987 | 0 | 0.018987 |  |
-| `RRRRLLLL` | 10⁷ | 127,816 | 0 | 0.012782 | 1.4855 |
-| `RRRRLLLL` | 10⁸ | 877,062 | 0 | 0.008771 | 1.4573 |
-| `RRRRLLLL` | 10⁹ | 6,030,045 | 0 | 0.006030 | 1.4545 |
-| `RRRRLLLL` | 10¹⁰ | 41,645,162 | 0 | 0.004165 | 1.448 |
+| rule | steps | returns | with an asymmetric board | share of steps that are returns | falls by | distinct cells read | grows by |
+|---|---|---|---|---|---|---|---|
+| `RRLL` | 10⁶ | 16,823 | 0 | 0.016823 |  | 6,654 |  |
+| `RRLL` | 10⁷ | 114,920 | 0 | 0.011492 | 1.4639 | 25,734 | 3.8674 |
+| `RRLL` | 10⁸ | 783,430 | 0 | 0.007834 | 1.4669 | 101,070 | 3.9275 |
+| `RRLL` | 10⁹ | 5,394,592 | 0 | 0.005395 | 1.4523 | 388,246 | 3.8414 |
+| `RRLL` | 10¹⁰ | 37,375,038 | 0 | 0.003737 | 1.4434 | 1,492,478 | 3.8442 |
+| `RRRRLLLL` | 10⁶ | 18,987 | 0 | 0.018987 |  | 4,494 |  |
+| `RRRRLLLL` | 10⁷ | 127,816 | 0 | 0.012782 | 1.4855 | 17,152 | 3.8166 |
+| `RRRRLLLL` | 10⁸ | 877,062 | 0 | 0.008771 | 1.4573 | 66,984 | 3.9053 |
+| `RRRRLLLL` | 10⁹ | 6,030,045 | 0 | 0.006030 | 1.4545 | 258,672 | 3.8617 |
+| `RRRRLLLL` | 10¹⁰ | 41,645,162 | 0 | 0.004165 | 1.448 | 993,414 | 3.8404 |
 
-For both rules the factor is within 2% of the prediction over four decades, and it drifts
-slowly downward (1.467, 1.452, 1.443 for `RRLL`). The 4-state Potts model is known for
-slow logarithmic corrections at its critical point, so a drift is not a surprise, but
-these runs do not show the factor settling at 1.468 either. Neither rule had a single
-asymmetric return in 10¹⁰ steps.
+- **The first prediction did not hold up.** The factor is within 2% of 1.468 over four
+  decades for both rules, but it drifts steadily below it (1.467, 1.452, 1.443 for
+  `RRLL`) and shows no sign of settling there.
+- **Shown this, Opus withdrew the argument.** Its account of the mistake: it had treated
+  the edge of the visited region as a line that critical loops cross freely, whereas the
+  untouched cells beyond the edge all turn the same way and act as a wall. Its corrected
+  heuristic has the return share fall like the number of steps to the power −1/7, times a
+  power of its logarithm, a factor that tends to 10^(1/7) = 1.390. That reproduces the
+  factors in the table to about 1%, but it was made after seeing them, so it is a fit and
+  not a test.
+- **Its one prediction of something not yet measured:** the number of distinct cells read
+  should grow by about 3.92 and then 3.90 over the last two decades, against 4.64 on the
+  withdrawn argument. Measured: 3.84 and 3.84 for `RRLL`, 3.86 and 3.84 for `RRRRLLLL`.
+  That rules out the withdrawn argument and is about 2% below the corrected one.
+- Opus adds that the corrected argument does not cover rules of the other alignment (it
+  measured `RLLR` spreading much faster) and that it has no theory for those.
+
+Neither rule had a return with an asymmetric board in 10¹⁰ steps. The theory in this
+section is heuristic and Opus's; the table is mine.
 
 ## Limits
 
@@ -273,8 +287,9 @@ asymmetric return in 10¹⁰ steps.
   three rules, one start, 10⁹ steps, three tables, and two seeds of the sampler.
 - The sampler's measure is shown to be stationary, not unique.
 - The Potts model with its boundary, the direct sampling of it, and the argument for the
-  certain letter are Opus's and were not checked here. The exponent at the critical point
-  is a heuristic.
+  certain letter are Opus's and were not checked here. At the critical point its first
+  prediction failed, the corrected one was fitted after the fact, and the one new
+  prediction it made came out 2% low.
 - Whether the half-plane model reproduces the thresholds and row factors measured in the
   README for the 80 all-even rules was not tested.
 - Rules of the other alignment (`RLLR`) were only scanned and tested for the loop

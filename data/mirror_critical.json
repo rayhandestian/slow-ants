@@ -7,6 +7,7 @@
     "edge": false,
     "returns": 16823,
     "asymmetric": 0,
+    "cells": 6654,
     "return_share": 0.016823
    },
    {
@@ -14,32 +15,40 @@
     "edge": false,
     "returns": 114920,
     "asymmetric": 0,
+    "cells": 25734,
     "return_share": 0.011492,
-    "falls_by": 1.4639
+    "falls_by": 1.4639,
+    "cells_grow_by": 3.8674
    },
    {
     "steps": 100000000,
     "edge": false,
     "returns": 783430,
     "asymmetric": 0,
+    "cells": 101070,
     "return_share": 0.0078343,
-    "falls_by": 1.4669
+    "falls_by": 1.4669,
+    "cells_grow_by": 3.9275
    },
    {
     "steps": 1000000000,
     "edge": false,
     "returns": 5394592,
     "asymmetric": 0,
+    "cells": 388246,
     "return_share": 0.00539459,
-    "falls_by": 1.4523
+    "falls_by": 1.4523,
+    "cells_grow_by": 3.8414
    },
    {
     "steps": 10000000000,
     "edge": false,
     "returns": 37375038,
     "asymmetric": 0,
+    "cells": 1492478,
     "return_share": 0.0037375,
-    "falls_by": 1.4434
+    "falls_by": 1.4434,
+    "cells_grow_by": 3.8442
    }
   ],
   "RRRRLLLL": [
@@ -48,6 +57,7 @@
     "edge": false,
     "returns": 18987,
     "asymmetric": 0,
+    "cells": 4494,
     "return_share": 0.018987
    },
    {
@@ -55,32 +65,40 @@
     "edge": false,
     "returns": 127816,
     "asymmetric": 0,
+    "cells": 17152,
     "return_share": 0.0127816,
-    "falls_by": 1.4855
+    "falls_by": 1.4855,
+    "cells_grow_by": 3.8166
    },
    {
     "steps": 100000000,
     "edge": false,
     "returns": 877062,
     "asymmetric": 0,
+    "cells": 66984,
     "return_share": 0.00877062,
-    "falls_by": 1.4573
+    "falls_by": 1.4573,
+    "cells_grow_by": 3.9053
    },
    {
     "steps": 1000000000,
     "edge": false,
     "returns": 6030045,
     "asymmetric": 0,
+    "cells": 258672,
     "return_share": 0.00603005,
-    "falls_by": 1.4545
+    "falls_by": 1.4545,
+    "cells_grow_by": 3.8617
    },
    {
     "steps": 10000000000,
     "edge": false,
     "returns": 41645162,
     "asymmetric": 0,
+    "cells": 993414,
     "return_share": 0.00416452,
-    "falls_by": 1.448
+    "falls_by": 1.448,
+    "cells_grow_by": 3.8404
    }
   ]
  }
