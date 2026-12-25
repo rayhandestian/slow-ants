@@ -1,0 +1,2654 @@
+{
+ "checkpoints": [
+  100000000,
+  1000000000,
+  10000000000
+ ],
+ "side": 2048,
+ "radius": 6,
+ "least_reads": 1000,
+ "rules": {
+  "RRRLL": {
+   "parities": "one parity",
+   "s": "4",
+   "classes": "00001"
+  },
+  "RRRRRLL": {
+   "parities": "one parity",
+   "s": "6",
+   "classes": "0000001"
+  },
+  "RRRRRLLLL": {
+   "parities": "one parity",
+   "s": "7/2",
+   "classes": "000000101"
+  },
+  "RRRRRRLRL": {
+   "parities": "one parity",
+   "s": "7/2",
+   "classes": "000000011"
+  },
+  "RRRRRLRL": {
+   "parities": "two parities, independent",
+   "s": "3",
+   "classes": "02020231"
+  },
+  "RRRRLRLR": {
+   "parities": "two parities, independent",
+   "s": "3",
+   "classes": "02020132"
+  },
+  "RRRLLRLL": {
+   "parities": "two parities, independent",
+   "s": "3",
+   "classes": "02023201"
+  },
+  "RRRRLL": {
+   "parities": "two parities, all runs even",
+   "s": "5",
+   "classes": "020201"
+  },
+  "RRRRRRLL": {
+   "parities": "two parities, all runs even",
+   "s": "7",
+   "classes": "02020201"
+  },
+  "RRLLRRLLLL": {
+   "parities": "two parities, all runs even",
+   "s": "4",
+   "classes": "0201020101"
+  }
+ },
+ "ants": {
+  "RRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.2223814,
+    "tests": {
+     "all reads": {
+      "chi2": 0.034,
+      "dof": 3,
+      "reads": 80000437,
+      "per_dof": 0.0113
+     },
+     "situations": {
+      "chi2": 661.316,
+      "dof": 732,
+      "reads": 79921677,
+      "per_dof": 0.9034
+     },
+     "situations, by class and letter": {
+      "chi2": 390.15,
+      "dof": 448,
+      "reads": 59924198,
+      "per_dof": 0.8709
+     },
+     "situations, letter balance": {
+      "chi2": 235.313,
+      "dof": 244,
+      "reads": 79921677,
+      "per_dof": 0.9644
+     },
+     "cells": {
+      "chi2": 740.365,
+      "dof": 1014,
+      "reads": 77333864,
+      "per_dof": 0.7301
+     },
+     "home, jointly": {
+      "chi2": 3576.247,
+      "dof": 1260,
+      "reads": 22206933,
+      "per_dof": 2.8383
+     }
+    },
+    "largest": {
+     "neighbours": "0000000100000000",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 3592624,
+     "worst": 0.000486,
+     "shares": [
+      0.249796,
+      0.250486,
+      0.250138,
+      0.249581
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.2223823,
+    "tests": {
+     "all reads": {
+      "chi2": 0.006,
+      "dof": 3,
+      "reads": 800000600,
+      "per_dof": 0.002
+     },
+     "situations": {
+      "chi2": 1209.28,
+      "dof": 1341,
+      "reads": 799929022,
+      "per_dof": 0.9018
+     },
+     "situations, by class and letter": {
+      "chi2": 689.576,
+      "dof": 806,
+      "reads": 599910072,
+      "per_dof": 0.8556
+     },
+     "situations, letter balance": {
+      "chi2": 441.209,
+      "dof": 447,
+      "reads": 799929022,
+      "per_dof": 0.987
+     },
+     "cells": {
+      "chi2": 736.12,
+      "dof": 1014,
+      "reads": 773291188,
+      "per_dof": 0.726
+     },
+     "home, jointly": {
+      "chi2": 3706.495,
+      "dof": 1380,
+      "reads": 222373656,
+      "per_dof": 2.6859
+     }
+    },
+    "largest": {
+     "neighbours": "0001010000000000",
+     "heading": 0,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 8987285,
+     "worst": 0.00026,
+     "shares": [
+      0.249772,
+      0.25026,
+      0.25015,
+      0.249818
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.2224211,
+    "tests": {
+     "all reads": {
+      "chi2": 0.001,
+      "dof": 3,
+      "reads": 8000000777,
+      "per_dof": 0.0003
+     },
+     "situations": {
+      "chi2": 1754.837,
+      "dof": 1776,
+      "reads": 7999909693,
+      "per_dof": 0.9881
+     },
+     "situations, by class and letter": {
+      "chi2": 1202.698,
+      "dof": 1184,
+      "reads": 5999933558,
+      "per_dof": 1.0158
+     },
+     "situations, letter balance": {
+      "chi2": 552.423,
+      "dof": 592,
+      "reads": 7999909693,
+      "per_dof": 0.9331
+     },
+     "cells": {
+      "chi2": 747.642,
+      "dof": 1014,
+      "reads": 7733034349,
+      "per_dof": 0.7373
+     },
+     "home, jointly": {
+      "chi2": 3954.454,
+      "dof": 1380,
+      "reads": 2224122133,
+      "per_dof": 2.8655
+     }
+    },
+    "largest": {
+     "neighbours": "0101000001000101",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 1403723,
+     "worst": 0.001411,
+     "shares": [
+      0.249462,
+      0.251411,
+      0.249226,
+      0.249901
+     ]
+    }
+   }
+  ],
+  "RRRRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.4333136,
+    "tests": {
+     "all reads": {
+      "chi2": 0.013,
+      "dof": 5,
+      "reads": 85714504,
+      "per_dof": 0.0026
+     },
+     "situations": {
+      "chi2": 1152.568,
+      "dof": 740,
+      "reads": 85678447,
+      "per_dof": 1.5575
+     },
+     "situations, by class and letter": {
+      "chi2": 977.316,
+      "dof": 592,
+      "reads": 71398905,
+      "per_dof": 1.6509
+     },
+     "situations, letter balance": {
+      "chi2": 175.34,
+      "dof": 148,
+      "reads": 85678447,
+      "per_dof": 1.1847
+     },
+     "cells": {
+      "chi2": 1623.771,
+      "dof": 1465,
+      "reads": 85509232,
+      "per_dof": 1.1084
+     },
+     "home, jointly": {
+      "chi2": 150509.52,
+      "dof": 5180,
+      "reads": 43184964,
+      "per_dof": 29.0559
+     }
+    },
+    "largest": {
+     "neighbours": "0000000100000000",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 2946739,
+     "worst": 0.000648,
+     "shares": [
+      0.166451,
+      0.16622,
+      0.166881,
+      0.167314,
+      0.166892,
+      0.166241
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.4333299,
+    "tests": {
+     "all reads": {
+      "chi2": 0.002,
+      "dof": 5,
+      "reads": 857143152,
+      "per_dof": 0.0005
+     },
+     "situations": {
+      "chi2": 1676.784,
+      "dof": 1080,
+      "reads": 857068577,
+      "per_dof": 1.5526
+     },
+     "situations, by class and letter": {
+      "chi2": 1350.319,
+      "dof": 864,
+      "reads": 714223949,
+      "per_dof": 1.5629
+     },
+     "situations, letter balance": {
+      "chi2": 327.131,
+      "dof": 216,
+      "reads": 857068577,
+      "per_dof": 1.5145
+     },
+     "cells": {
+      "chi2": 1815.28,
+      "dof": 1685,
+      "reads": 855311657,
+      "per_dof": 1.0773
+     },
+     "home, jointly": {
+      "chi2": 192706.242,
+      "dof": 5740,
+      "reads": 433286619,
+      "per_dof": 33.5725
+     }
+    },
+    "largest": {
+     "neighbours": "0000010001000000",
+     "heading": 2,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 4916160,
+     "worst": 0.001271,
+     "shares": [
+      0.165396,
+      0.16718,
+      0.166619,
+      0.166796,
+      0.167393,
+      0.166615
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.433332,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 8571428930,
+      "per_dof": 0.0001
+     },
+     "situations": {
+      "chi2": 2541.858,
+      "dof": 1820,
+      "reads": 8571347088,
+      "per_dof": 1.3966
+     },
+     "situations, by class and letter": {
+      "chi2": 1999.702,
+      "dof": 1440,
+      "reads": 7142785800,
+      "per_dof": 1.3887
+     },
+     "situations, letter balance": {
+      "chi2": 533.089,
+      "dof": 364,
+      "reads": 8571347088,
+      "per_dof": 1.4645
+     },
+     "cells": {
+      "chi2": 1931.065,
+      "dof": 1690,
+      "reads": 8553097232,
+      "per_dof": 1.1426
+     },
+     "home, jointly": {
+      "chi2": 184186.065,
+      "dof": 6020,
+      "reads": 4333314127,
+      "per_dof": 30.5957
+     }
+    },
+    "largest": {
+     "neighbours": "0001010001000000",
+     "heading": 0,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 4974817,
+     "worst": 0.001102,
+     "shares": [
+      0.166705,
+      0.166173,
+      0.166716,
+      0.167768,
+      0.166244,
+      0.166393
+     ]
+    }
+   }
+  ],
+  "RRRRRLLLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.1486125,
+    "tests": {
+     "all reads": {
+      "chi2": 0.213,
+      "dof": 7,
+      "reads": 100000000,
+      "per_dof": 0.0304
+     },
+     "situations": {
+      "chi2": 1738.363,
+      "dof": 1893,
+      "reads": 99807359,
+      "per_dof": 0.9183
+     },
+     "situations, by class and letter": {
+      "chi2": 1406.994,
+      "dof": 1545,
+      "reads": 99761474,
+      "per_dof": 0.9107
+     },
+     "situations, letter balance": {
+      "chi2": 276.344,
+      "dof": 280,
+      "reads": 77664599,
+      "per_dof": 0.9869
+     },
+     "cells": {
+      "chi2": 1347.245,
+      "dof": 2366,
+      "reads": 91389944,
+      "per_dof": 0.5694
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0100000100000000",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "reads": 1051641,
+     "worst": 0.000858,
+     "shares": [
+      0.143715,
+      0.142874,
+      0.142578,
+      0.142346,
+      0.142994,
+      0.142634,
+      0.142859
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.1486363,
+    "tests": {
+     "all reads": {
+      "chi2": 0.043,
+      "dof": 7,
+      "reads": 1000000000,
+      "per_dof": 0.0061
+     },
+     "situations": {
+      "chi2": 3072.412,
+      "dof": 3502,
+      "reads": 999832916,
+      "per_dof": 0.8773
+     },
+     "situations, by class and letter": {
+      "chi2": 2337.37,
+      "dof": 2752,
+      "reads": 999744839,
+      "per_dof": 0.8493
+     },
+     "situations, letter balance": {
+      "chi2": 525.551,
+      "dof": 517,
+      "reads": 777700449,
+      "per_dof": 1.0165
+     },
+     "cells": {
+      "chi2": 1440.204,
+      "dof": 2366,
+      "reads": 913788301,
+      "per_dof": 0.6087
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0100010000000000",
+     "heading": 1,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "reads": 1418068,
+     "worst": 0.000835,
+     "shares": [
+      0.142899,
+      0.14277,
+      0.14298,
+      0.143501,
+      0.142999,
+      0.142022,
+      0.14283
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.148612,
+    "tests": {
+     "all reads": {
+      "chi2": 0.008,
+      "dof": 7,
+      "reads": 10000000000,
+      "per_dof": 0.0011
+     },
+     "situations": {
+      "chi2": 4655.981,
+      "dof": 4816,
+      "reads": 9999882682,
+      "per_dof": 0.9668
+     },
+     "situations, by class and letter": {
+      "chi2": 3724.952,
+      "dof": 3932,
+      "reads": 9999796552,
+      "per_dof": 0.9473
+     },
+     "situations, letter balance": {
+      "chi2": 756.599,
+      "dof": 704,
+      "reads": 7777743975,
+      "per_dof": 1.0747
+     },
+     "cells": {
+      "chi2": 1352.363,
+      "dof": 2366,
+      "reads": 9137743475,
+      "per_dof": 0.5716
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0000000100000001",
+     "heading": 1,
+     "colours": [
+      6,
+      8
+     ],
+     "reads": 1261201,
+     "worst": 0.001018,
+     "shares": [
+      0.501018,
+      0.498982
+     ]
+    }
+   }
+  ],
+  "RRRRRRLRL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.1485108,
+    "tests": {
+     "all reads": {
+      "chi2": 0.19,
+      "dof": 7,
+      "reads": 100000000,
+      "per_dof": 0.0271
+     },
+     "situations": {
+      "chi2": 1476.527,
+      "dof": 1909,
+      "reads": 99809094,
+      "per_dof": 0.7735
+     },
+     "situations, by class and letter": {
+      "chi2": 1083.643,
+      "dof": 1400,
+      "reads": 66570986,
+      "per_dof": 0.774
+     },
+     "situations, letter balance": {
+      "chi2": 382.884,
+      "dof": 494,
+      "reads": 99809094,
+      "per_dof": 0.7751
+     },
+     "cells": {
+      "chi2": 997.134,
+      "dof": 2366,
+      "reads": 91403265,
+      "per_dof": 0.4214
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0101000000000000",
+     "heading": 1,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "reads": 1052033,
+     "worst": 0.000664,
+     "shares": [
+      0.142307,
+      0.14248,
+      0.14276,
+      0.142842,
+      0.14295,
+      0.143521,
+      0.143139
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.1485966,
+    "tests": {
+     "all reads": {
+      "chi2": 0.036,
+      "dof": 7,
+      "reads": 1000000000,
+      "per_dof": 0.0052
+     },
+     "situations": {
+      "chi2": 2792.401,
+      "dof": 3472,
+      "reads": 999829020,
+      "per_dof": 0.8043
+     },
+     "situations, by class and letter": {
+      "chi2": 2085.053,
+      "dof": 2490,
+      "reads": 666585444,
+      "per_dof": 0.8374
+     },
+     "situations, letter balance": {
+      "chi2": 659.842,
+      "dof": 912,
+      "reads": 999829020,
+      "per_dof": 0.7235
+     },
+     "cells": {
+      "chi2": 1061.946,
+      "dof": 2366,
+      "reads": 913822330,
+      "per_dof": 0.4488
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0000010000000001",
+     "heading": 2,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "reads": 1418935,
+     "worst": 0.000747,
+     "shares": [
+      0.143165,
+      0.143546,
+      0.142596,
+      0.14211,
+      0.142645,
+      0.143095,
+      0.142842
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.1486124,
+    "tests": {
+     "all reads": {
+      "chi2": 0.006,
+      "dof": 7,
+      "reads": 10000000000,
+      "per_dof": 0.0009
+     },
+     "situations": {
+      "chi2": 3925.287,
+      "dof": 4816,
+      "reads": 9999882209,
+      "per_dof": 0.8151
+     },
+     "situations, by class and letter": {
+      "chi2": 2884.988,
+      "dof": 3485,
+      "reads": 6666632900,
+      "per_dof": 0.8278
+     },
+     "situations, letter balance": {
+      "chi2": 1004.749,
+      "dof": 1296,
+      "reads": 9999882209,
+      "per_dof": 0.7753
+     },
+     "cells": {
+      "chi2": 1139.639,
+      "dof": 2366,
+      "reads": 9138017282,
+      "per_dof": 0.4817
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0000000001010101",
+     "heading": 3,
+     "colours": [
+      7,
+      8
+     ],
+     "reads": 3190344,
+     "worst": 0.000864,
+     "shares": [
+      0.499136,
+      0.500864
+     ]
+    }
+   }
+  ],
+  "RRRRRLRL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.0687319,
+    "tests": {
+     "all reads": {
+      "chi2": 0.558,
+      "dof": 4,
+      "reads": 75002560,
+      "per_dof": 0.1395
+     },
+     "situations": {
+      "chi2": 11885.294,
+      "dof": 12658,
+      "reads": 67310251,
+      "per_dof": 0.939
+     },
+     "situations, by class and letter": {
+      "chi2": 7767.971,
+      "dof": 8504,
+      "reads": 55274606,
+      "per_dof": 0.9134
+     },
+     "situations, letter balance": {
+      "chi2": 3054.55,
+      "dof": 3165,
+      "reads": 33654755,
+      "per_dof": 0.9651
+     },
+     "cells": {
+      "chi2": 814.426,
+      "dof": 1352,
+      "reads": 55261926,
+      "per_dof": 0.6024
+     },
+     "home, jointly": {
+      "chi2": 7635.774,
+      "dof": 5120,
+      "reads": 6363313,
+      "per_dof": 1.4914
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.0687547,
+    "tests": {
+     "all reads": {
+      "chi2": 0.121,
+      "dof": 4,
+      "reads": 750003748,
+      "per_dof": 0.0301
+     },
+     "situations": {
+      "chi2": 45125.267,
+      "dof": 48194,
+      "reads": 737155329,
+      "per_dof": 0.9363
+     },
+     "situations, by class and letter": {
+      "chi2": 33426.02,
+      "dof": 35877,
+      "reads": 614047643,
+      "per_dof": 0.9317
+     },
+     "situations, letter balance": {
+      "chi2": 11424.664,
+      "dof": 12051,
+      "reads": 368579129,
+      "per_dof": 0.948
+     },
+     "cells": {
+      "chi2": 854.595,
+      "dof": 1352,
+      "reads": 552352983,
+      "per_dof": 0.6321
+     },
+     "home, jointly": {
+      "chi2": 10411.169,
+      "dof": 7168,
+      "reads": 67994251,
+      "per_dof": 1.4525
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.0687177,
+    "tests": {
+     "all reads": {
+      "chi2": 0.023,
+      "dof": 4,
+      "reads": 7500005225,
+      "per_dof": 0.0057
+     },
+     "situations": {
+      "chi2": 99203.69,
+      "dof": 102922,
+      "reads": 7481430068,
+      "per_dof": 0.9639
+     },
+     "situations, by class and letter": {
+      "chi2": 72515.87,
+      "dof": 75510,
+      "reads": 6233263193,
+      "per_dof": 0.9603
+     },
+     "situations, letter balance": {
+      "chi2": 24886.032,
+      "dof": 25729,
+      "reads": 3740713213,
+      "per_dof": 0.9672
+     },
+     "cells": {
+      "chi2": 814.116,
+      "dof": 1352,
+      "reads": 5522264857,
+      "per_dof": 0.6022
+     },
+     "home, jointly": {
+      "chi2": 11566.507,
+      "dof": 8192,
+      "reads": 686827444,
+      "per_dof": 1.4119
+     }
+    },
+    "largest": {
+     "neighbours": "0010001001101000",
+     "heading": 1,
+     "colours": [
+      0,
+      2,
+      4
+     ],
+     "reads": 2818598,
+     "worst": 0.00108,
+     "shares": [
+      0.334413,
+      0.332652,
+      0.332935
+     ]
+    }
+   }
+  ],
+  "RRRRLRLR": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.0689042,
+    "tests": {
+     "all reads": {
+      "chi2": 0.587,
+      "dof": 4,
+      "reads": 75001644,
+      "per_dof": 0.1467
+     },
+     "situations": {
+      "chi2": 11585.624,
+      "dof": 12650,
+      "reads": 67316645,
+      "per_dof": 0.9159
+     },
+     "situations, by class and letter": {
+      "chi2": 7579.556,
+      "dof": 8507,
+      "reads": 55285418,
+      "per_dof": 0.891
+     },
+     "situations, letter balance": {
+      "chi2": 2956.099,
+      "dof": 3160,
+      "reads": 33656235,
+      "per_dof": 0.9355
+     },
+     "cells": {
+      "chi2": 861.735,
+      "dof": 1352,
+      "reads": 55336788,
+      "per_dof": 0.6374
+     },
+     "home, jointly": {
+      "chi2": 8755.345,
+      "dof": 5120,
+      "reads": 6379578,
+      "per_dof": 1.71
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.0687373,
+    "tests": {
+     "all reads": {
+      "chi2": 0.133,
+      "dof": 4,
+      "reads": 750002514,
+      "per_dof": 0.0332
+     },
+     "situations": {
+      "chi2": 44207.475,
+      "dof": 48184,
+      "reads": 737157958,
+      "per_dof": 0.9175
+     },
+     "situations, by class and letter": {
+      "chi2": 32699.891,
+      "dof": 35858,
+      "reads": 614033289,
+      "per_dof": 0.9119
+     },
+     "situations, letter balance": {
+      "chi2": 11223.69,
+      "dof": 12044,
+      "reads": 368578273,
+      "per_dof": 0.9319
+     },
+     "cells": {
+      "chi2": 903.407,
+      "dof": 1352,
+      "reads": 552327672,
+      "per_dof": 0.6682
+     },
+     "home, jointly": {
+      "chi2": 11681.535,
+      "dof": 7168,
+      "reads": 67974106,
+      "per_dof": 1.6297
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.0687221,
+    "tests": {
+     "all reads": {
+      "chi2": 0.025,
+      "dof": 4,
+      "reads": 7500003415,
+      "per_dof": 0.0062
+     },
+     "situations": {
+      "chi2": 98870.485,
+      "dof": 102866,
+      "reads": 7481413620,
+      "per_dof": 0.9612
+     },
+     "situations, by class and letter": {
+      "chi2": 72168.628,
+      "dof": 75482,
+      "reads": 6233266224,
+      "per_dof": 0.9561
+     },
+     "situations, letter balance": {
+      "chi2": 24973.8,
+      "dof": 25720,
+      "reads": 3740712007,
+      "per_dof": 0.971
+     },
+     "cells": {
+      "chi2": 800.364,
+      "dof": 1352,
+      "reads": 5522218584,
+      "per_dof": 0.592
+     },
+     "home, jointly": {
+      "chi2": 11961.209,
+      "dof": 8192,
+      "reads": 686868730,
+      "per_dof": 1.4601
+     }
+    },
+    "largest": {
+     "neighbours": "1000101001100010",
+     "heading": 2,
+     "colours": [
+      1,
+      3,
+      7
+     ],
+     "reads": 2819559,
+     "worst": 0.001037,
+     "shares": [
+      0.333934,
+      0.332296,
+      0.33377
+     ]
+    }
+   }
+  ],
+  "RRRLLRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.0687227,
+    "tests": {
+     "all reads": {
+      "chi2": 0.714,
+      "dof": 4,
+      "reads": 75001696,
+      "per_dof": 0.1786
+     },
+     "situations": {
+      "chi2": 12587.009,
+      "dof": 12664,
+      "reads": 67320082,
+      "per_dof": 0.9939
+     },
+     "situations, by class and letter": {
+      "chi2": 4299.842,
+      "dof": 4355,
+      "reads": 43244467,
+      "per_dof": 0.9873
+     },
+     "situations, letter balance": {
+      "chi2": 6342.934,
+      "dof": 6332,
+      "reads": 67320082,
+      "per_dof": 1.0017
+     },
+     "cells": {
+      "chi2": 748.249,
+      "dof": 1352,
+      "reads": 55252254,
+      "per_dof": 0.5534
+     },
+     "home, jointly": {
+      "chi2": 5591.013,
+      "dof": 5120,
+      "reads": 6360323,
+      "per_dof": 1.092
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.0687031,
+    "tests": {
+     "all reads": {
+      "chi2": 0.155,
+      "dof": 4,
+      "reads": 750002502,
+      "per_dof": 0.0388
+     },
+     "situations": {
+      "chi2": 47608.859,
+      "dof": 48206,
+      "reads": 737177923,
+      "per_dof": 0.9876
+     },
+     "situations, by class and letter": {
+      "chi2": 23545.467,
+      "dof": 23526,
+      "reads": 490908895,
+      "per_dof": 1.0008
+     },
+     "situations, letter balance": {
+      "chi2": 23530.584,
+      "dof": 24103,
+      "reads": 737177923,
+      "per_dof": 0.9763
+     },
+     "cells": {
+      "chi2": 725.881,
+      "dof": 1352,
+      "reads": 552200965,
+      "per_dof": 0.5369
+     },
+     "home, jointly": {
+      "chi2": 8474.2,
+      "dof": 7168,
+      "reads": 67939616,
+      "per_dof": 1.1822
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.068712,
+    "tests": {
+     "all reads": {
+      "chi2": 0.029,
+      "dof": 4,
+      "reads": 7500003461,
+      "per_dof": 0.0073
+     },
+     "situations": {
+      "chi2": 101825.785,
+      "dof": 102886,
+      "reads": 7481413250,
+      "per_dof": 0.9897
+     },
+     "situations, by class and letter": {
+      "chi2": 47769.42,
+      "dof": 48113,
+      "reads": 4985119622,
+      "per_dof": 0.9929
+     },
+     "situations, letter balance": {
+      "chi2": 50752.625,
+      "dof": 51443,
+      "reads": 7481413250,
+      "per_dof": 0.9866
+     },
+     "cells": {
+      "chi2": 709.849,
+      "dof": 1352,
+      "reads": 5521948822,
+      "per_dof": 0.525
+     },
+     "home, jointly": {
+      "chi2": 9988.926,
+      "dof": 8192,
+      "reads": 686768440,
+      "per_dof": 1.2194
+     }
+    },
+    "largest": {
+     "neighbours": "1010000000100000",
+     "heading": 3,
+     "colours": [
+      1,
+      3,
+      5
+     ],
+     "reads": 1154476,
+     "worst": 0.001638,
+     "shares": [
+      0.332153,
+      0.332876,
+      0.334971
+     ]
+    }
+   }
+  ],
+  "RRRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.3707403,
+    "tests": {
+     "all reads": {
+      "chi2": 0.018,
+      "dof": 3,
+      "reads": 83333623,
+      "per_dof": 0.006
+     },
+     "situations": {
+      "chi2": 13292925.572,
+      "dof": 2971,
+      "reads": 82806491,
+      "per_dof": 4474.226
+     },
+     "situations, by class and letter": {
+      "chi2": 1322.526,
+      "dof": 1730,
+      "reads": 66194752,
+      "per_dof": 0.7645
+     },
+     "situations, letter balance": {
+      "chi2": 13291532.416,
+      "dof": 1053,
+      "reads": 49709366,
+      "per_dof": 12622.5379
+     },
+     "cells": {
+      "chi2": 4252011.004,
+      "dof": 858,
+      "reads": 82557208,
+      "per_dof": 4955.7238
+     },
+     "home, jointly": {
+      "chi2": 337497955.792,
+      "dof": 1205,
+      "reads": 36959815,
+      "per_dof": 280081.2911
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000000000",
+     "heading": 0,
+     "colours": [
+      0,
+      2,
+      4
+     ],
+     "reads": 1189531,
+     "worst": 0.000321,
+     "shares": [
+      0.333464,
+      0.333013,
+      0.333523
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.3707441,
+    "tests": {
+     "all reads": {
+      "chi2": 0.003,
+      "dof": 3,
+      "reads": 833333724,
+      "per_dof": 0.0011
+     },
+     "situations": {
+      "chi2": 133757683.078,
+      "dof": 4894,
+      "reads": 833012341,
+      "per_dof": 27330.9528
+     },
+     "situations, by class and letter": {
+      "chi2": 2614.123,
+      "dof": 2888,
+      "reads": 666338866,
+      "per_dof": 0.9052
+     },
+     "situations, letter balance": {
+      "chi2": 133754942.11,
+      "dof": 1726,
+      "reads": 499844751,
+      "per_dof": 77494.1727
+     },
+     "cells": {
+      "chi2": 42520427.42,
+      "dof": 975,
+      "reads": 825952596,
+      "per_dof": 43610.6948
+     },
+     "home, jointly": {
+      "chi2": 3395598273.095,
+      "dof": 1311,
+      "reads": 370392711,
+      "per_dof": 2590082.5882
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000010100",
+     "heading": 2,
+     "colours": [
+      0,
+      2,
+      4
+     ],
+     "reads": 1323697,
+     "worst": 0.666667,
+     "shares": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.3707339,
+    "tests": {
+     "all reads": {
+      "chi2": 0.001,
+      "dof": 3,
+      "reads": 8333333876,
+      "per_dof": 0.0002
+     },
+     "situations": {
+      "chi2": 1337849564.842,
+      "dof": 5919,
+      "reads": 8333117767,
+      "per_dof": 226026.2823
+     },
+     "situations, by class and letter": {
+      "chi2": 3125.174,
+      "dof": 3597,
+      "reads": 6666459889,
+      "per_dof": 0.8688
+     },
+     "situations, letter balance": {
+      "chi2": 1337846365.384,
+      "dof": 2060,
+      "reads": 4999887463,
+      "per_dof": 649439.9832
+     },
+     "cells": {
+      "chi2": 425201105.253,
+      "dof": 986,
+      "reads": 8259509101,
+      "per_dof": 431238.4435
+     },
+     "home, jointly": {
+      "chi2": 33954073305.408,
+      "dof": 1311,
+      "reads": 3703825726,
+      "per_dof": 25899369.4168
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000010100",
+     "heading": 2,
+     "colours": [
+      0,
+      2,
+      4
+     ],
+     "reads": 13233610,
+     "worst": 0.666667,
+     "shares": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "RRRRRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.5236402,
+    "tests": {
+     "all reads": {
+      "chi2": 0.011,
+      "dof": 5,
+      "reads": 87500186,
+      "per_dof": 0.0022
+     },
+     "situations": {
+      "chi2": 17008094.815,
+      "dof": 3789,
+      "reads": 87194284,
+      "per_dof": 4488.8083
+     },
+     "situations, by class and letter": {
+      "chi2": 2258.936,
+      "dof": 2670,
+      "reads": 74700544,
+      "per_dof": 0.846
+     },
+     "situations, letter balance": {
+      "chi2": 17005746.912,
+      "dof": 817,
+      "reads": 49842736,
+      "per_dof": 20814.8677
+     },
+     "cells": {
+      "chi2": 3955791.43,
+      "dof": 993,
+      "reads": 87338990,
+      "per_dof": 3983.6772
+     },
+     "home, jointly": {
+      "chi2": 942812411.941,
+      "dof": 4065,
+      "reads": 52046496,
+      "per_dof": 231934.1727
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000000000",
+     "heading": 0,
+     "colours": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "reads": 1114512,
+     "worst": 0.000588,
+     "shares": [
+      0.250331,
+      0.250276,
+      0.24998,
+      0.249412
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.5236274,
+    "tests": {
+     "all reads": {
+      "chi2": 0.002,
+      "dof": 5,
+      "reads": 875000238,
+      "per_dof": 0.0004
+     },
+     "situations": {
+      "chi2": 170591031.894,
+      "dof": 5816,
+      "reads": 874565829,
+      "per_dof": 29331.3329
+     },
+     "situations, by class and letter": {
+      "chi2": 3479.049,
+      "dof": 4108,
+      "reads": 749569340,
+      "per_dof": 0.8469
+     },
+     "situations, letter balance": {
+      "chi2": 170587413.576,
+      "dof": 1252,
+      "reads": 499778057,
+      "per_dof": 136251.9278
+     },
+     "cells": {
+      "chi2": 39587744.884,
+      "dof": 1447,
+      "reads": 874213711,
+      "per_dof": 27358.4968
+     },
+     "home, jointly": {
+      "chi2": 9847550238.038,
+      "dof": 4732,
+      "reads": 523509494,
+      "per_dof": 2081054.5727
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000100010",
+     "heading": 2,
+     "colours": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "reads": 1433554,
+     "worst": 0.75,
+     "shares": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.5236275,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 8750000304,
+      "per_dof": 0.0001
+     },
+     "situations": {
+      "chi2": 1706731522.227,
+      "dof": 8212,
+      "reads": 8749772747,
+      "per_dof": 207833.8434
+     },
+     "situations, by class and letter": {
+      "chi2": 5254.206,
+      "dof": 5966,
+      "reads": 7499765878,
+      "per_dof": 0.8807
+     },
+     "situations, letter balance": {
+      "chi2": 1706726140.726,
+      "dof": 1742,
+      "reads": 4999888354,
+      "per_dof": 979750.9419
+     },
+     "cells": {
+      "chi2": 395862438.561,
+      "dof": 1622,
+      "reads": 8742478266,
+      "per_dof": 244058.2235
+     },
+     "home, jointly": {
+      "chi2": 98470840844.567,
+      "dof": 4732,
+      "reads": 5235097434,
+      "per_dof": 20809560.618
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000010100",
+     "heading": 2,
+     "colours": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "reads": 6970354,
+     "worst": 0.75,
+     "shares": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "RRLLRRLLLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.1339734,
+    "tests": {
+     "all reads": {
+      "chi2": 0.849,
+      "dof": 7,
+      "reads": 100000000,
+      "per_dof": 0.1213
+     },
+     "situations": {
+      "chi2": 9738264.299,
+      "dof": 8944,
+      "reads": 99163138,
+      "per_dof": 1088.8041
+     },
+     "situations, by class and letter": {
+      "chi2": 6180.255,
+      "dof": 6515,
+      "reads": 98880942,
+      "per_dof": 0.9486
+     },
+     "situations, letter balance": {
+      "chi2": 9731183.346,
+      "dof": 1423,
+      "reads": 49726912,
+      "per_dof": 6838.4985
+     },
+     "cells": {
+      "chi2": 3939142.101,
+      "dof": 2222,
+      "reads": 95055141,
+      "per_dof": 1772.7912
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0000000000000000",
+     "heading": 0,
+     "colours": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "reads": 1150941,
+     "worst": 0.00025,
+     "shares": [
+      0.200094,
+      0.200248,
+      0.199865,
+      0.19975,
+      0.200043
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.1340032,
+    "tests": {
+     "all reads": {
+      "chi2": 0.143,
+      "dof": 7,
+      "reads": 1000000000,
+      "per_dof": 0.0205
+     },
+     "situations": {
+      "chi2": 98024803.134,
+      "dof": 13190,
+      "reads": 999610434,
+      "per_dof": 7431.7516
+     },
+     "situations, by class and letter": {
+      "chi2": 9826.589,
+      "dof": 10232,
+      "reads": 999445900,
+      "per_dof": 0.9604
+     },
+     "situations, letter balance": {
+      "chi2": 98014150.9,
+      "dof": 2018,
+      "reads": 499886754,
+      "per_dof": 48569.9459
+     },
+     "cells": {
+      "chi2": 39412683.927,
+      "dof": 2294,
+      "reads": 951000933,
+      "per_dof": 17180.7689
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0000010100000000",
+     "heading": 1,
+     "colours": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "reads": 1124900,
+     "worst": 0.300757,
+     "shares": [
+      0.499243,
+      0.0,
+      0.500757,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.1340078,
+    "tests": {
+     "all reads": {
+      "chi2": 0.019,
+      "dof": 7,
+      "reads": 10000000000,
+      "per_dof": 0.0028
+     },
+     "situations": {
+      "chi2": 980355826.25,
+      "dof": 15078,
+      "reads": 9999841631,
+      "per_dof": 65018.9565
+     },
+     "situations, by class and letter": {
+      "chi2": 11785.099,
+      "dof": 11991,
+      "reads": 9999788324,
+      "per_dof": 0.9828
+     },
+     "situations, letter balance": {
+      "chi2": 980343306.481,
+      "dof": 2271,
+      "reads": 4999950161,
+      "per_dof": 431679.131
+     },
+     "cells": {
+      "chi2": 394089559.278,
+      "dof": 2296,
+      "reads": 9510251198,
+      "per_dof": 171641.7941
+     },
+     "home, jointly": null
+    },
+    "largest": {
+     "neighbours": "0001010010001010",
+     "heading": 0,
+     "colours": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "reads": 1200903,
+     "worst": 0.301049,
+     "shares": [
+      0.501049,
+      0.0,
+      0.498951,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "yardstick": {
+  "RRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.222493,
+    "tests": {
+     "all reads": {
+      "chi2": 1.592,
+      "dof": 3,
+      "reads": 80002338,
+      "per_dof": 0.5306
+     },
+     "situations": {
+      "chi2": 734.247,
+      "dof": 735,
+      "reads": 79924843,
+      "per_dof": 0.999
+     },
+     "situations, by class and letter": {
+      "chi2": 439.282,
+      "dof": 452,
+      "reads": 59930281,
+      "per_dof": 0.9719
+     },
+     "situations, letter balance": {
+      "chi2": 255.382,
+      "dof": 245,
+      "reads": 79924843,
+      "per_dof": 1.0424
+     },
+     "cells": {
+      "chi2": 1014.265,
+      "dof": 1014,
+      "reads": 77341243,
+      "per_dof": 1.0003
+     },
+     "home, jointly": {
+      "chi2": 1229.218,
+      "dof": 1260,
+      "reads": 22218069,
+      "per_dof": 0.9756
+     }
+    },
+    "largest": {
+     "neighbours": "0000000000000100",
+     "heading": 2,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 3597470,
+     "worst": 0.000403,
+     "shares": [
+      0.250378,
+      0.249855,
+      0.249597,
+      0.25017
+     ]
+    }
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.2223533,
+    "tests": {
+     "all reads": {
+      "chi2": 3.69,
+      "dof": 3,
+      "reads": 799986733,
+      "per_dof": 1.23
+     },
+     "situations": {
+      "chi2": 1365.158,
+      "dof": 1347,
+      "reads": 799916991,
+      "per_dof": 1.0135
+     },
+     "situations, by class and letter": {
+      "chi2": 809.29,
+      "dof": 802,
+      "reads": 599880159,
+      "per_dof": 1.0091
+     },
+     "situations, letter balance": {
+      "chi2": 464.219,
+      "dof": 449,
+      "reads": 799916991,
+      "per_dof": 1.0339
+     },
+     "cells": {
+      "chi2": 1083.588,
+      "dof": 1014,
+      "reads": 773268113,
+      "per_dof": 1.0686
+     },
+     "home, jointly": {
+      "chi2": 1289.099,
+      "dof": 1380,
+      "reads": 222344506,
+      "per_dof": 0.9341
+     }
+    },
+    "largest": {
+     "neighbours": "0000010001000000",
+     "heading": 2,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 8985089,
+     "worst": 0.000297,
+     "shares": [
+      0.250194,
+      0.249703,
+      0.250086,
+      0.250017
+     ]
+    }
+   }
+  ],
+  "RRRRLL": [
+   {
+    "steps": 100000000,
+    "period": null,
+    "home_share": 0.3349684,
+    "tests": {
+     "all reads": {
+      "chi2": 5.672,
+      "dof": 3,
+      "reads": 83334890,
+      "per_dof": 1.8905
+     },
+     "situations": {
+      "chi2": 3874.376,
+      "dof": 3907,
+      "reads": 82244128,
+      "per_dof": 0.9916
+     },
+     "situations, by class and letter": {
+      "chi2": 2395.405,
+      "dof": 2402,
+      "reads": 65646218,
+      "per_dof": 0.9973
+     },
+     "situations, letter balance": {
+      "chi2": 1338.855,
+      "dof": 1352,
+      "reads": 49418942,
+      "per_dof": 0.9903
+     },
+     "cells": {
+      "chi2": 914.36,
+      "dof": 952,
+      "reads": 82546485,
+      "per_dof": 0.9605
+     },
+     "home, jointly": {
+      "chi2": 2539.665,
+      "dof": 2646,
+      "reads": 33483519,
+      "per_dof": 0.9598
+     }
+    },
+    "largest": null
+   },
+   {
+    "steps": 1000000000,
+    "period": null,
+    "home_share": 0.3348936,
+    "tests": {
+     "all reads": {
+      "chi2": 3.319,
+      "dof": 3,
+      "reads": 833333869,
+      "per_dof": 1.1062
+     },
+     "situations": {
+      "chi2": 7800.066,
+      "dof": 7707,
+      "reads": 832648913,
+      "per_dof": 1.0121
+     },
+     "situations, by class and letter": {
+      "chi2": 4965.86,
+      "dof": 4944,
+      "reads": 665974315,
+      "per_dof": 1.0044
+     },
+     "situations, letter balance": {
+      "chi2": 2698.077,
+      "dof": 2618,
+      "reads": 499662277,
+      "per_dof": 1.0306
+     },
+     "cells": {
+      "chi2": 924.426,
+      "dof": 1010,
+      "reads": 825705559,
+      "per_dof": 0.9153
+     },
+     "home, jointly": {
+      "chi2": 2677.582,
+      "dof": 2714,
+      "reads": 334889799,
+      "per_dof": 0.9866
+     }
+    },
+    "largest": {
+     "neighbours": "0010000001000000",
+     "heading": 2,
+     "colours": [
+      1,
+      3
+     ],
+     "reads": 1151636,
+     "worst": 0.001232,
+     "shares": [
+      0.501232,
+      0.498768
+     ]
+    }
+   }
+  ]
+ },
+ "boards": {
+  "RRRLL": [
+   {
+    "steps": 12860,
+    "period": 12860,
+    "home_share": 0.3186625,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 10288,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 0.0,
+      "dof": 0,
+      "reads": 0,
+      "per_dof": null
+     },
+     "situations, by class and letter": {
+      "chi2": 0.0,
+      "dof": 0,
+      "reads": 0,
+      "per_dof": null
+     },
+     "situations, letter balance": {
+      "chi2": 0.0,
+      "dof": 0,
+      "reads": 0,
+      "per_dof": null
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 0.0,
+      "dof": 0,
+      "reads": 0,
+      "per_dof": null
+     }
+    },
+    "largest": null,
+    "side": 4,
+    "count": 0.281018771,
+    "gap": 0.1339545
+   },
+   {
+    "steps": 6308896180,
+    "period": 6308896180,
+    "home_share": 0.2394732,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 5047116944,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 3332263.92,
+      "dof": 2220,
+      "reads": 5047104780,
+      "per_dof": 1501.0198
+     },
+     "situations, by class and letter": {
+      "chi2": 1484.577,
+      "dof": 1464,
+      "reads": 3785321568,
+      "per_dof": 1.0141
+     },
+     "situations, letter balance": {
+      "chi2": 3330780.931,
+      "dof": 740,
+      "reads": 5047104780,
+      "per_dof": 4501.0553
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 657402.086,
+      "dof": 1380,
+      "reads": 1510658590,
+      "per_dof": 476.3783
+     }
+    },
+    "largest": {
+     "neighbours": "0001000000000100",
+     "heading": 0,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 1241282,
+     "worst": 0.278053,
+     "shares": [
+      0.157197,
+      0.157498,
+      0.157251,
+      0.528053
+     ]
+    },
+    "side": 6,
+    "count": 0.235738439,
+    "gap": 0.0158428
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.2259589,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 8000000024,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 101919.076,
+      "dof": 2100,
+      "reads": 7999965858,
+      "per_dof": 48.5329
+     },
+     "situations, by class and letter": {
+      "chi2": 1314.767,
+      "dof": 1396,
+      "reads": 5999972702,
+      "per_dof": 0.9418
+     },
+     "situations, letter balance": {
+      "chi2": 100600.96,
+      "dof": 700,
+      "reads": 7999965858,
+      "per_dof": 143.7157
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 9918.966,
+      "dof": 1380,
+      "reads": 2259476366,
+      "per_dof": 7.1877
+     }
+    },
+    "largest": {
+     "neighbours": "0001000000000101",
+     "heading": 0,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 2182391,
+     "worst": 0.013899,
+     "shares": [
+      0.245437,
+      0.245288,
+      0.245376,
+      0.263899
+     ]
+    },
+    "side": 8,
+    "count": 0.225637486,
+    "gap": 0.0014245
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.2232471,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 8000000032,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 3453.714,
+      "dof": 1944,
+      "reads": 7999939366,
+      "per_dof": 1.7766
+     },
+     "situations, by class and letter": {
+      "chi2": 1147.402,
+      "dof": 1242,
+      "reads": 5999928775,
+      "per_dof": 0.9238
+     },
+     "situations, letter balance": {
+      "chi2": 2245.63,
+      "dof": 648,
+      "reads": 7999939366,
+      "per_dof": 3.4655
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 4347.866,
+      "dof": 1380,
+      "reads": 2232377331,
+      "per_dof": 3.1506
+     }
+    },
+    "largest": {
+     "neighbours": "0000000101010000",
+     "heading": 1,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 1796107,
+     "worst": 0.001393,
+     "shares": [
+      0.249617,
+      0.249033,
+      0.249957,
+      0.251393
+     ]
+    },
+    "side": 10,
+    "count": 0.223217602,
+    "gap": 0.0001321
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.2226208,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 8000000046,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 1838.977,
+      "dof": 1923,
+      "reads": 7999945625,
+      "per_dof": 0.9563
+     },
+     "situations, by class and letter": {
+      "chi2": 1149.177,
+      "dof": 1200,
+      "reads": 5999926957,
+      "per_dof": 0.9576
+     },
+     "situations, letter balance": {
+      "chi2": 596.687,
+      "dof": 641,
+      "reads": 7999945625,
+      "per_dof": 0.9309
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 3686.395,
+      "dof": 1380,
+      "reads": 2226117918,
+      "per_dof": 2.6713
+     }
+    },
+    "largest": {
+     "neighbours": "0101000001000101",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 1403595,
+     "worst": 0.000831,
+     "shares": [
+      0.249169,
+      0.250053,
+      0.250517,
+      0.25026
+     ]
+    },
+    "side": 12,
+    "count": 0.222619161,
+    "gap": 7.4e-06
+   },
+   {
+    "steps": 10000000000,
+    "period": null,
+    "home_share": 0.2224218,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 3,
+      "reads": 8000000082,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 1645.601,
+      "dof": 1806,
+      "reads": 7999917610,
+      "per_dof": 0.9112
+     },
+     "situations, by class and letter": {
+      "chi2": 1077.234,
+      "dof": 1184,
+      "reads": 5999930459,
+      "per_dof": 0.9098
+     },
+     "situations, letter balance": {
+      "chi2": 548.757,
+      "dof": 602,
+      "reads": 7999917610,
+      "per_dof": 0.9116
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 4166.755,
+      "dof": 1380,
+      "reads": 2224128596,
+      "per_dof": 3.0194
+     }
+    },
+    "largest": {
+     "neighbours": "0000000101010000",
+     "heading": 1,
+     "colours": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "reads": 1679806,
+     "worst": 0.00096,
+     "shares": [
+      0.249672,
+      0.249701,
+      0.25096,
+      0.249667
+     ]
+    },
+    "side": 16,
+    "count": 0.222428116,
+    "gap": -2.84e-05
+   }
+  ],
+  "RRRRRLL": [
+   {
+    "steps": 110292,
+    "period": 110292,
+    "home_share": 0.4678308,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 94536,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 137.979,
+      "dof": 80,
+      "reads": 83912,
+      "per_dof": 1.7247
+     },
+     "situations, by class and letter": {
+      "chi2": 94.264,
+      "dof": 64,
+      "reads": 70348,
+      "per_dof": 1.4729
+     },
+     "situations, letter balance": {
+      "chi2": 43.124,
+      "dof": 16,
+      "reads": 83912,
+      "per_dof": 2.6952
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 0.0,
+      "dof": 0,
+      "reads": 0,
+      "per_dof": null
+     }
+    },
+    "largest": null,
+    "side": 4,
+    "count": 0.448667021,
+    "gap": 0.0427127
+   },
+   {
+    "steps": 3000000000,
+    "period": null,
+    "home_share": 0.4353282,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 2571428585,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 473848.337,
+      "dof": 2015,
+      "reads": 2571336133,
+      "per_dof": 235.1605
+     },
+     "situations, by class and letter": {
+      "chi2": 1594.176,
+      "dof": 1552,
+      "reads": 2142765993,
+      "per_dof": 1.0272
+     },
+     "situations, letter balance": {
+      "chi2": 472217.326,
+      "dof": 403,
+      "reads": 2571336133,
+      "per_dof": 1171.7552
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 55155.477,
+      "dof": 6020,
+      "reads": 1305981357,
+      "per_dof": 9.162
+     }
+    },
+    "largest": {
+     "neighbours": "0101000100000000",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 1513009,
+     "worst": 0.002651,
+     "shares": [
+      0.165306,
+      0.166446,
+      0.165191,
+      0.167287,
+      0.166453,
+      0.169318
+     ]
+    },
+    "side": 6,
+    "count": 0.434738753,
+    "gap": 0.0013559
+   },
+   {
+    "steps": 3000000000,
+    "period": null,
+    "home_share": 0.4334866,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 2571428594,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 5832.74,
+      "dof": 1820,
+      "reads": 2571381985,
+      "per_dof": 3.2048
+     },
+     "situations, by class and letter": {
+      "chi2": 1581.314,
+      "dof": 1440,
+      "reads": 2142814330,
+      "per_dof": 1.0981
+     },
+     "situations, letter balance": {
+      "chi2": 4243.578,
+      "dof": 364,
+      "reads": 2571381985,
+      "per_dof": 11.6582
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 123214.857,
+      "dof": 5740,
+      "reads": 1300271218,
+      "per_dof": 21.466
+     }
+    },
+    "largest": {
+     "neighbours": "0101000100000000",
+     "heading": 3,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 1492143,
+     "worst": 0.002278,
+     "shares": [
+      0.166989,
+      0.168275,
+      0.166624,
+      0.166812,
+      0.166912,
+      0.164388
+     ]
+    },
+    "side": 8,
+    "count": 0.433478273,
+    "gap": 1.92e-05
+   },
+   {
+    "steps": 3000000000,
+    "period": null,
+    "home_share": 0.4333415,
+    "tests": {
+     "all reads": {
+      "chi2": 0.0,
+      "dof": 5,
+      "reads": 2571428610,
+      "per_dof": 0.0
+     },
+     "situations": {
+      "chi2": 2172.362,
+      "dof": 1600,
+      "reads": 2571366542,
+      "per_dof": 1.3577
+     },
+     "situations, by class and letter": {
+      "chi2": 1614.12,
+      "dof": 1268,
+      "reads": 2142802449,
+      "per_dof": 1.273
+     },
+     "situations, letter balance": {
+      "chi2": 538.96,
+      "dof": 320,
+      "reads": 2571366542,
+      "per_dof": 1.6842
+     },
+     "cells": null,
+     "home, jointly": {
+      "chi2": 169687.798,
+      "dof": 5740,
+      "reads": 1299888971,
+      "per_dof": 29.5623
+     }
+    },
+    "largest": {
+     "neighbours": "0001010001000000",
+     "heading": 0,
+     "colours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "reads": 1489546,
+     "worst": 0.001576,
+     "shares": [
+      0.165091,
+      0.167861,
+      0.165906,
+      0.167446,
+      0.16714,
+      0.166555
+     ]
+    },
+    "side": 10,
+    "count": 0.43335516,
+    "gap": -3.15e-05
+   }
+  ]
+ },
+ "predictions": {
+  "by class": {
+   "RRRRRLL": "follows",
+   "RRRRRLLLL": "follows",
+   "RRRRRRLRL": "follows",
+   "RRRRLRLR": "follows",
+   "RRRLLRLL": "follows",
+   "RRRRRLRL": "fails",
+   "RRRRRRLL": "fails",
+   "RRLLRRLLLL": "fails"
+  },
+  "by class and letter": {
+   "RRRRLL": "follows",
+   "RRRRRRLL": "follows",
+   "RRLLRRLLLL": "follows"
+  },
+  "boards": {
+   "RRRRRLL": "falls at least fivefold per two cells from side 4 to side 8"
+  }
+ },
+ "verdicts": {
+  "RRRLL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRRLL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRRLLLL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRRRLRL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRRLRL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRLRLR": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRLLRLL": {
+   "by class": "follows",
+   "by class and letter": "follows"
+  },
+  "RRRRLL": {
+   "by class": "fails",
+   "by class and letter": "follows"
+  },
+  "RRRRRRLL": {
+   "by class": "fails",
+   "by class and letter": "follows"
+  },
+  "RRLLRRLLLL": {
+   "by class": "fails",
+   "by class and letter": "follows"
+  }
+ }
+}

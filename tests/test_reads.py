@@ -204,3 +204,11 @@ def test_balance_between_the_letters_of_a_class():
 def test_balance_skips_a_class_with_one_letter():
     got = reads.balance([{0: 30, 1: 10, 2: 20, 3: 20}], "RRRR" + "LL", least=1)       # {1,3}: both R; {0,2,4}: R, R, L
     assert got == dict(chi2=pytest.approx((50 - 100 / 3) ** 2 / (100 / 3) + (0 - 50 / 3) ** 2 / (50 / 3)), dof=1, reads=50)
+
+
+def test_letter_gap_is_the_mean_distance_of_the_left_turning_share_from_its_expected_value():
+    one = {0: 13, 1: 9, 2: 10, 3: 8, 4: 10}          # 8 of 40 reads turn left, 1/4 expected
+    two = {0: 30, 1: 30, 2: 30, 3: 30}               # 30 of 120, as expected
+    assert reads.letter_gap([one], "RRRLL", least=40) == pytest.approx(0.05)
+    assert reads.letter_gap([one, two], "RRRLL", least=40) == pytest.approx(0.05 * 40 / 160)
+    assert reads.letter_gap([one], "RRRLL", least=41) is None

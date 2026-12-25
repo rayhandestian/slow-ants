@@ -14,7 +14,8 @@ grow in proportion to the number of steps; if there is none it stays where it is
 
 PREDICTIONS below was written, and committed, after seeing RRRLL and RRRRLL up to 10^9 steps (by
 class, not by the finer grouping) and RRRLL on wraparound boards up to 3*10^9, and before any other
-rule here had been run. The letter-balance column was added after that commit and before the runs.
+rule here had been run. The letter-balance column was added after that commit and before the runs;
+letter_gap and the check of the board prediction were added after the first full run.
 
 Each of the six columns splits the reads differently:
   all reads                         no split
@@ -82,7 +83,9 @@ def summarise(result, rule):
                 largest = dict(neighbours=format(key, "016b"), heading=d, colours=row["colours"], reads=row["reads"],
                                worst=round(row["worst"], 6),
                                shares=[round(by_colour.get(c, 0) / row["reads"], 6) for c in row["colours"]])
+    gap = reads.letter_gap(situations.values(), rule, LEAST)
     return dict(steps=result["steps"], period=result["period"], home_share=round(result["home"] / result["steps"], 7),
+                letter_gap=None if gap is None else round(gap, 7),
                 tests={name: None if t is None else dict(chi2=round(t["chi2"], 3), dof=t["dof"], reads=t["reads"],
                                                          per_dof=ratio(t)) for name, t in tests.items()},
                 largest=largest)
@@ -122,6 +125,16 @@ def verdicts(rows):
     return out
 
 
+def board_verdicts(boards):
+    """For the rules in PREDICTIONS["boards"]: by how much |ant / count - 1| falls from side 4 to 6 and from 6 to 8."""
+    out = {}
+    for rule in PREDICTIONS["boards"]:
+        gap = {r["side"]: abs(r["gap"]) for r in boards[rule]}
+        falls = [round(gap[4] / gap[6], 1), round(gap[6] / gap[8], 1)]
+        out[rule] = dict(falls=falls, at_least_fivefold=all(f >= 5 for f in falls))
+    return out
+
+
 def main():
     jobs = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -141,6 +154,7 @@ def main():
                yardstick={rule: done[("yardstick", rule)] for rule in YARDSTICK},
                boards={rule: [done[("board", rule, side)] for side in sides] for rule, (sides, _) in BOARDS.items()},
                predictions=PREDICTIONS, verdicts=verdicts(ants))
+    out["board_verdicts"] = board_verdicts(out["boards"])
     if not QUICK:
         path = pathlib.Path(__file__).parent / "data" / "reads.json"
         path.write_text(json.dumps(out, indent=1) + "\n")
@@ -153,6 +167,9 @@ def main():
         for rule, points in table.items():
             cols = [" / ".join(show(p["tests"][name]) for p in points) for name in names]
             print(f"| `{rule}` | {info[rule]['parities']} | {info[rule]['s']} | {points[-1]['home_share']:.6f} | " + " | ".join(cols) + " |")
+    print("\nmean distance of the left-turning share from its expected value, at each checkpoint")
+    for rule, points in ants.items():
+        print(f"| `{rule}` | " + " | ".join("-" if p["letter_gap"] is None else f"{p['letter_gap']:.2e}" for p in points) + " |")
     print("\nlargest difference in one situation with at least", 10 ** 6 // SCALE, "reads, at the last checkpoint")
     for rule, points in ants.items():
         big = points[-1]["largest"]
@@ -167,6 +184,8 @@ def main():
         for rule, said in PREDICTIONS[kind].items():
             got = out["verdicts"][rule][kind]
             print(f"  {kind:22s} {rule:12s} predicted {said:8s} found {got:16s} {'ok' if said == got else 'MISS'}")
+    for rule, v in out["board_verdicts"].items():
+        print(f"  boards                 {rule:12s} predicted at least fivefold per two cells; found {v['falls']} {'ok' if v['at_least_fivefold'] else 'MISS'}")
 
 
 if __name__ == "__main__":

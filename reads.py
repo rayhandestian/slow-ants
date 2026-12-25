@@ -159,3 +159,21 @@ def balance(situations, rule, least=1000):
             dof += 1
             reads += total
     return dict(chi2=chi2, dof=dof, reads=reads)
+
+
+def letter_gap(situations, rule, least=1000):
+    """How far, on average over reads, the share of left-turning colours among the reads of a class is
+    from its expected value (their share of the class's colours), over the situations and classes that
+    balance() uses. None if there are none."""
+    classes = classes_string(rule)
+    weighted, reads = 0.0, 0
+    for by_colour in situations:
+        for q in sorted(set(classes)):
+            colours = [c for c, g in enumerate(classes) if g == q]
+            left = [c for c in colours if rule[c] == "L"]
+            total = sum(by_colour.get(c, 0) for c in colours)
+            if not left or len(left) == len(colours) or total < least or total == 0:
+                continue
+            weighted += abs(sum(by_colour.get(c, 0) for c in left) - total * len(left) / len(colours))
+            reads += total
+    return weighted / reads if reads else None
