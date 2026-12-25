@@ -14,7 +14,15 @@ grow in proportion to the number of steps; if there is none it stays where it is
 
 PREDICTIONS below was written, and committed, after seeing RRRLL and RRRRLL up to 10^9 steps (by
 class, not by the finer grouping) and RRRLL on wraparound boards up to 3*10^9, and before any other
-rule here had been run."""
+rule here had been run. The letter-balance column was added after that commit and before the runs.
+
+Each of the six columns splits the reads differently:
+  all reads                         no split
+  situations                        by heading and the classes of the eight neighbours; colours within a class
+  situations, by class and letter   the same situations; colours within a class that turn the same way
+  situations, letter balance        the same situations; left-turning against right-turning colours of a class
+  cells                             by cell (within RADIUS of the start) and heading; colours within a class
+  home, jointly                     the four cells around home together, by heading and their four classes"""
 import concurrent.futures
 import json
 import pathlib
@@ -64,6 +72,7 @@ def summarise(result, rule):
     tests = {"all reads": reads.pooled([everything], classes, LEAST),
              "situations": reads.pooled(situations.values(), classes, LEAST),
              "situations, by class and letter": reads.pooled(situations.values(), fine, LEAST),
+             "situations, letter balance": reads.balance(situations.values(), rule, LEAST),
              "cells": reads.pooled(cells.values(), classes, LEAST) if cells else None,
              "home, jointly": reads.joint_pooled(result["f3"], classes, LEAST) if result["f3"] else None}
     largest = None
@@ -136,7 +145,7 @@ def main():
         path = pathlib.Path(__file__).parent / "data" / "reads.json"
         path.write_text(json.dumps(out, indent=1) + "\n")
 
-    names = ["all reads", "situations", "situations, by class and letter", "cells", "home, jointly"]
+    names = ["all reads", "situations", "situations, by class and letter", "situations, letter balance", "cells", "home, jointly"]
     show = lambda t: "-" if t is None or t["per_dof"] is None else f"{t['per_dof']:.3g}"
     print("chi-square per degree of freedom at", ", ".join(f"{c:.0e}" for c in CHECKPOINTS), "steps")
     for label, table in (("the ant", ants), ("the yardstick", out["yardstick"])):

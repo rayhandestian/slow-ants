@@ -137,3 +137,25 @@ def joint_pooled(f3, groups, least=1000):
         dof += len(combos) - 1
         reads += total
     return dict(chi2=chi2, dof=dof, reads=reads)
+
+
+def balance(situations, rule, least=1000):
+    """Chi-square of 'within a class, the colours that turn left and those that turn right are read in
+    proportion to their numbers', summed over situations. For a rule R..RLL this is Josh Miller's test:
+    in every situation, an unmarked cell is given its mark one time in (number of R's + 1)."""
+    classes = classes_string(rule)
+    chi2, dof, reads = 0.0, 0, 0
+    for by_colour in situations:
+        for q in sorted(set(classes)):
+            colours = [c for c, g in enumerate(classes) if g == q]
+            letters = sorted({rule[c] for c in colours})
+            total = sum(by_colour.get(c, 0) for c in colours)
+            if len(letters) < 2 or total < least or total == 0:
+                continue
+            for letter in letters:
+                mine = [c for c in colours if rule[c] == letter]
+                expect = total * len(mine) / len(colours)
+                chi2 += (sum(by_colour.get(c, 0) for c in mine) - expect) ** 2 / expect
+            dof += 1
+            reads += total
+    return dict(chi2=chi2, dof=dof, reads=reads)

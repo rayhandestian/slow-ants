@@ -193,3 +193,14 @@ def test_joint_chi_square_keeps_classes_apart():
     f3 = Counter({(0, a, b, 2, 2): 50 for a in (0, 1) for b in (0, 1)})
     got = reads.joint_pooled(f3, "001", least=1)
     assert got == dict(chi2=pytest.approx(0.0), dof=3, reads=200)
+
+
+def test_balance_between_the_letters_of_a_class():
+    # class 0 of RRRLL: colours 0, 1, 2 turn right and should take 3/4 of its reads, colour 3 turns left
+    got = reads.balance([{0: 13, 1: 9, 2: 10, 3: 8, 4: 10}], "RRRLL", least=40)
+    assert got == dict(chi2=pytest.approx(2 ** 2 / 30 + 2 ** 2 / 10), dof=1, reads=40)
+
+
+def test_balance_skips_a_class_with_one_letter():
+    got = reads.balance([{0: 30, 1: 10, 2: 20, 3: 20}], "RRRR" + "LL", least=1)       # {1,3}: both R; {0,2,4}: R, R, L
+    assert got == dict(chi2=pytest.approx((50 - 100 / 3) ** 2 / (100 / 3) + (0 - 50 / 3) ** 2 / (50 / 3)), dof=1, reads=50)
