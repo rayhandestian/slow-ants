@@ -1,0 +1,316 @@
+{
+ "steps": 100000000,
+ "least": 1000,
+ "rules": {
+  "RRRRRRRRLL": {
+   "runs": [
+    8,
+    2
+   ],
+   "common_factor": 2,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 15806879,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 15806879,
+    "home_share": 0.6160895,
+    "return_share": 0.1580688,
+    "above": {
+     "chi2": 2218.917,
+     "dof": 2321,
+     "per_dof": 0.956
+    },
+    "below": {
+     "chi2": 18980912.207,
+     "dof": 2701,
+     "per_dof": 7027.3648
+    },
+    "colourings": 379
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 15806116,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 15806116,
+    "home_share": 0.6159875,
+    "return_share": 0.1580612,
+    "above": {
+     "chi2": 2451.198,
+     "dof": 2323,
+     "per_dof": 1.0552
+    },
+    "below": {
+     "chi2": 18986236.049,
+     "dof": 2690,
+     "per_dof": 7058.0803
+    },
+    "colourings": 379
+   },
+   "formula": 379,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.543,
+     "reads below the line": 1.515,
+     "visits near home": 0.707
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.708,
+     "reads below the line": 1.668,
+     "visits near home": 1.441
+    }
+   }
+  },
+  "RRRRRRRRLLLL": {
+   "runs": [
+    8,
+    4
+   ],
+   "common_factor": 4,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 10195298,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 10195297,
+    "home_share": 0.3707475,
+    "return_share": 0.101953,
+    "above": {
+     "chi2": 22295129.862,
+     "dof": 2046,
+     "per_dof": 10896.9354
+    },
+    "below": {
+     "chi2": 35733687.108,
+     "dof": 2284,
+     "per_dof": 15645.222
+    },
+    "colourings": 296
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 10193278,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 10193278,
+    "home_share": 0.3706673,
+    "return_share": 0.1019328,
+    "above": {
+     "chi2": 5065.047,
+     "dof": 4945,
+     "per_dof": 1.0243
+    },
+    "below": {
+     "chi2": 13491864.679,
+     "dof": 5465,
+     "per_dof": 2468.7767
+    },
+    "colourings": 524
+   },
+   "formula": 524,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 12814.672,
+     "reads below the line": 12811.301,
+     "visits near home": 0.937
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.122,
+     "reads below the line": 1.114,
+     "visits near home": 1.317
+    }
+   }
+  },
+  "RRRRLLLLLLLL": {
+   "runs": [
+    4,
+    8
+   ],
+   "common_factor": 4,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 10192630,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 10192629,
+    "home_share": 0.1619269,
+    "return_share": 0.1019263,
+    "above": {
+     "chi2": 22315400.232,
+     "dof": 2061,
+     "per_dof": 10827.4625
+    },
+    "below": {
+     "chi2": 35738197.126,
+     "dof": 2279,
+     "per_dof": 15681.5257
+    },
+    "colourings": 284
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 10194426,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 10194425,
+    "home_share": 0.1619024,
+    "return_share": 0.1019443,
+    "above": {
+     "chi2": 4812.537,
+     "dof": 4920,
+     "per_dof": 0.9782
+    },
+    "below": {
+     "chi2": 13493675.193,
+     "dof": 5460,
+     "per_dof": 2471.3691
+    },
+    "colourings": 464
+   },
+   "formula": 464,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 12821.84,
+     "reads below the line": 12811.614,
+     "visits near home": 0.854
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.138,
+     "reads below the line": 1.117,
+     "visits near home": 1.552
+    }
+   }
+  },
+  "RRRRLLLL": {
+   "runs": [
+    4,
+    4
+   ],
+   "common_factor": 4,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 877062,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 877062,
+    "home_share": 0.0224983,
+    "return_share": 0.0087706,
+    "above": {
+     "chi2": 15719508.729,
+     "dof": 3468,
+     "per_dof": 4532.7303
+    },
+    "below": {
+     "chi2": 16819390.054,
+     "dof": 3584,
+     "per_dof": 4692.9102
+    },
+    "colourings": 130
+   },
+   "mirror_1": {
+    "steps": 6006359,
+    "edge": true,
+    "returns": 25457,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 25456,
+    "home_share": 0.0107528,
+    "return_share": 0.0042383,
+    "above": {
+     "chi2": 1193.012,
+     "dof": 1119,
+     "per_dof": 1.0661
+    },
+    "below": {
+     "chi2": 7375.306,
+     "dof": 1111,
+     "per_dof": 6.6384
+    },
+    "colourings": 220
+   },
+   "formula": 220,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1000.632,
+     "reads below the line": 971.852,
+     "visits near home": 3.329
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 29.381,
+     "reads below the line": 19.96,
+     "visits near home": 4.585
+    }
+   }
+  },
+  "RRRRRRLLLLLL": {
+   "runs": [
+    6,
+    6
+   ],
+   "common_factor": 6,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 937794,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 937793,
+    "home_share": 0.0240659,
+    "return_share": 0.0093779,
+    "above": {
+     "chi2": 11791.109,
+     "dof": 10914,
+     "per_dof": 1.0804
+    },
+    "below": {
+     "chi2": 1103897.611,
+     "dof": 11319,
+     "per_dof": 97.5261
+    },
+    "colourings": 201
+   },
+   "mirror_1": {
+    "steps": 414318,
+    "edge": true,
+    "returns": 1519,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 1518,
+    "home_share": 0.0093817,
+    "return_share": 0.0036663,
+    "above": {
+     "chi2": 205.968,
+     "dof": 185,
+     "per_dof": 1.1133
+    },
+    "below": {
+     "chi2": 130.907,
+     "dof": 140,
+     "per_dof": 0.935
+    },
+    "colourings": 446
+   },
+   "formula": 495,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 16.163,
+     "reads below the line": 9.101,
+     "visits near home": 1.92
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 2.713,
+     "reads below the line": null,
+     "visits near home": 0.127
+    }
+   }
+  }
+ }
+}

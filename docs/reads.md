@@ -282,5 +282,6 @@ again.
   of the left-turning share from 1/4 is 0.00003 at 10¹⁰ steps and still falling.
 - The all-even finding says that the two-parity count is the wrong count for those ants.
   It does not say what the right one is, and the smaller set they keep to is observed
-  around home over 10⁹ steps, not derived. ([`mirror.md`](mirror.md) supplies both.)
+  around home over 10⁹ steps, not derived. ([`mirror.md`](mirror.md) gives the theorem behind the
+  smaller set, and a count that fits these three rules.)
 - The criteria for "follows" and "fails" were fixed after looking at two rules.

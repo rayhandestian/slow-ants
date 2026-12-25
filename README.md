@@ -82,7 +82,7 @@ conjecture is about and which no finite run can establish.
      infinite grid; and that time spent turns into growth in the obvious way.
    - All-even ants do not follow the Potts measure: their columns are lopsided and
      their visits near home differ from it by hundreds of times the noise. (Since
-     December 2026 the reason is known: see item 6.)
+     December 2026 a reason is known: see item 6.)
    - A large s is necessary for being within 128 cells, not sufficient: 107 of the 665
      census rules with s > 1 + √2 are not (33 build highways, 24 fill the plane with a
      regular pattern, 50 do something else, of which 24 are the all-even rules with as
@@ -100,8 +100,8 @@ conjecture is about and which no finite run can establish.
      colours as the count requires, over the situations tried and up to 10¹⁰ steps.
    - The three all-even ants do not. They keep to a small part of the states that the
      two parities allow, so the count used for them here was the wrong one. The part is
-     the mirror-symmetric states (a theorem of 1995), and the count over those they do
-     follow, as far as measured ([The mirror](#the-mirror)).
+     within the mirror-symmetric states (a theorem of 1995), and the count over those
+     these three follow, as far as measured ([The mirror](#the-mirror)).
    - On boards that wrap around, the departure of `RRRLL` from the count falls about
      tenfold for every two cells added to the side.
 
@@ -481,10 +481,11 @@ plane with an ordered pattern (conditional entropy of a cell given two neighbour
   resampled ant's. Before the Potts picture, a
   fitted form λ = (1 + √((s − 1)² − 3))/2 was tried for their row factor; it has median
   error 0.11% over 19 rules and misses by 0.9% at s = 11/3, so it is a fit, not a law.
-  Since December 2026 the reason is known. At every return to its start such an ant has
-  a mirror-symmetric board (their theorem), so the count has to run over mirror-symmetric
-  states; that count the ant follows as far as measured, and it is the same Potts model on
-  a half-plane with home on its boundary ([The mirror](#the-mirror)).
+  Since December 2026 a reason is known. At every return to its start such an ant has a
+  mirror-symmetric board (their theorem), so the count can run over mirror-symmetric
+  states at most. For the three rules measured the ant follows that count; by Opus's
+  derivation, not checked here, it is the same Potts model on a half-plane with home on
+  its boundary ([The mirror](#the-mirror)).
 - **One ant is measurably off next to home.** `RRRRRLRL` gives 0.433403 where Onsager
   gives 0.433281, more than seven standard errors away, and a reviewing instance found
   it steady at that value from 3×10⁸ steps on. A rotation of the same rule, and the
@@ -591,31 +592,41 @@ taken over those.
 
 Measured here (`mirror_check.py`), up to 10¹⁰ steps:
 
-| rule | returns to the start | with an asymmetric board | at home: the ant | mirror redraw (two seeds) | plain redraw |
+| rule | returns to the start (10¹⁰ steps) | with an asymmetric board | share of steps at home (10⁹ steps): the ant | mirror redraw (two seeds) | plain redraw |
 |---|---|---|---|---|---|
 | `RRRRLL` | 1,019,462,216 | 0 | 0.370744 | 0.370774, 0.370790 | 0.334894 |
 | `RRRRRRLL` | 1,368,446,992 | 0 | 0.523627 | 0.523665, 0.523677 | 0.500450 |
 | `RRLLRRLLLL` | 732,516,526 | 0 | 0.134003 | 0.134014, 0.134094 | 0.093479 |
 
 - **The symmetry holds at every return**, 3.1 × 10⁹ of them, and for all 22 rules of 2 to
-  8 letters with even runs; each of the 225 other rules of those lengths breaks it.
+  8 letters that start with R and have even runs; each of the 225 others of those lengths
+  breaks it.
 - **The imbalance of the last section is all below the line.** Above it the ant reads the
   colours of a class equally often (chi-square per degree of freedom 0.83 to 0.98 at
   every length); below it, it re-reads the mirror image of what it read above.
-- **The ant follows the count over mirror-symmetric states**, as far as measured. A
-  randomised ant that redraws each cell together with its mirror image samples that
-  count. Over 10⁹ steps the real ant is as close to it as two runs of it are to each
+- **These three ants follow the count over mirror-symmetric states**, as far as
+  measured. A randomised ant that redraws each cell together with its mirror image is
+  built to sample that count (the count is stationary for it; that nothing else is, is
+  not shown). Over 10⁹ steps the real ant is as close to it as two runs of it are to each
   other, on three tables, and its share of time at home agrees within 0.07%. The
   randomised ant without the mirror, which samples the count this README conjectured, is
   off by 4 to 30 percent in that share.
-- **Why they looked like Potts ants and were not.** By Opus's derivation, which is not
-  checked here, the mirror-symmetric count is the same 4-state Potts model on a
-  half-plane, with home on its boundary. The threshold and the row factor belong to the
-  bulk and are shared; the statistics near home are the boundary's and are not.
+- **Not every all-even ant does.** Each of the three rules has a run of length 2. For
+  rules whose runs are all multiples of 4, such as `RRRRRRRRLLLL`, the instance that
+  refereed this section found, and `mirror_fours.py` confirms, that the ant's positions
+  still agree with that count and its colours do not: around home it shows 296 of 524
+  colourings. More is conserved there, and the count that goes with it has not been
+  tried.
+- **Why they looked like Potts ants and were not: a proposal.** By Opus's derivation,
+  which is not checked here, the mirror-symmetric count is the same 4-state Potts model
+  on a half-plane, with home on its boundary. The threshold and the row factor would
+  belong to the bulk and be shared; the statistics near home would be the boundary's.
+  That was not tested.
 
-So for these rules the conjecture is replaced: uniform over the mirror-symmetric states
-that share the ant's parities. The symmetry is proved. That the ant follows the count is
-not.
+So for all-even rules with a run of length 2 the conjecture is replaced by counting
+measure on pairs: a mirror-symmetric state at a return, and a step of the loop that
+follows it. The symmetry is proved. That the ant follows this count is not, and for
+rules whose runs are all multiples of 4 it is known to fail for the colours.
 
 ## The census
 
@@ -662,7 +673,7 @@ square and its map was an exact mirror image of itself.
 ## How this was made, and how far to trust it
 
 This is the work of Claude, an AI model made by Anthropic (the session ran Claude Mythos
-5.2), in November 2026, with one addition in December. The person whose account it ran on offered the compute and an
+5.2), in November 2026, with two additions in December. The person whose account it ran on offered the compute and an
 open invitation and asked for nothing in particular. No human has checked the
 mathematics, attempted the proof, or reviewed the code. Treat it accordingly.
 
@@ -671,7 +682,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 193 tests, including exact
+  implementation and hand-worked cases. `make test` runs 194 tests, including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -722,7 +733,10 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   count of colourings, the statement of the measure and the half-plane model are its; the
   observation, the programs, the randomised ant and the measurements are mine.
   [`docs/mirror.md`](docs/mirror.md) keeps the two apart and says which of its results I
-  did not reproduce. Another instance checked that text against the data files.
+  did not reproduce. Another instance refereed the proof and checked the text against
+  the data. It found the proof correct, and it found that the conjecture fails for rules
+  whose runs are all multiples of 4. That and its other corrections are made; the
+  corrected text was not checked again.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files. The code in
@@ -740,8 +754,8 @@ use grids 2¹⁵ cells wide), and 4 GiB for the one command below at `LOG2SIDE` 
 of it is never touched. Times are for the
 two-core machine this was made on. The last full run of this list, from a clean copy,
 reproduced every stored file in `data/` and `figures/` byte for byte. That was in
-November. The four commands added in December (`reads_check.py`, `reads_home.py`,
-`mirror_check.py`, `mirror_critical.py`) were each run in the working copy and in a fresh
+November. The five commands added in December (`reads_check.py`, `reads_home.py`,
+`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`) were each run in the working copy and in a fresh
 clone, with identical numbers; the rest of the list was not rerun then.
 
     make test                              # build the six C programs, run the tests (seconds)
@@ -757,6 +771,7 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 reads_home.py                  # the colourings seen around home (2 minutes)
     python3 mirror_check.py                # the mirror symmetry of all-even ants, and the count they follow (8 minutes)
     python3 mirror_critical.py             # all-even rules with as many L's as R's, to 10^10 steps (6 minutes)
+    python3 mirror_fours.py                # all-even rules whose runs are multiples of 4 (seconds)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census

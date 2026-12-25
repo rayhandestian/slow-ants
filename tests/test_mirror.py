@@ -145,3 +145,10 @@ def test_each_loop_of_an_all_even_ant_is_a_half_loop_and_its_mirror_image_backwa
         assert len(cells) % 2 == 0
         assert all(y <= 0 for x, y in cells[:half]) and all(y >= 1 for x, y in cells[half:])
         assert cells[half:] == [(x, 1 - y) for x, y in reversed(cells[:half])]
+
+
+def test_common_factor_of_the_runs():
+    assert mirror.run_gcd("RRRRLL") == 2 and mirror.run_gcd("RRLLRRLLLL") == 2
+    assert mirror.run_gcd("RRRRRRRRLLLL") == 4 and mirror.run_gcd("RRLLLLRRRRRR") == 4 and mirror.run_gcd("RRRRLLLL") == 4
+    assert mirror.run_gcd("RRRRRRLLLLLL") == 6
+    assert mirror.run_gcd("RRRLL") == 1 and mirror.run_gcd("RLLR") == 2

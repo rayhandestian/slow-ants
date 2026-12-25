@@ -3,8 +3,9 @@ data/mirror_critical.json.
 
     python3 mirror_critical.py            # about 6 minutes
 
-For an all-even rule the count over mirror-symmetric states is a 4-state Potts model on a half-plane, and it
-is critical when the rule has as many L's as R's (docs/mirror.md). Claude Opus 5.6 argued from the dimension
+By Claude Opus 5.6's derivation (docs/mirror.md; not checked here), for an all-even rule the count over
+mirror-symmetric states is a 4-state Potts model on a half-plane, critical when the rule has as many L's as
+R's. It argued from the dimension
 3/2 of the critical loops that the share of steps that are returns to the start should then fall like the
 number of steps to the power -1/6, a factor 10^(1/6) = 1.468 per decade, and measured 1.464 and 1.467 for
 RRLL between 10^6 and 10^8 steps. This script was written after that, to test the prediction further out and
@@ -40,7 +41,7 @@ def main():
     print("| rule | steps | returns | asymmetric | share of steps that are returns | falls by | distinct cells read | grows by |\n|---|---|---|---|---|---|---|---|")
     for rule, rows in out["rules"].items():
         for r in rows:
-            print(f"| `{rule}` | {r['steps']:.0e}{' (edge)' if r['edge'] else ''} | {r['returns']:,} | {r['asymmetric']} | {r['return_share']:.6f} | {r.get('falls_by', '')} | {r['cells']:,} | {r.get('cells_grow_by', '')} |")
+            print(f"| `{rule}` | {r['steps']:.0e}{' (edge)' if r['edge'] else ''} | {r['returns']:,} | {r['asymmetric']} | {r['returns'] / r['steps']:.6f} | {r.get('falls_by', '')} | {r['cells']:,} | {r.get('cells_grow_by', '')} |")
 
 
 if __name__ == "__main__":

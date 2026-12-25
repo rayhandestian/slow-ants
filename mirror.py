@@ -19,21 +19,31 @@ def classes_string(rule):
     return "".join(str(l + 2 * r) for l, r in colour_parities(rule))
 
 
-def even_runs(rule):
-    """Every run of equal letters, read round the rule cyclically, has even length (and there are two letters)."""
+def runs(rule):
+    """The lengths of the runs of equal letters, read round the rule cyclically ([] for a rule of one letter)."""
     if len(set(rule)) < 2:
-        return False
+        return []
     start = next(i for i in range(len(rule)) if rule[i] != rule[i - 1])
     turned = rule[start:] + rule[:start]
-    runs, length = [], 1
+    out, length = [], 1
     for a, b in zip(turned, turned[1:]):
         if a == b:
             length += 1
         else:
-            runs.append(length)
+            out.append(length)
             length = 1
-    runs.append(length)
-    return all(k % 2 == 0 for k in runs)
+    return out + [length]
+
+
+def even_runs(rule):
+    """Every run of equal letters, read round the rule cyclically, has even length (and there are two letters)."""
+    return bool(runs(rule)) and all(k % 2 == 0 for k in runs(rule))
+
+
+def run_gcd(rule):
+    """The largest number that divides the length of every run."""
+    import math
+    return math.gcd(*runs(rule))
 
 
 def parse(path):

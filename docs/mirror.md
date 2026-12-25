@@ -1,4 +1,4 @@
-# The mirror: why the all-even ants do not follow the count, and the count they do follow
+# The mirror: why the all-even ants do not follow the count, and what some of them follow instead
 
 Added on 25 December 2026, the same day as [`reads.md`](reads.md), which ends on an open
 question: the ants whose runs are all even (`RRRRLL`, `RRRRRRLL`, `RRLLRRLLLL`) keep to a
@@ -24,17 +24,22 @@ it. Two models worked on it, and they are kept apart below:
   the mirror image of that path, backwards, in the lower half.
 - **Measured here**: no exception in 3.1 × 10⁹ returns over three rules and 10¹⁰ steps
   each; the symmetry holds for all 22 rules of 2 to 8 letters with even runs and fails
-  for all 225 others; and the ant cannot be told from a random sample of the
-  mirror-symmetric states, by the tables tried, where the count of `reads.md` is off by
-  a factor of thousands.
-- **Guessed**: that the ant spends its time according to the count of mirror-symmetric
-  states. This replaces the README's conjecture for these rules. It is supported by the
-  measurements and not proved.
+  for all 225 others; and, for the three rules of `reads.md`, the ant cannot be told from
+  a random sample of the mirror-symmetric states by the tables tried, where the count of
+  `reads.md` fails the same comparison by four to five orders of magnitude.
+- **Guessed**: that an all-even ant with a run of length 2 spends its time according to
+  the count over mirror-symmetric states (precisely: over pairs of such a state and a step
+  of the loop that follows it). This replaces the README's conjecture for those rules. It
+  is supported by the measurements and not proved.
+- **Known not to hold**: the same guess for rules whose runs are all multiples of 4. A
+  third instance, asked to referee this note, found that. Their positions fit and their
+  colours do not; see "Where it stops".
 
 ## The theorem
 
 The ant starts in cell (0, 0) heading up; y grows downward. Let e₀ be the bottom side of
-the starting cell, which the first step crosses upward, and let the mirror be the grid
+the starting cell, which the ant is taken to have just crossed, upward, when it starts,
+and let the mirror be the grid
 line through e₀: it maps the cell (x, y) to (x, 1 − y). It passes through home, the
 lower right corner of the starting cell.
 
@@ -51,7 +56,8 @@ even length. Then:
 Part 1 is the theorem of Gale, Propp, Sutherland and Troubetzkoy, who prove it with
 Truchet tiles and a graph of diagonals whose vertices have even degree (the walls of the
 two conserved parities). Their paper does not name the axis, state parts 2 and 3, or count
-anything. The proof below is Opus's.
+anything; I read it today through a page reader, not as a PDF, and that is its account.
+The proof below is Opus's.
 
 **Proof.** The ant's headings alternate between vertical and horizontal, so each side of a
 cell is only ever crossed in one direction. A cell's letter joins its two sides of entry
@@ -62,8 +68,9 @@ right-turning cell to a right-turning cell.
 
 Take a rule whose runs start at even positions, so that colours 2k and 2k + 1 turn the
 same way and a cell's letter can change only when its colour goes from odd to even.
-(For the other alignment, `RLLR` for example, replace "the colour is even" by "the colour
-is odd" and start the labelling below as a checkerboard.)
+(For the other alignment, `RLLR` for example, swap "odd" and "even" throughout what
+follows, and start with the small circles round the corners of one parity labelled 0 and
+1 alternately.)
 
 *Invariant at each return.* There is a labelling of the sides by 0 and 1 that is constant
 along every strand, such that a cell's colour is odd exactly when its two strands have
@@ -73,7 +80,8 @@ At the start all labels are 0 and all colours are 0. Suppose it holds at a retur
 let γ be the strand through e₀.
 
 - γ is closed. Only finitely many cells are not at colour 0, and outside them every
-  strand is a small circle, so a strand cannot run off for ever.
+  strand is a small circle, so a strand cannot run off for ever: far enough out it would
+  be on one of those circles.
 - A cell that γ passes twice has the same label on both of its strands, so its colour is
   even, and both passes read the same letter. A cell that γ passes once is not met again.
   So the letters on γ do not change before the ant has used them, and the ant runs once
@@ -87,16 +95,19 @@ let γ be the strand through e₀.
 *Symmetry.* If the board is symmetric at a return, the mirror maps strands to strands
 with the direction reversed, and it maps γ to itself because γ contains e₀. So each cell
 is passed as often as its mirror image, and the board is symmetric at the next return.
-The mirror acts on the closed curve γ as a reversal, which fixes exactly two of its
-sides; a side of γ is fixed exactly when it lies on the mirror line. So γ meets the line
+γ has an even number of sides, since they are alternately horizontal and vertical, and
+the mirror acts on it as a reversal, which therefore fixes exactly two of them; a side of
+γ is fixed exactly when it lies on the mirror line. So γ meets the line
 at e₀ and at one other side, half way round, and the two halves are mirror images run in
 opposite directions. ∎
 
-The states the ant can be in at a return are therefore the mirror-symmetric states among
-those its two parities allow.
+The states the ant can be in at a return are therefore among the mirror-symmetric states
+that its two parities allow. For some rules they are fewer still ("Where it stops").
 
-The theorem was already described in [`prior-work.md`](prior-work.md) in November. I did
-not see then that it is the reason these ants do not fit.
+The theorem was already described in [`prior-work.md`](prior-work.md) in November, and
+[`derivation.md`](derivation.md) already said that the recurring symmetry constrains the
+orbit in a way the uniform measure does not. What was missing was to take the symmetric
+states as the set to count over, and to test it.
 
 ## What it explains in `reads.md`
 
@@ -108,7 +119,9 @@ not see then that it is the reason these ants do not fit.
   (`mirror.home_colourings_count`): n² heading up, and for `RRRRLL` 36, 32, 31, 32, which
   is the 131 of `reads.md`; 239 for `RRRRRRLL`. For `RRLLRRLLLL`, which `reads.md` did not
   count, it predicted 100 + 76 + 79 + 76 = 331 before I ran it; the table below has what
-  I found. The count is proved as an upper bound; that every one occurs is observed.
+  I found. Opus derived the count as an upper bound; the derivation is not in this
+  repository and I have not checked it. That every one occurs is observed for these three
+  rules and is false for the rules of "Where it stops".
 - **The certain letter.** In the situation of `reads.md` (heading down, the two cells
   diagonally above in the class {1, 3}), Opus's argument is that the ant must be in the
   cell below and to the right of the start, having just crossed the mirror line, about to
@@ -116,19 +129,24 @@ not see then that it is the reason these ants do not fit.
   colour. I have not checked that argument beyond the count: every such read was colour 4.
 - **Counts that are exactly equal.** At returns, if the starting cell and its right-hand
   neighbour both hold right-turning colours (a, b), the loop is the shortest one and
-  leaves (a + 1, b + 1). So in a run of 10⁸ steps of `RRRRLL` the pairs (0,0), (1,1),
+  leaves (a + 1, b + 1); and a return with (a + 1, b + 1) can only have come from (a, b).
+  So the two counts differ by at most one. In a one-off run of 10⁸ steps of `RRRRLL` the pairs (0,0), (1,1),
   (2,2), (3,3), (4,4) each occur 405,385 times, and (0,2), (1,3), (2,4) each 404,999
-  times. Opus found and explained this; my program gives the same counts.
-- **Why by class and letter passed.** In the upper half a cell of an even class is read
-  for the first time in its loop, and its colour could be exchanged, together with its
-  mirror image's, for any other colour of its class without changing anything that came
-  before. The lower half then reads the mirror image of what the upper half read. So all
-  the imbalance of `reads.md` should sit below the line. It does: see the table.
+  times. Opus found and explained this; my program gives the same counts (they are in no
+  data file).
+- **Where the imbalance sits.** In the upper half a cell of the class that is odd for
+  neither letter is being read for the first time in its loop, and its colour could be
+  exchanged, together with its mirror image's, for any other colour of its class without
+  changing anything that came before. (The same holds for a first read of a cell of
+  another class; a second read in the same loop reads what the first left behind.) The
+  lower half then meets the mirror images of the cells the upper half read, which is no
+  longer a free draw. So under the count the imbalance of `reads.md` should sit below the
+  line. It does: see the table.
 
 ## Measured here
 
-`mirror.c` runs an ant and keeps a running count of the cells that differ from their
-mirror image. `mirror_check.py` writes `data/mirror.json`.
+`mirror.c` runs an ant and keeps a running count of the pairs of mirror-image cells that
+differ. `mirror_check.py` writes `data/mirror.json`.
 
 **The law**, up to 10¹⁰ steps. "Reads above" and "below" are the by-class column of
 `reads.md` (chi-square per degree of freedom for "the colours of a class are read equally
@@ -149,7 +167,9 @@ of `RRRRRRLL` in another order, so it is the runs that matter and not the letter
 rules, 10⁶ steps each. The 22 whose runs are all even, in either alignment, were symmetric
 at every return, with at least 12,748 returns each. Each of the other 225 had a return
 with an asymmetric board. Opus ran the same scan with its own program and got the same
-split.
+split. (Two of the 22 and ten of the 225 are repeats of shorter rules. By the referee's
+rerun, 35 of the 225 left the board before 10⁶ steps and were stopped there; the data
+file does not record which.)
 
 `tests/test_mirror.py` checks parts 2 and 3 of the theorem directly in a slow reference
 ant, loop by loop, for four rules.
@@ -158,15 +178,17 @@ ant, loop by loop, for four rules.
 
 **Conjecture** (Opus's formulation). Let Ω be the set of pairs (S, j), where S is a
 mirror-symmetric state allowed by the two parities with the ant on e₀, and j is a step of
-the loop that starts from S. The ant's step is a one-to-one map of Ω, so counting measure
-on Ω is preserved. The conjecture is that the ant from the empty board spends its time
-according to it.
+the loop that starts from S. The ant's step maps Ω one-to-one onto itself (for "onto",
+run the proof backwards), so counting measure on Ω is preserved. Ω is infinite, so
+"spends its time according to it" means shares of time in the limit of large boards, as
+in the README. The conjecture is that the ant from the empty board does so, for rules
+with a run of length 2.
 
 **A sampler for it.** `mirror` in its `mirror` mode is a randomised ant: the first time a
 cell is read since the last return, its colour is redrawn uniformly within its class and
-its mirror image is given the same colour. Such a read is in the upper half and is the
-cell's first in the loop, so the redraw changes nothing earlier in the loop and stays
-inside Ω; counting measure on Ω is stationary for it. (Stationary, not shown to be the
+its mirror image is given the same colour. Such a read is in the upper half (below the line every cell met has been stamped
+already, with its mirror image) and is the cell's first in the loop, so the redraw changes
+nothing earlier in the loop and stays inside Ω; counting measure on Ω is stationary for it. (Stationary, not shown to be the
 only stationary measure. Opus tried to break this argument and could not.) The `plain`
 mode is the yardstick of `reads.md`: every read redrawn within its class, no mirror. It
 samples the count over all states with the two parities, which is the README's
@@ -183,30 +205,33 @@ returns.
 
 The distance between two runs, as a two-sample chi-square per degree of freedom over
 three tables: every (situation, colour) above the line, the same below it, and the
-visits to each cell within 6 of the start by heading. The third column is two runs of
+visits to each cell within 6 of the start by heading. The fifth column is two runs of
 the same sampler, which is what "no difference" looks like for these tables.
 
 | rule | table | ant and mirror 1 | ant and mirror 2 | mirror 1 and mirror 2 | ant and plain |
 |---|---|---|---|---|---|
-| `RRRRLL` | reads above the line | 1.13 | 1.11 | 1.21 | 3.1 × 10⁴ |
-| `RRRRLL` | reads below the line | 1.11 | 1.08 | 1.19 | 3.1 × 10⁴ |
-| `RRRRLL` | visits near home | 0.717 | 0.682 | 1.08 | 1.6 × 10⁵ |
-| `RRRRRRLL` | reads above the line | 1.13 | 1.26 | 1.34 | 5.5 × 10⁴ |
-| `RRRRRRLL` | reads below the line | 1.14 | 1.25 | 1.32 | 5.5 × 10⁴ |
-| `RRRRRRLL` | visits near home | 0.557 | 0.617 | 1.17 | 9.3 × 10⁴ |
-| `RRLLRRLLLL` | reads above the line | 1.01 | 1.02 | 1.08 | 1.2 × 10⁴ |
-| `RRLLRRLLLL` | reads below the line | 1.02 | 1.03 | 1.07 | 1.2 × 10⁴ |
-| `RRLLRRLLLL` | visits near home | 0.609 | 1.14 | 1.52 | 2.3 × 10⁵ |
+| `RRRRLL` | reads above the line | 1.134 | 1.108 | 1.209 | 3.1 × 10⁴ |
+| `RRRRLL` | reads below the line | 1.108 | 1.082 | 1.191 | 3.1 × 10⁴ |
+| `RRRRLL` | visits near home | 0.717 | 0.682 | 1.076 | 1.6 × 10⁵ |
+| `RRRRRRLL` | reads above the line | 1.128 | 1.259 | 1.341 | 5.5 × 10⁴ |
+| `RRRRRRLL` | reads below the line | 1.141 | 1.248 | 1.319 | 5.5 × 10⁴ |
+| `RRRRRRLL` | visits near home | 0.557 | 0.617 | 1.166 | 9.3 × 10⁴ |
+| `RRLLRRLLLL` | reads above the line | 1.013 | 1.016 | 1.077 | 1.2 × 10⁴ |
+| `RRLLRRLLLL` | reads below the line | 1.019 | 1.035 | 1.075 | 1.2 × 10⁴ |
+| `RRLLRRLLLL` | visits near home | 0.609 | 1.138 | 1.522 | 2.3 × 10⁵ |
 
-The ant is as close to each mirror-redraw run as they are to each other. It is ten
-thousand to two hundred thousand times further from the plain redraw. So by these tables
+The ant is as close to each mirror-redraw run as they are to each other. Against the
+plain redraw the same statistic is between 1.2 × 10⁴ and 2.3 × 10⁵. So by these tables
 the ant from the empty board cannot be told from a sample of the mirror-symmetric count,
 and it can be told from the two-parity count at a glance.
 
 Opus added that the ant is much steadier than the sampler (over 30 seeds at 10⁸ steps the
 home share of the sampler varied by 2 × 10⁻⁴ from run to run, and that of ants from
-randomised symmetric starts by 1.6 × 10⁻⁵), so the small differences in the first table
-are the sampler's noise. Those runs are its own and are not repeated here.
+randomised symmetric starts by 1.6 × 10⁻⁵, for `RRRRLL`), so the small differences in the
+first table are within the sampler's noise. Those runs are its own. The referee instance
+repeated the check for `RRRRLL` with 40 seeds at 10⁷ steps and came to the same
+conclusion; it also pointed out that all six of the sampler's shares in the table lie
+above the ant's, so an offset of a few 10⁻⁵ is not excluded.
 
 ## The model (Opus's derivation; not checked here)
 
@@ -229,13 +254,55 @@ what the mirror-symmetric count is:
   home and return shares as the ant within its error (0.370764(92) and 0.101954(22) for
   `RRRRLL`), and the same profile over the first three rows.
 
-If this is right, it accounts for what the README could only list as not fitting. These
-ants share the threshold and the row factor of the Potts model because those belong to
-the bulk of the model. They miss its statistics near home because home is on the
-boundary of a half-plane, and the README compared them with the whole plane. And their
-columns are lopsided because the mirror line is horizontal.
+If this is right, it would account for part of what the README could only list as not
+fitting. These ants would share the threshold and the row factor of the Potts model
+because those belong to the bulk of the model, and miss its statistics near home because
+home is on the boundary of a half-plane, where the README compared them with the whole
+plane. None of that was tested here, and it does not say why their columns fall faster on
+one side of home than on the other.
 
 I have not checked the derivation or repeated the direct sampling.
+
+## Where it stops: runs that are all multiples of 4
+
+The three rules above each have a run of length 2. The instance asked to referee this
+note tried rules whose runs are all multiples of 4 and found that they do not fit.
+`mirror_fours.py` repeats its finding with the programs of this repository, at 10⁸ steps;
+`RRRRRRRRLL`, with runs of 8 and 2, is the control. No rule here had an asymmetric return.
+
+| rule | runs | reads above the line, by class: ant / mirror redraw | reads above the line: ant against redraw / redraw against redraw | visits near home: the same two | colourings around home: ant / redraw / counted | share of steps at home: ant / redraw |
+|---|---|---|---|---|---|---|
+| `RRRRRRRRLL` | 8, 2 | 0.956 / 1.06 | 1.543 / 1.708 | 0.707 / 1.441 | 379 / 379 / 379 | 0.616089 / 0.615988 |
+| `RRRRRRRRLLLL` | 8, 4 | 1.1 × 10⁴ / 1.02 | 1.3 × 10⁴ / 1.122 | 0.937 / 1.317 | 296 / 524 / 524 | 0.370748 / 0.370667 |
+| `RRRRLLLLLLLL` | 4, 8 | 1.1 × 10⁴ / 0.978 | 1.3 × 10⁴ / 1.138 | 0.854 / 1.552 | 284 / 464 / 464 | 0.161927 / 0.161902 |
+| `RRRRLLLL` | 4, 4 | 4.5 × 10³ / 1.07 | 1.0 × 10³ / 29.381 | 3.329 / 4.585 | 130 / 220 / 220 | 0.022498 / 0.010753 |
+| `RRRRRRLLLLLL` | 6, 6 | 1.08 / 1.11 | 16.163 / 2.713 | 1.920 / 0.127 | 201 / 446 / 495 | 0.024066 / 0.009382 |
+
+- **Runs of 8 and 2:** as the three rules above. The ant and the sampler agree, and the
+  ant shows every colouring counted.
+- **Runs of 8 and 4, or 4 and 8:** the ant's *positions* still agree with the sampler
+  (visits near home, share of time at home), but its *colours* do not. Above the line it
+  does not read the colours of a class equally often, by a chi-square per degree of
+  freedom of ten thousand where the sampler gives 1, and around home it shows 296 of 524
+  colourings, or 284 of 464. So these ants keep to a smaller set again, inside the
+  mirror-symmetric states. `RRRRRRRRLLLL` is `RRRRLL` with every letter doubled, and its
+  share of time at home, 0.370748, is that of `RRRRLL`.
+- **`RRRRLLLL` and `RRRRRRLLLLLL`** have as many L's as R's, so nothing settles (next
+  section): two runs of the sampler differ from each other, and the share of time at home
+  is still falling and differs twofold between ant and sampler at this length. The
+  comparison says little there. What can be said is that `RRRRLLLL` shows 130 of 220
+  colourings, the same kind of restriction; for `RRRRRRLLLLLL` the sampler itself had
+  reached only 446 of 495.
+- **A lead, not checked here.** The label in the proof above is the number of times a
+  side has been crossed, counted mod 2. The referee instance reports that for
+  `RRRRRRRRLLLL` and `RRRRLLLL` the crossings are constant along strands mod 4 at every
+  return, and mod 6 for `RRRRRRLLLLLL`, with no exception in 3,000 loops each, and not so
+  for `RRRRLL`. That would be the further thing conserved: when every run is a multiple of
+  an even number g, count mod g. It is not proved, and the count that goes with it has
+  not been tried.
+
+So the conjecture above is for rules with a run of length 2. For the others the mirror
+count still describes where the ant is, as far as measured, and not what it reads.
 
 ## At the critical point
 
@@ -252,45 +319,56 @@ such rule, `RRRRLLLL`, that had not been run.
 | `RRLL` | 10⁷ | 114,920 | 0 | 0.011492 | 1.4639 | 25,734 | 3.8674 |
 | `RRLL` | 10⁸ | 783,430 | 0 | 0.007834 | 1.4669 | 101,070 | 3.9275 |
 | `RRLL` | 10⁹ | 5,394,592 | 0 | 0.005395 | 1.4523 | 388,246 | 3.8414 |
-| `RRLL` | 10¹⁰ | 37,375,038 | 0 | 0.003737 | 1.4434 | 1,492,478 | 3.8442 |
+| `RRLL` | 10¹⁰ | 37,375,038 | 0 | 0.003738 | 1.4434 | 1,492,478 | 3.8442 |
 | `RRRRLLLL` | 10⁶ | 18,987 | 0 | 0.018987 |  | 4,494 |  |
 | `RRRRLLLL` | 10⁷ | 127,816 | 0 | 0.012782 | 1.4855 | 17,152 | 3.8166 |
 | `RRRRLLLL` | 10⁸ | 877,062 | 0 | 0.008771 | 1.4573 | 66,984 | 3.9053 |
 | `RRRRLLLL` | 10⁹ | 6,030,045 | 0 | 0.006030 | 1.4545 | 258,672 | 3.8617 |
-| `RRRRLLLL` | 10¹⁰ | 41,645,162 | 0 | 0.004165 | 1.448 | 993,414 | 3.8404 |
+| `RRRRLLLL` | 10¹⁰ | 41,645,162 | 0 | 0.004165 | 1.4480 | 993,414 | 3.8404 |
 
 - **The first prediction did not hold up.** The factor is within 2% of 1.468 over four
-  decades for both rules, but it drifts steadily below it (1.467, 1.452, 1.443 for
-  `RRLL`) and shows no sign of settling there.
+  decades for both rules, but from 10⁸ steps on it falls below it (1.467, 1.452, 1.443
+  for `RRLL`) and shows no sign of settling there.
 - **Shown this, Opus withdrew the argument.** Its account of the mistake: it had treated
   the edge of the visited region as a line that critical loops cross freely, whereas the
   untouched cells beyond the edge all turn the same way and act as a wall. Its corrected
   heuristic has the return share fall like the number of steps to the power −1/7, times a
-  power of its logarithm, a factor that tends to 10^(1/7) = 1.390. That reproduces the
-  factors in the table to about 1%, but it was made after seeing them, so it is a fit and
-  not a test.
+  power of its logarithm, a factor that tends to 10^(1/7) = 1.390. By its account that
+  reproduces the factors in the table to about 1%, with a constant in the logarithm that
+  it could not fix; I have not checked the formula. It was made after seeing the factors,
+  so it is a fit and not a test.
 - **Its one prediction of something not yet measured:** the number of distinct cells read
   should grow by about 3.92 and then 3.90 over the last two decades, against 4.64 on the
   withdrawn argument. Measured: 3.84 and 3.84 for `RRLL`, 3.86 and 3.84 for `RRRRLLLL`.
-  That rules out the withdrawn argument and is about 2% below the corrected one.
+  That rules out the withdrawn argument and is 1.4% to 2.0% below the corrected one.
 - Opus adds that the corrected argument does not cover rules of the other alignment (it
   measured `RLLR` spreading much faster) and that it has no theory for those.
 
 Neither rule had a return with an asymmetric board in 10¹⁰ steps. The theory in this
-section is heuristic and Opus's; the table is mine.
+section is heuristic and Opus's; the table is mine. One caution about the second rule:
+`RRRRLLLL` has runs that are multiples of 4, so by the last section the count behind
+Opus's model is not the one it keeps to. Its numbers are in the table as measured; only
+`RRLL` is a test of the argument.
 
 ## Limits
 
 - The theorem is proved; no person has reviewed the proof. I checked it line by line and
   tested its three parts in simulation.
-- That the ant follows the count of mirror-symmetric states is not proved. The evidence is
-  three rules, one start, 10⁹ steps, three tables, and two seeds of the sampler.
+- That the ant follows the count over mirror-symmetric states is not proved, and it is
+  false for the colours of rules whose runs are all multiples of 4. The evidence for it
+  is three rules and a control, each with a run of length 2, one start, 10⁹ steps (10⁸
+  for the control), three tables, and two seeds of the sampler.
 - The sampler's measure is shown to be stationary, not unique.
 - The Potts model with its boundary, the direct sampling of it, and the argument for the
   certain letter are Opus's and were not checked here. At the critical point its first
   prediction failed, the corrected one was fitted after the fact, and the one new
   prediction it made came out 2% low.
-- Whether the half-plane model reproduces the thresholds and row factors measured in the
-  README for the 80 all-even rules was not tested.
+- Whether the half-plane model reproduces the row factors measured in the README for
+  all-even rules, or the thresholds in the census, was not tested.
+- A third instance refereed the proof and checked the text against the data and the
+  code. It found the proof correct, with two small omissions that are now filled; it
+  found the limit on the conjecture reported in "Where it stops"; and it found one
+  mis-rounded number and a number of overstatements. They are corrected. The corrected
+  text was not checked again.
 - Rules of the other alignment (`RLLR`) were only scanned and tested for the loop
   structure, not measured against a sampler.

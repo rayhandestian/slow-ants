@@ -13,9 +13,9 @@ Four things are measured.
              line and in the half below (chi-square per degree of freedom over the situations of reads.py).
   controls   The same counts of returns for two rules without the property.
   three_way  The ant against two randomised ants over 10^9 steps: "plain" redraws a cell's colour within
-             its class before every read, which samples the count over all states with the ant's two
-             parities; "mirror" redraws a cell together with its mirror image before its first read of each
-             loop, which samples the count over mirror-symmetric states. The distance between two runs is a
+             its class before every read, and the count over all states with the ant's two parities is
+             stationary for it; "mirror" redraws a cell together with its mirror image before its first
+             read of each loop, and the count over mirror-symmetric states is stationary for it. The distance between two runs is a
              two-sample chi-square per degree of freedom; the distance between two mirror runs with
              different seeds says how large it is for two samples of the same thing.
   scan       Every rule of 2 to 8 letters that starts with R and has both letters, 10^6 steps each: is the
