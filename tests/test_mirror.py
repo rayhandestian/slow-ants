@@ -244,3 +244,73 @@ def test_with_matched_choices_the_redraw_of_the_longer_rule_takes_the_same_steps
         assert shorter["poses"] == longer["poses"]
         # no cell first read at an odd colour is read again in the same loop, where the two rules could differ
         assert shorter["odd_twice"] == 0 and longer["odd_twice"] == 0 and shorter["twice"] > 100
+
+
+def program_redraw(rule, steps, seed, walled):
+    """mirror.c's modes "mirror" and "walled" over again, with its own random numbers (splitmix64, one number for
+    each redraw of a class with more than one colour). Walled: a cell that has never been read is left as it is."""
+    mask = (1 << 64) - 1
+    state = seed
+
+    def draw():
+        nonlocal state
+        state = (state + 0x9E3779B97F4A7C15) & mask
+        z = state
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & mask
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & mask
+        return z ^ (z >> 31)
+
+    n = len(rule)
+    cls = [int(ch) for ch in reads.classes_string(rule)]
+    members = {q: [c for c in range(n) if cls[c] == q] for q in set(cls)}
+    grid, stamp, visited = {}, {}, set()
+    x = y = d = tour = 0
+    out = dict(home=0, returns=0, asymmetric=0, cells=0, f1=Counter())
+    for _ in range(steps):
+        p, m = (x, y), (x, 1 - y)
+        if (x, y, d) == (0, 0, 0):
+            out["returns"] += 1
+            tour += 1
+            out["asymmetric"] += any(grid.get((px, 1 - py), 0) != v for (px, py), v in grid.items())
+        fresh = p not in visited
+        visited.add(p)
+        c = grid.get(p, 0)
+        if stamp.get(p) != tour:
+            mine = members[cls[c]]
+            if len(mine) > 1 and not (walled and fresh):
+                c = mine[draw() % len(mine)]
+                grid[p] = grid[m] = c
+            stamp[p] = stamp[m] = tour
+        out["f1"][(x, y, d)] += 1
+        out["home"] += (x, y) == HOME[d]
+        d = (d + (1 if rule[c] == "R" else 3)) % 4
+        grid[p] = (c + 1) % n
+        x, y = x + DX[d], y + DY[d]
+    out["cells"] = len(visited)
+    return out
+
+
+def same_counts(got, want, radius):
+    near = {k: v for k, v in want["f1"].items() if abs(k[0]) <= radius and abs(k[1]) <= radius}
+    return (all(got[k] == want[k] for k in ("home", "returns", "asymmetric", "cells")) and dict(got["f1"]) == near)
+
+
+@pytest.mark.parametrize("rule", ["RRRRLL", "RRLL", "RRLLRRLLLL"])
+def test_the_mirror_redraw_matches_a_slow_version_with_the_same_random_numbers(rule):
+    got = mirror.run(rule, [30000], side=1024, radius=6, mode="mirror", seed=11)[0]
+    assert not got["edge"] and same_counts(got, program_redraw(rule, 30000, 11, walled=False), 6)
+
+
+@pytest.mark.parametrize("rule", ["RRRRLL", "RRLL", "RRLLRRLLLL"])
+def test_the_walled_redraw_leaves_cells_alone_until_they_have_been_read_once(rule):
+    got = mirror.run(rule, [30000], side=1024, radius=6, mode="walled", seed=11)[0]
+    want = program_redraw(rule, 30000, 11, walled=True)
+    assert not got["edge"] and got["asymmetric"] == 0 and same_counts(got, want, 6)
+    assert not same_counts(got, program_redraw(rule, 30000, 11, walled=False), 6)
+
+
+def test_the_walled_redraw_is_not_the_ant_and_depends_on_its_seed():
+    a = mirror.run("RRLL", [30000], side=1024, radius=6, mode="walled", seed=1)[0]
+    b = mirror.run("RRLL", [30000], side=1024, radius=6, mode="walled", seed=2)[0]
+    ant = mirror.run("RRLL", [30000], side=1024, radius=6)[0]
+    assert a["f1"] != b["f1"] and a["f1"] != ant["f1"] and a["up_elsewhere"] == 0

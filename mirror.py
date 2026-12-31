@@ -63,7 +63,8 @@ def parse(path):
 def run(rule, checkpoints, side, radius=0, mode="ant", seed=0):
     """Counts at each checkpoint (see mirror.c). mode: "ant"; "plain" (each cell's colour redrawn within its
     class before every read); "mirror" (redrawn within its class, together with its mirror image, before its
-    first read in each loop). A run that reaches the edge of the board stops there, with edge=True."""
+    first read in each loop); "walled" (as "mirror", but a cell that has never been read is left as it is). A
+    run that reaches the edge of the board stops there, with edge=True."""
     with tempfile.TemporaryDirectory() as tmp:
         out = pathlib.Path(tmp) / "mirror"
         cmd = [str(BIN), rule, classes_string(rule), ",".join(str(int(c)) for c in checkpoints), str(int(side)),

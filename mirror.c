@@ -1,6 +1,6 @@
 /* mirror: an ant, with a running check of whether the board is its own mirror image.
 
-   usage: mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror SEED OUT
+   usage: mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror|walled SEED OUT
 
    RULE, CLASSES, CHECKPOINTS, OUT as for reads.c. The board is open, of side SIDE, and the ant starts at
    its centre with heading up. The mirror line is the bottom side of the starting cell, so the cell
@@ -12,6 +12,7 @@
      plain   before each read the cell's colour is redrawn uniformly within its class (the yardstick of reads.c)
      mirror  before a cell's first read since the last return, its colour is redrawn uniformly within its
              class and its mirror image is given the same colour
+     walled  as mirror, but a cell that has never been read is left as it is (colour 0), as it is for the ant
 
    Lines written at each checkpoint:
      steps T / edge 1 / home H (steps on which the ant circles home) / returns R
@@ -68,7 +69,7 @@ static int dump(const char *out, int index, uint64_t steps, int edge, uint64_t h
 }
 
 int main(int argc, char **argv) {
-    if (argc != 9) { fprintf(stderr, "usage: mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror SEED OUT\n"); return 2; }
+    if (argc != 9) { fprintf(stderr, "usage: mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror|walled SEED OUT\n"); return 2; }
     const char *rule = argv[1], *classes = argv[2], *out = argv[8];
     n = (int)strlen(rule);
     if (n < 1 || n > 15 || (int)strlen(classes) != n) { fprintf(stderr, "bad rule or classes\n"); return 2; }
@@ -89,18 +90,18 @@ int main(int argc, char **argv) {
     for (int i = 1; i < ncheck; i++) if (checkpoints[i] <= checkpoints[i - 1]) { fprintf(stderr, "checkpoints must increase\n"); return 2; }
     S = atoi(argv[4]);
     R = atoi(argv[5]);
-    int mode = !strcmp(argv[6], "ant") ? 0 : !strcmp(argv[6], "plain") ? 1 : !strcmp(argv[6], "mirror") ? 2 : -1;
+    int mode = !strcmp(argv[6], "ant") ? 0 : !strcmp(argv[6], "plain") ? 1 : !strcmp(argv[6], "mirror") ? 2 : !strcmp(argv[6], "walled") ? 3 : -1;
     rng_state = strtoull(argv[7], NULL, 10);
     if (ncheck < 1 || S < 8 || S > 8192 || R < 0 || mode < 0) { fprintf(stderr, "bad arguments\n"); return 2; }
 
     int x0 = S / 2, y0 = S / 2, w = 2 * R + 1;
     uint8_t *g = calloc((size_t)S * S, 1), *seen = calloc((size_t)S * S, 1);
-    uint32_t *stamp = mode == 2 ? calloc((size_t)S * S, sizeof(uint32_t)) : NULL;
+    uint32_t *stamp = mode >= 2 ? calloc((size_t)S * S, sizeof(uint32_t)) : NULL;
     n4 = n * n * n * n;
     F1 = calloc((size_t)w * w * 4, sizeof(uint64_t));
     F2 = calloc((size_t)2 * 65536 * 4 * n, sizeof(uint64_t));
     F3 = n <= 12 ? calloc((size_t)4 * n4, sizeof(uint64_t)) : NULL;
-    if (!g || !seen || !F1 || !F2 || (mode == 2 && !stamp) || (n <= 12 && !F3)) { fprintf(stderr, "out of memory\n"); return 1; }
+    if (!g || !seen || !F1 || !F2 || (mode >= 2 && !stamp) || (n <= 12 && !F3)) { fprintf(stderr, "out of memory\n"); return 1; }
     const int dx[4] = {0, 1, 0, -1}, dy[4] = {-1, 0, 1, 0};
     const int hx[4] = {x0, x0 + 1, x0 + 1, x0}, hy[4] = {y0, y0, y0 + 1, y0 + 1};
     size_t hp[4];
@@ -116,7 +117,8 @@ int main(int argc, char **argv) {
             if (x == x0 && y == y0 && d == 0) { returns++; tour++; asymmetric += differing != 0; }
             else if (y == y0 && d == 0) up_elsewhere++;
             if (y == y0 + 1 && d == 2) down++;
-            if (!seen[p]) { seen[p] = 1; cells++; }
+            int fresh = !seen[p];
+            if (fresh) { seen[p] = 1; cells++; }
             int c = g[p];
             if (mode == 1) {
                 int q = cls[c];
@@ -126,9 +128,9 @@ int main(int argc, char **argv) {
                     g[p] = (uint8_t)c;
                     differing += g[p] != g[m];
                 }
-            } else if (mode == 2 && stamp[p] != tour) {
+            } else if (mode >= 2 && stamp[p] != tour) {
                 int q = cls[c];
-                if (size[q] > 1) {
+                if (size[q] > 1 && !(mode == 3 && fresh)) {
                     differing -= g[p] != g[m];
                     c = members[q][splitmix64() % (uint64_t)size[q]];
                     g[p] = g[m] = (uint8_t)c;
