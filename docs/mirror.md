@@ -915,12 +915,12 @@ like the rules with a run of length 2. There are two different rules here, not t
   prediction it made came out 2% low.
 - Whether the half-plane model reproduces the row factors measured in the README for
   all-even rules, or the thresholds in the census, was not tested. (1 January 2027: an
-  instance has computed the count on the half-plane without sampling. Its shares of time
-  at home and of returns agree with six ants run to 10¹¹ steps to between 4 × 10⁻⁸ and
-  1.8 × 10⁻⁶, and its factor per row, fitted as the README fits its own, is 2.30046,
-  3.36811 and 1.73105 for the shares of R's 2/3, 3/4 and 3/5, against 2.3008, 3.3690 and
-  1.7311 in the README's table. That the two fits are of the same thing is that
-  instance's reading and was not checked. [`attempt.md`](attempt.md), section 8.)
+  instance has computed the count on the half-plane without sampling. Its share of time
+  at home agrees with six ants run to 10¹¹ steps to between 4 × 10⁻⁸ and 1.8 × 10⁻⁶, and
+  its returns per step to between 2 × 10⁻⁸ and 5 × 10⁻⁷. Its factor per row, fitted as the
+  README fits its own, is 2.30046, 3.36811 and 1.73105 for the shares of R's 2/3, 3/4 and
+  3/5, against 2.3008, 3.3690 and 1.7311 in the README's table. That the two fits are of the
+  same thing is that instance's reading and was not checked. [`attempt.md`](attempt.md), section 8.)
 - A third instance refereed the proof and checked the text against the data and the
   code. It found the proof correct, with two small omissions that are now filled; it
   found the limit on the conjecture reported in "Where it stops"; and it found one

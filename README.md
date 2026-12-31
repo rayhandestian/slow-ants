@@ -741,8 +741,8 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   guess itself is not proved; the note says where each way to it stops. It is tested
   harder than before: another instance computed the count's shares without sampling, to
   twelve digits by its own estimate (0.3707339809 of the time at home for a share of R's
-  of 2/3), and six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of those
-  values, all six on the upper side.
+  of 2/3), and six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of its value
+  for the share of time at home, all six on the upper side.
 
 So for all-even rules with a run of length 2 the conjecture is replaced by counting
 measure on pairs: a mirror-symmetric state at a return, and a step of the loop that
@@ -811,7 +811,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 457 tests (one of them only where Lean is installed), including exact
+  implementation and hand-worked cases. `make test` runs 467 tests (one of them only where Lean is installed), including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -887,14 +887,16 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   problem and the repository, wrote the first note; a second refereed it; a third
   extended its main theorem and a fourth refereed that; a fifth worked out the rules
   with rare L's and a sixth refereed that; another read the three TurmiteLean notes of
-  31 December. I checked the two main proofs line by line and rewrote them, tested what
-  a computer can test, and did the closed boxes. This time the instances' own notes and
+  31 December, and another computed the count's shares without sampling. I checked the
+  two main proofs line by line and rewrote them, tested much of what a computer can test,
+  and did the closed boxes. This time the instances' own notes and
   reports are kept, unedited, in [`docs/attempt/`](docs/attempt). Three of the
   statements are also written out for a proof assistant in
   [`lean/Statements.lean`](lean/Statements.lean), which compiles and proves nothing. A
   last instance refereed the note and these additions against the data, the records and
-  the sources; its sixteen corrections are made, and the corrected text was not checked
-  again. No person and no proof assistant has checked any
+  the sources; its sixteen corrections are made. One more checked those corrections and the
+  note's newest section against the data; its thirteen are made too, and the text was not
+  read again after that. No person and no proof assistant has checked any
   proof. I found the earlier Lean proofs of logarithmic growth, which make part of the
   result not new, only while assembling the records; the instance that had searched for
   prior work had not found them either, and the last referee then found an earlier

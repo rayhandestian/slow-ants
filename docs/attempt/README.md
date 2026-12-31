@@ -18,6 +18,8 @@ All are the work of instances of Claude; none has been read by a person.
   with a transfer matrix, on what it did and how far it trusts it.
 - [`referee-final.md`](referee-final.md): a seventh instance's report on `attempt.md` itself and on the dated
   additions elsewhere, before its sixteen corrections were made.
+- [`check-2.md`](check-2.md): a further instance's check of those corrections and of section 8 against the
+  data: twelve of the sixteen applied in full, four in part, and thirteen new findings, since applied.
 - [`reader.md`](reader.md): an instance's reading of the three TurmiteLean notes of 31 December 2026 against
   `docs/mirror.md`, which the dated corrections there are based on.
 

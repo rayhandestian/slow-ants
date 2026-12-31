@@ -240,3 +240,35 @@ def test_an_excursion_outside_a_box_turns_at_most_eight_right_angles_and_follows
             assert len(runs) <= sum(1 for d, _ in arc if d == r)
             most = max([most] + [abs(t) for t in runs])
     assert most >= 2
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_an_excursion_outside_a_box_turns_one_to_four_right_angles_one_way(rule, facts):
+    """The remark after Lemma 4: the turns of an excursion add up to 1, 2, 3 or 4, all to the right or all to the left."""
+    seen = set()
+    for lap in facts[rule][:1500]:
+        arc = [(distance(x, y), 1 if turn == 1 else -1) for (x, y, _), turn in zip(lap["path"], lap["turns"]) if y <= 0]
+        for r in range(max(d for d, _ in arc)):
+            total = None
+            for d, eps in arc + [(0, 0)]:
+                if d > r:
+                    total = eps if total is None else total + eps
+                elif total is not None:
+                    seen.add(abs(total))
+                    total = None
+    assert seen <= {1, 2, 3, 4}
+    assert {1, 2} <= seen
+
+
+def test_the_long_runs_of_turning_check_shrink_by_the_smaller_theta_of_the_remark_after_lemma_4():
+    """With 4 in place of 8: reads beyond each ring are at most 4 / (4 + delta) of those beyond the ring before."""
+    import json
+    import pathlib
+    data = json.loads((pathlib.Path(__file__).parent.parent / "data" / "turning.json").read_text())
+    rules = [rule for rule in data["rules"] if turning.delta(rule) is not None]
+    assert len(rules) == 5
+    for rule in rules:
+        theta = Fraction(4) / (4 + turning.delta(rule))
+        for row in data["rules"][rule]["rows"]:
+            a = turning.beyond(row["reads_by_distance"])
+            assert all(far <= theta * near for near, far in zip(a, a[1:]))

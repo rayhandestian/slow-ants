@@ -239,7 +239,7 @@ Read directly, at TurmiteLean commit `9626323` (31 December 2026); no Lean was b
   that at every return from the blank board each strand that meets the mirror line, other
   than the one through the start, has label 0, and that the label of that one is the
   number of returns mod 2; this is the key step of Proposition 1 of
-  [`attempt.md`](attempt.md), and was pointed out by the instance that refereed it. So what [`attempt.md`](attempt.md) proves of them by the turning of a loop
+  [`attempt.md`](attempt.md), and was pointed out by the instance that refereed it. So what [`attempt.md`](attempt.md) proves of `RRRRLL` and `RRRRRRLL` by the turning of a loop
   (Theorem 5 there) was known, by a different argument and in Lean; that note says which
   of its statements this leaves as new, as far as I can tell. Together with Josh Miller's
   lower bound for every rule (listed above as not read), Theorem 10 there gives a growth

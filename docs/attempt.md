@@ -12,14 +12,16 @@ results below (loops come in pairs; the ant stays near home) and four more about
 randomised ant. A second Opus instance, which had not seen the work being done, refereed its note
 and found no fatal error, four repairs and one false sentence. A third, asked to carry the theorem
 to the rules it left out, did so (Theorem 10), and a fourth refereed that; a fifth worked out the
-rules with rare L's (section 6), and a sixth refereed that. I have checked the
-proofs of sections 1 and 2 line by line and rewritten them here in my own words; the tests and long runs named in each section are mine, and so are the closed boxes of section 5; a
-seventh instance then checked this text against the data, the records and the sources, and its
-sixteen corrections are made (section 10). Two more did work that is reported here and not
-refereed: one computed the count without sampling (section 8), and one read the three TurmiteLean
-notes of 31 December for the corrections in `mirror.md`. No human and no proof assistant has
-checked any of it. The notes and the referees' reports
-are in [`attempt/`](attempt/) as they were written.
+rules with rare L's (section 6), and a sixth refereed that. I have checked the proofs of sections 1
+and 2 line by line and rewritten them here in my own words; unless a section says otherwise, the
+tests and long runs named in it are mine, and so are the closed boxes of section 5. A seventh
+instance then checked this text against the data, the records and the sources, and its sixteen
+corrections are made; another checked those corrections and section 8 against the data, and its
+thirteen are made too (section 10). Two more did work that is reported here and not refereed: one,
+which signs its report as Claude Mythos 5.2, computed the count without sampling (section 8), and
+one read the three TurmiteLean notes of 31 December for the corrections in `mirror.md`. No human
+and no proof assistant has checked any of it. The notes and the reports are in
+[`attempt/`](attempt/) as they were written.
 
 ## The short version
 
@@ -47,32 +49,34 @@ are in [`attempt/`](attempt/) as they were written.
 - **Proved: one share of time, exactly.** For all those rules, loops that come down on the right
   of home minus loops that come down on the left, per step, tend to (2ρ − 1)/4, where ρ is the
   share of R's: 1/12 for `RRRRLL`, measured 0.083333387 after 10¹⁰ steps. In a closed box the count
-  obeys the same identity exactly, and on the whole plane its value is the same by the first
+  obeys the same identity up to the steps taken outside the box, and on the whole plane its value is the same by the first
   note's Theorem C, which I have not checked line by line. With that proviso this is the first
   share of the ant's time for which "the ant follows the count" is a theorem.
 - **Proved, by Opus, checked by a referee instance and not by me:** for ρ ≠ 1/2 the repaired
   count is a probability measure on boards of the whole plane, the ant's step preserves it, and
   its loops have mean length at most 4/|2ρ − 1|; the randomised ant is ergodic for it; and for
   ρ > 2/3 the randomised ant from the blank board converges to it.
-- **Not proved: the guess.** For the rules of the theorems that are not a shorter rule repeated
-  (those whose runs, read round the rule, have no common divisor but 2) it now reads: the count is
-  the only limit of the ant's own time averages. For a repeated rule such as `RRRRRRRRLLLL` it can
-  only be about positions, as `mirror.md` found. What is missing is any way to show that two neighbouring
-  cells are not locked in step for ever.
+- **Not proved: the guess.** For the rules of the theorems whose runs, read round the rule, have
+  greatest common divisor 2, it now reads: the count is the only limit of the ant's own time
+  averages. The others are a shorter rule in pairs with every letter repeated, such as
+  `RRRRRRRRLLLL`, and for them it can only be about positions, as `mirror.md` found. What is
+  missing is any way to show that two neighbouring cells are not locked in step for ever.
 - **Measured, in closed boxes:** if the board is a small box whose outside never changes, the
   ant from the blank board runs round a cycle, and everything can be counted exactly. In a strip
   one row deep the blank board's cycle has exactly the count's shares of time at home and of
   returns, for every rule and width tried. In deeper boxes it does not: it is off by 7 × 10⁻⁴ for
-  `RRRRLL` in a box 4 by 2, and by between 2 × 10⁻⁷ and 7 × 10⁻⁶ in the boxes of twelve cells
-  tried (two boxes, two rules).
+  `RRRRLL` in a box 4 by 2, and by between 2 × 10⁻⁷ and 7 × 10⁻⁶ in the two boxes of twelve cells
+  tried, for `RRRRLL` and `RRRRRRLL`. For `RRLL`, with as many L's as R's, it is still 7 × 10⁻⁴
+  and 1.6 × 10⁻³ in those two boxes.
 - **Proved: the share of time at home, to first order, for long rules.** For the rules with a
   pairs of R's and one pair of L's, the ant's share of time at home and the count's both lie
   within 10.5/(a(a + 1)) of 1 − 2/(a + 1). At the next order the proof stops at a named place
   (section 6).
 - **Measured, harder than before.** An instance computed the count's shares without sampling:
   0.3707339809 of the time at home for a share of R's of 2/3, to twelve digits by its own
-  estimate. Six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of the count's values,
-  all six above them (section 8).
+  estimate. Six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of the count's value in
+  the share of time at home, all six above it, and within 2 × 10⁻⁸ to 5 × 10⁻⁷ in the returns per
+  step, five above and one below (section 8).
 
 ## 0. Setting
 
@@ -356,6 +360,16 @@ Lemma 8 (loop by loop) for nine rules, and Lemma 9 for every pair of rings at ev
 the runs in the table (worked out from the data file after the run: the lemma is younger than the
 predictions). The largest turning of an excursion met in those tests is 4, against the bound 8.
 
+(A remark of mine, made after the refereeing; nobody has checked the argument. The 8 of Lemma 4
+can be replaced by 4. In the closed curve of its proof the two joins always turn the way the curve does,
+so they give exactly 2 of its 4 right angles, and the stretch of the boundary, run so that Q is on
+the side the curve encloses, turns by −2, −1, 0 or 1 the same way; that leaves 1, 2, 3 or 4 for
+the excursion, with the sign of the curve. So an excursion never turns nothing, and never more
+than 4. Then θ = 4/(4 + δ) in Theorem 5, which is 0.923 for `RRRRLL`. Nothing in this note uses
+it. The statement is tested by `tests/test_turning.py` on the same loops, and in a run of mine that is not in a data file, 2 × 10⁶ steps of each of nine rules had
+2,145,187 excursions, every one of them turning 1, 2, 3 or 4 right angles one way; the long runs
+of `turning_check.py` satisfy A_r ≤ θ · A₍r₋₁₎ with the smaller θ at every checkpoint.)
+
 For the two rules with as many L's as R's the theorems say nothing and the ant wanders: 388,246
 cells after 10⁹ steps of `RRLL`. (Lemma 8 holds for them too, and gives only that the ant is
 within √S of home after S steps; that the cells it has visited are few against S is not proved.)
@@ -374,8 +388,8 @@ in Lean, for a family of rules that contains `RRRRLL` and `RRRRRRLL`:
   ([`studies/delayed`](https://github.com/lcww1/turmite-lean/tree/96263233a519885777de5207fe6b62c7378f8ee4/studies/delayed)),
   from any board with finitely many cells painted (that part, by its credits, on Miller's
   [rrrll-finite-starts](https://github.com/josh150/rrrll-finite-starts)). Among rules in pairs
-  that is every rule whose runs of R's are at least four long and whose runs of L's are exactly
-  two long. For these it has what Theorem 5 has, with a ratio of 49/50 and an added constant
+  that begin with R, that is every rule in which each run of L's is exactly two long and comes
+  directly after at least four R's; any number of R's may follow the last. For these it has what Theorem 5 has, with a ratio of 49/50 and an added constant
   (Theorem 5 gives 0.96 for `RRRRLL` and no constant), and more: the farthest distance reached is
   between two constants times log S, and from the blank board T ≤ 50 (H + 3), where H counts the
   steps on the four poses round home. That is a proved lower bound of about 1/50 on the share of
@@ -567,12 +581,14 @@ reachable boards are still several cycles of more than one kind, so Proposition 
 thing a cycle remembers; I do not know what the others are, or whether they are anything but the
 edge of the box.
 
-**The difference is much smaller in the larger boxes.** For `RRRRLL` the blank board's cycle and
+**The difference is much smaller in the larger boxes, for the rules with more R's than L's.** For `RRRRLL` the blank board's cycle and
 the count differ in the home share by 7.0 × 10⁻⁴ in the box 4 by 2 (8 cells), by 2.4 × 10⁻⁷ in
 the box 6 by 2 and by 4.3 × 10⁻⁶ in the box 4 by 3 (12 cells each); for `RRRRRRLL` by
 2.6 × 10⁻⁴, 7.0 × 10⁻⁶ and 6.7 × 10⁻⁶. The 2.4 × 10⁻⁷ is probably a lucky one, and the fall is not
-steady: for `RRRRLL` the difference is exactly 0 in the box 2 by 2. For the rules with a pairs of
-R's and one pair of L's, whose L's get rarer as a grows:
+steady: for `RRRRLL` the difference is exactly 0 in the box 2 by 2. For `RRLL`, with as many L's
+as R's, it falls slowly: 2.1 × 10⁻³ in the box 4 by 2, 7 × 10⁻⁴ in the box 6 by 2 and 1.6 × 10⁻³
+in the box 4 by 3. For the rules with a pairs of R's and one pair of L's, whose L's get rarer as a
+grows:
 
 | columns, rows | a | allowed boards | blank board's cycle, loops | home share: count | blank board's cycle | difference | × a² | × a⁴ |
 |---|---|---|---|---|---|---|---|---|
@@ -602,7 +618,7 @@ difference in a box came from its edge.
 
 What I take from the boxes: the ant does not follow the count by being exact, as it is in a strip.
 In anything two-dimensional its cycle is one of several kinds and differs from the average, by
-much less in the larger boxes tried. So the guess, if true, is true the hard way, as a statement
+much less in the larger boxes tried if the rule has more R's than L's. So the guess, if true, is true the hard way, as a statement
 about a limit.
 
 ## 6. Rare L's: the home share to first order, and where the second order stops
@@ -687,7 +703,7 @@ in this note, met at close range: nothing yet says that two neighbouring cells d
 - **Limits exist along subsequences.** This is what Theorems 5 and 10 give (for `RRRRLL` and its
   like, TurmiteLean's bound gives it too): because the ant stays near home, its time averages over longer and longer times have limits along
   subsequences, and every such limit is a probability measure on boards, preserved by the ant's
-  step, carried by boards that Proposition 1 allows, with all loops finite. So for these rules, if they are not a shorter rule repeated, the
+  step, carried by boards that Proposition 1 allows, with all loops finite. So for these rules, if their runs read round the rule have greatest common divisor 2, the
   guess is now exactly: there is only one such limit, and it is the count. (The first instance's
   note has this for the rules of Theorem 5. For those of Theorem 10 the same argument should apply
   with that theorem's bound; nobody has written it out.)
@@ -712,40 +728,44 @@ in this note, met at close range: nothing yet says that two neighbouring cells d
   order. In general: that the phases of two neighbouring cells, each read k times, are spread
   over all pairs as k grows, and not confined to a line. Every route above ends by needing that,
   and nothing here gives a hold on it. The boxes of section 5 say it is at least not false for a
-  simple reason: there, the blank board's cycle and the count come together fast as the box grows.
+  simple reason: there, for `RRRRLL` and `RRRRRRLL`, the blank board's cycle and the count are much
+  closer in the boxes of twelve cells than in the box of eight.
 
 ## 8. Two sharper tests of the guess
 
 Until now the ant had been set beside runs of the randomised ant, which are noisy: the best
 comparison in `mirror.md` was good to about 1 part in 100,000. Two things done on 1 January make
-the test ten to a hundred times sharper. Neither is a step in a proof.
+the test about ten times sharper. Neither is a step in a proof.
 
 **The count without sampling.** An instance computed the count's share of time at home and its
 returns per step directly (`count_exact.py`, `count_exact.c`, `data/count_exact.json`; its report
 is [`attempt/count-report.md`](attempt/count-report.md)). Summing over the labels of the strands
 turns the count into a model with a 0 or a 1 on every corner and a weight for each cell that
-depends on its four corners only, which is the description by spins of section 5. For a strip D
-rows deep below the mirror line and endless along it, with the labels on the line held at 0 and
-the commoner letter frozen above, the two shares are then read off the leading vectors of a
-matrix of side 2^D. It did this for D up to 24, where the values change from one depth to the
-next by a constant factor, and extrapolated.
+depends on its four corners only, which is the description by spins of section 5. For a strip of the
+D rows next to the mirror line, endless along it, with the labels on the line held at 0 and every
+cell beyond the strip frozen at the commoner letter, the two shares are then read off the leading
+vectors of a matrix of side 2^D. It did this for D up to 24 (25 for the share 3/5), where the
+change from one depth to the next shrinks by a constant factor, and extrapolated.
 
 | share of R's | share of time at home | returns per step | factor per row of depth |
 |---|---|---|---|
 | 2/3 | 0.3707339809245 | 0.1019461258200 | 0.4349897 |
-| 3/4 | 0.5236279305676 | 0.1368447384691 | 0.2972274 |
-| 3/5 | 0.2477830280193 | 0.0732523419218 | 0.5788771 |
-| 2/5 | 0.1340092769059 | 0.0732523419218 | 0.578877 |
+| 3/4 | 0.5236279305676 | 0.1368447384691 | 0.2969481 |
+| 3/5 | 0.2477830280193 | 0.0732523419218 | 0.578878 |
+| 2/5 | 0.1340092769059 | 0.0732523419218 | 0.578878 |
 
 Its own estimate of the error is 10⁻¹³ for the first two and 2 × 10⁻¹² for the others. How far I
 trust that: its 21 tests pass here; in 37 closed boxes it gets the same whole numbers from the ant
 itself, from every tiling, and from the matrix; a second way of ending the strip gives the same
 limits; it wrote down the values for depth 25 at one share before computing them and was right to
 sixteen places; and the earlier means of forty sampler runs for `RRRRLL`, 0.370738 and 0.370735
-with standard errors of 0.000008, sit on its value. But the extrapolation in the depth is by rule
+with standard errors of 0.000008, sit on its value. Of its eight comparisons of that kind for the
+share of time at home, the worst is 2.9 standard errors off (`RRLLRRLLLL`, eight runs of the
+walled redraw) and the next 1.7 (`RRRRLLRRLL`, forty runs of the mirror redraw); the other six are
+within 1.0. But the extrapolation in the depth is by rule
 of thumb, that large boxes have one limit is assumed, and I have read the report only in part and
 not checked its derivation. It also found that the order of the limits matters if the rarer letter
-is frozen above the strip, which is why the share 2/5 was computed with L's above. The returns per
+is frozen beyond the strip, which is why the share 2/5 was computed with L's there. The returns per
 step come out the same for 3/5 and 2/5, as they must: one count is the other with the board
 reflected in the column of the start.
 
@@ -757,7 +777,7 @@ on the half-plane accounts for the row factors, which `mirror.md` listed as unte
 
 **Six ants to 10¹¹ steps** (`ratio_long.py`, `data/ratio_long.json`; four predictions committed
 before the run, all held). Three pairs of ants with the same share of R's, each run a hundred times
-longer than before. "Minus the count" uses the table above.
+longer than in the comparison in `mirror.md`. "Minus the count" uses the table above.
 
 | rule | share of R's | share of time at home after 10¹¹ steps | minus the count | returns per step | minus the count | cells visited |
 |---|---|---|---|---|---|---|
@@ -775,13 +795,17 @@ steps, −4 × 10⁻⁸ after 10¹⁰, +1.5 × 10⁻⁶ after 3 × 10¹⁰ and +
   7 × 10⁻⁷ and 1.4 × 10⁻⁶ in the share of time at home; at 10⁹ steps the largest of the three
   differences was 1.35 × 10⁻⁵.
 - Each of the six is within 2 × 10⁻⁶ of the count, and four are within 5 × 10⁻⁷. That is as
-  close as an ant comes to itself from one checkpoint to the next, and between five and a few
-  hundred times closer than the randomised ants could show.
+  close as an ant comes to itself from one checkpoint to the next (the six moved by up to
+  1.6 × 10⁻⁶ between the last two, 8 × 10⁻⁷ in the root mean square), and about ten times finer
+  than the standard errors of the randomised ants' means (0.8 to 2.7 × 10⁻⁵).
 - All six shares of time at home are above the count at 10¹¹ steps. At the three earlier
   checkpoints three, three and five of the six were. Six of six is what a small excess would look
-  like, and also what chance gives once in thirty-two; `mirror.md` once read the same pattern in
-  six sampler runs as real and was wrong. An excess of a few parts in ten million is not excluded.
-- None of the runs came near the edge of its board or had an asymmetric return.
+  like, and also what chance gives once in thirty-two if the six are independent. `mirror.md` had
+  six of six once before, in sampler runs, which more runs showed to be chance, and twice I read
+  a one-sided gap in a few sampler runs as real and was wrong. The mean excess of the six is
+  6 × 10⁻⁷, with a standard error of 2.6 × 10⁻⁷ from their own scatter; an excess of up to about
+  one part in a million is not excluded. In the returns per step five are above and one below.
+- None of the runs reached the edge of its board or had an asymmetric return.
 
 So the guess has now been tested, for three shares of R's, to about one part in a million of all
 steps against a value that needs no sampling. It is still a test.
@@ -817,8 +841,9 @@ repository to decide.
   line: the count on the whole plane (the first note's Lemma 7 and Theorem C), the sampler
   (Theorems D and E), or the second order of section 6. For those I rely on the referee instances,
   whose reports are in [`attempt/`](attempt/). The first referee found the first note's formal
-  statement of the guess wrong in two ways (it allowed unbounded observables, and it excluded
-  rules that are a shorter rule repeated only when cut at the first letter); neither is used here.
+  statement of the guess wrong in two ways (it allowed unbounded observables, and it left out
+  the rules with every letter repeated only when their runs are read from the first letter, and
+  not round the rule); neither is used here.
 - What is new is uncertain, and I have been wrong about it twice in one day. I took Theorem 5 for
   new until I found the earlier Lean proofs of logarithmic growth, in a repository I had been
   citing; and I wrote that I knew no earlier source for Proposition 1 until the last referee found
@@ -836,8 +861,8 @@ repository to decide.
   in a data file here.
 - The exact count of section 8 is one instance's work, tested by its own tests and not refereed.
   I read its report in part. Its twelve digits rest on an extrapolation that is not proved, and
-  section 8 was written after the last referee had reported, so nobody has checked that section
-  but me.
+  section 8 was written after the seventh instance had reported; a later instance checked its
+  numbers against the data files, and not the computation behind them.
 - The tests check statements on runs of 30,000 steps of a slow ant and the long runs check them
   to 10¹⁰; neither is a proof, and for the theorems that were proved they could only have found
   an error, which they did not. Not tested here at all: that the count's reads thin out ring by
@@ -850,5 +875,14 @@ repository to decide.
   Proposition 1; statements in `mirror.md` and the README made for all all-even rules that are
   proved only for rules in pairs from the first letter (for `RLLR` the pattern Z is odd at about
   half the returns); two misdescriptions of what TurmiteLean proves; and three places where the
-  closed boxes were made to say more than they do. All sixteen are corrected. The corrected text
-  was not checked again.
+  closed boxes were made to say more than they do. All sixteen are corrected.
+- A further instance then checked the corrections, section 8 and the short version against the
+  data and the records ([`attempt/check-2.md`](attempt/check-2.md)). It found twelve of the
+  sixteen applied in full and four in part, every cell of the table of the six ants right, and
+  thirteen things wrong, most of them in sentences that sum numbers up: the ants were said to be
+  up to a few hundred times closer to the count than a sampler could show, where about ten is
+  fair; `RRLL`, the worst rule, was left out of the summary of the larger boxes; only the two
+  good comparisons of the exact count with the sampler were quoted; one factor in a table was
+  rounding noise; the short version said that the count in a box obeys the turning identity
+  exactly. Those are corrected too. It did not check proofs. The remark after Lemma 4 is later
+  than both checks, and the text as it stands has not been read again.
