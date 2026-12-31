@@ -103,8 +103,9 @@ conjecture is about and which no finite run can establish.
      within the mirror-symmetric states (a theorem of 1995), and the count over those
      these three follow, as far as measured ([The mirror](#the-mirror)).
    - All-even ants whose runs are multiples of 4, such as `RRRRRRRRLLLL`, did not fit
-     that count either. Liam Welsh's TurmiteLean project then proved why: such an ant is
-     a shorter one (`RRRRLL`) going round each of its loops twice.
+     that count either. Liam Welsh's TurmiteLean project then proved why: each of those
+     tried is a shorter ant (`RRRRLL`, for that one) going round every loop of its walk
+     two or three times.
    - On boards that wrap around, the departure of `RRRLL` from the count falls about
      tenfold for every two cells added to the side.
 
@@ -630,8 +631,9 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   the 12-letter rule fitted them: the count for it is that of `RRRRLL`, carried along.
   A second note of theirs proves that it shows exactly 296 colourings around home, ever.
   `dilation_check.py` compares the pairs of ants with the programs here: every loop
-  repeated in the 30,690 loops compared, every count at matching returns exactly
-  doubled, and the 296th colouring first seen at step 29,676, as their note has it. The
+  of `RRRRLL` taken twice in the 30,690 loops compared, every count at matching returns
+  exactly doubled, and the 296th colouring first seen at step 29,676, as their note has
+  it. The
   same theorem makes `RRRRLLLL`, which [`docs/mirror.md`](docs/mirror.md) ran as a
   second rule with as many L's as R's, the ant of `RRLL` over again. Their theorems are
   theirs; I did not build the Lean, and the details are in
@@ -703,7 +705,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 211 tests, including exact
+  implementation and hand-worked cases. `make test` runs 217 tests, including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -905,7 +907,7 @@ detail, and leads that were not re-checked, are in
   steps gives 22.2421%.
 - Liam Welsh's TurmiteLean project,
   [lcww1/turmite-lean](https://github.com/lcww1/turmite-lean): two notes with Lean
-  proofs, of 30 and 31 December, that start from the limit and the lead reported in
+  proofs, of 30 and 31 December, that take up the limit and the lead reported in
   [`docs/mirror.md`](docs/mirror.md). The first proves that an all-even rule with every
   letter repeated k times gives the same ant taking each loop k times, and decides for
   which rules the crossing counts suggested there are conserved. The second proves the

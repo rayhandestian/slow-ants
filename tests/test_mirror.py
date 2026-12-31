@@ -227,3 +227,20 @@ def test_what_the_longer_rule_reads_follows_from_the_laps_of_the_shorter(rule, k
         for cell, v in visits.items():
             shorter[cell] = (shorter.get(cell, 0) + v) % n
     assert len(expected) > 15000 * k and colours_read(mirror.dilate(rule, k), len(expected)) == expected
+
+
+def test_the_reference_redraw_keeps_the_board_symmetric_and_is_random():
+    a, b = mirror.redraw_walk("RRRRLL", 20000, seed=1), mirror.redraw_walk("RRRRLL", 20000, seed=2)
+    assert a["returns"] > 1000 and a["asymmetric"] == 0 and b["asymmetric"] == 0
+    assert a["poses"] != b["poses"] and a["poses"] != [p for lap in mirror.laps("RRRRLL", 20000) for p in lap][:20000]
+    assert a["poses"] == mirror.redraw_walk("RRRRLL", 20000, seed=1)["poses"]
+
+
+@pytest.mark.parametrize("rule,k", [("RRRRLL", 2), ("RRLLLL", 2), ("RRLL", 2), ("RRLL", 3), ("RRLLRRLLLL", 2)])
+def test_with_matched_choices_the_redraw_of_the_longer_rule_takes_the_same_steps_as_that_of_the_shorter(rule, k):
+    # the two redraws are given the same random numbers, each used to pick a place in the list of a class's colours
+    for seed in (3, 4):
+        shorter, longer = mirror.redraw_walk(rule, 60000, seed), mirror.redraw_walk(mirror.dilate(rule, k), 60000, seed)
+        assert shorter["poses"] == longer["poses"]
+        # no cell first read at an odd colour is read again in the same loop, where the two rules could differ
+        assert shorter["odd_twice"] == 0 and longer["odd_twice"] == 0 and shorter["twice"] > 100

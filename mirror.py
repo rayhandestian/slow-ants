@@ -135,3 +135,43 @@ def board(rule, steps):
         grid[(x, y)] = (c + 1) % n
         x, y = x + (0, 1, 0, -1)[d], y + (-1, 0, 1, 0)[d]
     return {cell: c for cell, c in grid.items() if c}
+
+
+def redraw_walk(rule, steps, seed):
+    """A slow reference for the mirror redraw of mirror.c (mode "mirror"): before a cell's first read since
+    the last return its colour is redrawn within its class, and its mirror image (x, 1 - y) is given the same
+    colour. Every redraw uses one random number U, and takes the colour at place floor(U * size) in the
+    ascending list of its class, so that two rules can be given the same choices. Returns the poses
+    (x, y, heading) at the start of each step, the number of returns, the number of returns at which the board
+    was not its own mirror image, how many times a cell was read a second time within a loop (`twice`), and
+    how many of those cells had been first read at an odd colour (`odd_twice`)."""
+    import random
+    rng = random.Random(seed)
+    n, classes = len(rule), classes_string(rule)
+    members = {q: [c for c in range(n) if classes[c] == q] for q in set(classes)}
+    grid, stamp, first, reads = {}, {}, {}, {}
+    x = y = d = tour = returns = asymmetric = twice = odd_twice = 0
+    poses = []
+    for _ in range(steps):
+        if (x, y, d) == (0, 0, 0):
+            returns += 1
+            tour += 1
+            asymmetric += any(c != grid.get((cx, 1 - cy), 0) for (cx, cy), c in grid.items())
+        p, m = (x, y), (x, 1 - y)
+        c = grid.get(p, 0)
+        if stamp.get(p) != tour:
+            mine = members[classes[c]]
+            c = mine[int(rng.random() * len(mine))]
+            grid[m] = c
+            stamp[p] = stamp[m] = tour
+            first[p] = first[m] = c
+            reads[p] = reads[m] = 0
+        reads[p] += 1
+        if reads[p] == 2:
+            twice += 1
+            odd_twice += first[p] % 2
+        poses.append((x, y, d))
+        d = (d + (1 if rule[c] == "R" else 3)) % 4
+        grid[p] = (c + 1) % n
+        x, y = x + (0, 1, 0, -1)[d], y + (-1, 0, 1, 0)[d]
+    return dict(poses=poses, returns=returns, asymmetric=asymmetric, twice=twice, odd_twice=odd_twice)

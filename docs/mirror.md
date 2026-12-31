@@ -339,15 +339,18 @@ left there. (Their "lap" is this note's loop, from one return to the next.)
   time at home as `RRRRLL`. It is the same walk with every loop taken twice, so at
   matching returns it has visited every cell exactly twice as often. In the table above
   `RRRRLLLLLLLL` is `RRLLLL` twice, `RRRRLLLL` is `RRLL` twice, and `RRRRRRLLLLLL` is
-  `RRLL` three times.
+  `RRLL` three times. The redraw it was compared with walks like the redraw of the
+  shorter rule too (shown in simulation only; see the tests below). So that the positions
+  of `RRRRRRRRLLLL` agree with its redraw says what the comparison for `RRRRLL` had
+  already said, and nothing more.
 - **Why the colours could not.** When the longer ant first starts on a loop, every colour
   on the board is a multiple of k. While it goes round for the m-th time (m = 0 to
   k − 1), a cell shows k times the colour it had for the shorter rule when the loop began,
   plus m times the number of visits the loop pays that cell, plus the visits so far this
   time round. So the states of the longer ant are copies of states of the shorter rule, a
-  thin part of the mirror-symmetric states of its own, and no count over the states of
-  the 12-letter rule could have fitted. What holds these ants is that they are shorter
-  ants. The count for them is the shorter rule's, carried along: every average over the
+  thin part of what the mirror count of its own rule ranges over, and no count over the
+  states of the 12-letter rule could have fitted. What holds these ants is that they are
+  shorter ants. The count for them is the shorter rule's, carried along: every average over the
   longer ant's steps is an average over the shorter ant's loops, exactly, so
   `RRRRRRRRLLLL` follows the image of the mirror count of `RRRRLL` just as well as
   `RRRRLL` follows that count itself, which is the guess of this note.
@@ -401,15 +404,22 @@ that of the shorter, what the longer ant reads at every step is given by the sum
 second point above, and a rule with an odd run (`RRRLL`) does not repeat its loops when
 its letters are doubled.
 
-**What this leaves.** The conjecture of this note is for all-even rules that are not a
-shorter all-even rule repeated, and of those only rules with a run of length 2 were
-tried. A rule that is one repeated inherits the shorter rule's ant, and with it whatever
-that ant follows. All-even rules of neither kind were not tried here: runs of 4 and 6,
-say, or `RLLLLRRR`, whose runs are multiples of 4 but which begins inside one. And one
-thing in the table at the head of this section is not explained by the above: the redraw
-there was that of the 12-letter rule, and its positions agreed with the ant's. For that
-to follow, the walk of that redraw would need the same law as the walk of the redraw of
-`RRRRLL`. I have not worked that out, so that agreement is measured and not derived.
+They also compare the two redraws. In a slow reference version of the mirror redraw (the
+C program's rule, another random number generator), the redraw of the longer rule and
+that of the shorter were given the same random numbers, each used to pick a place in the
+list of a class's colours. They took identical steps: 60,000 steps, five pairs of rules,
+two seeds each. The reason, as far as I can see it: a cell with an odd colour shows a
+letter that its class fixes, in both rules; a cell with an even colour is redrawn to an R
+with the same chance in both, and shows the same letter again if the loop comes back to
+it; and no cell first read at an odd colour was read again in the same loop, which is
+where the two rules could have parted. That last is observed in the tests and not proved
+here for the redraw.
+
+**What this leaves.** The conjecture of this note stays as it was, for all-even rules
+with a run of length 2. A rule that is a shorter all-even rule with every letter repeated
+inherits the shorter rule's ant, and with it whatever that ant follows. All-even rules of
+neither kind were not tried here: runs of 4 and 6, say, or `RLLLLRRR`, whose runs are
+multiples of 4 but which begins inside one.
 
 ## At the critical point
 
@@ -489,8 +499,8 @@ the number of steps, and the table holds one rule and not two.
   text was not checked again.
 - The theorems reported in "Since then" are from the TurmiteLean project and are theirs.
   I did not build their Lean proofs and read their second note only in part. What is
-  mine there is the simulation that agrees with them, the sum for the colours (tested,
-  not proved here), and what the theorems mean for the tables of this note. Those
-  additions of 31 December were not refereed.
+  mine there is the simulation that agrees with them, the sum for the colours and the
+  comparison of the two redraws (both tested, neither proved here), and what the theorems
+  mean for the tables of this note.
 - Rules of the other alignment (`RLLR`) were only scanned and tested for the loop
   structure, not measured against a sampler.
