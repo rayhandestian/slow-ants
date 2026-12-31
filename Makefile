@@ -1,6 +1,6 @@
 CFLAGS = -O3 -march=native -Wall -Wextra
 
-all: ant visits reach resample reads mirror turning
+all: ant visits reach resample reads mirror turning closed
 
 ant: ant.c
 	$(CC) $(CFLAGS) -o $@ $< -lm
@@ -23,6 +23,9 @@ mirror: mirror.c
 turning: turning.c
 	$(CC) $(CFLAGS) -o $@ $<
 
+closed: closed.c
+	$(CC) $(CFLAGS) -o $@ $<
+
 test: all
 	python3 -m pytest -q
 
@@ -32,6 +35,6 @@ lattices:
 	$(CC) -O3 -DINSTR -o independent/derivation/gwx independent/derivation/gw.c
 
 clean:
-	rm -f ant visits reach resample reads mirror turning
+	rm -f ant visits reach resample reads mirror turning closed
 
 .PHONY: all test lattices clean
