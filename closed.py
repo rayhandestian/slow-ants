@@ -155,11 +155,11 @@ def pattern(rule, box, colours):
 
 def loop(rule, box, colours):
     """One loop of the slow ant from the state: the new `colours` of the upper half, whether the box is
-    `symmetric` afterwards, the `steps`, the three kinds of home step, and the column `down` where it first
-    crossed the mirror line downward."""
+    `symmetric` afterwards, the `steps`, the three kinds of home step, the column `down` where it first
+    crossed the mirror line downward, and how many of the steps began `outside` the box."""
     _check(rule)
     grid, n = board(box, colours), len(rule)
-    pose, out = (0, 0, 0), dict(steps=0, home_right=0, home_down=0, home_left=0, down=None)
+    pose, out = (0, 0, 0), dict(steps=0, home_right=0, home_down=0, home_left=0, down=None, outside=0)
     while True:
         x, y, h = pose
         out["home_right"] += pose == (1, 0, 1)
@@ -170,6 +170,8 @@ def loop(rule, box, colours):
             out["down"] = x
         if (x, y) in grid:
             grid[(x, y)] = (grid[(x, y)] + 1) % n
+        else:
+            out["outside"] += 1
         out["steps"] += 1
         pose = new
         if pose == (0, 0, 0):

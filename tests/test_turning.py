@@ -139,3 +139,54 @@ def test_the_program_reports_at_the_first_return_at_or_after_each_checkpoint():
 def test_the_program_sees_an_ant_whose_laps_break_the_laws():
     out = turning.run("RRRLL", [20000], side=256)[-1]
     assert out["bad_pairs"] > 0 or out["bad_turning"] > 0 or out["bad_crossings"] > 0 or out["pattern"] > 0
+
+
+def distance(x, y):
+    return max(x - 1, -x, -y)
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_a_loop_reads_no_cell_more_than_one_beyond_the_farthest_read_before(rule, facts):
+    far = 0
+    for lap in facts[rule]:
+        new = max(distance(x, y) for x, y, _ in lap["path"] if y <= 0)
+        assert new <= far + 1
+        far = max(far, new)
+    assert far >= 3
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_the_farthest_cell_read_is_no_farther_than_k_plus_the_reads_on_ring_k(rule, facts):
+    far, ring = 0, {}
+    for lap in facts[rule]:
+        for x, y, _ in lap["path"]:
+            if y <= 0:
+                ring[distance(x, y)] = ring.get(distance(x, y), 0) + 1
+        far = max(ring)
+        assert all(far <= k + ring.get(k, 0) for k in range(far + 1))
+
+
+def test_ring_inequality_is_checked_for_every_pair_of_rings():
+    assert turning.rings_ok("RRRRLL", [100, 10, 1])
+    assert not turning.rings_ok("RRRRLL", [1, 1000, 1])
+    assert not turning.rings_ok("RRRRLL", [0, 0, 0, 500])
+
+
+@pytest.mark.parametrize("rule", [rule for rule in PAIRED if turning.drift(rule) != 0])
+def test_the_reads_between_two_rings_are_bounded_by_the_reads_on_the_two(rule):
+    for row in turning.run(rule, [10 ** 4, 10 ** 5, 10 ** 6], side=512):
+        assert turning.rings_ok(rule, row["reads_by_distance"])
+
+
+def test_the_long_runs_of_turning_check_satisfy_the_ring_inequality_at_every_checkpoint():
+    """Worked out from the data file after the run; the inequality was proved after the predictions were written."""
+    import json
+    import pathlib
+    data = json.loads((pathlib.Path(__file__).parent.parent / "data" / "turning.json").read_text())
+    rules = [rule for rule in data["rules"] if turning.drift(rule) != 0]
+    assert len(rules) == 8
+    for rule in rules:
+        rows = data["rules"][rule]["rows"]
+        assert len(rows) >= 4
+        for row in rows:
+            assert turning.rings_ok(rule, row["reads_by_distance"])

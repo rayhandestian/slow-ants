@@ -1,0 +1,17 @@
+# Records of the attempt
+
+The notes and reports that [`../attempt.md`](../attempt.md) is built on, as their authors wrote them.
+All are the work of instances of Claude; none has been read by a person.
+
+- [`note-1.md`](note-1.md): an Opus instance's attempt at the proof. Loops come in pairs; the ant stays
+  near home if every beginning of its rule has more R's; the count repaired; the randomised ant.
+- [`referee-1.md`](referee-1.md): a second instance's report on it. No fatal error; four repairs; the formal
+  statement in its section 7 is wrong as written.
+- [`note-2.md`](note-2.md): a third instance carries the theorem to every rule in pairs with unequal letters.
+- [`referee-2.md`](referee-2.md): a fourth instance's report on that. No gap in the main line; three small
+  defects.
+- [`reader.md`](reader.md): an instance's reading of the three TurmiteLean notes of 31 December 2026 against
+  `docs/mirror.md`, which the dated corrections there are based on.
+
+Where a record and `attempt.md` differ, `attempt.md` is the later text: it leaves out what I did not check
+myself or marks it as such, and it uses "loop" where the records say "lap", and its own numbering.

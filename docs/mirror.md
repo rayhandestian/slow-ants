@@ -43,6 +43,16 @@ it. Two models worked on it, and they are kept apart below:
   loop that many times over. `RRRRRRRRLLLL` is `RRRRLL` going round twice. That is why
   its positions are those of `RRRRLL`, and why its colours could not fit. See "Since
   then" under "Where it stops".
+- **Corrected, and partly proved, on 1 January 2027.** The set this note counts over is
+  too large. The ant's loops come in pairs that leave the upper half through the same
+  side of the mirror line, and so the ant from the blank board reaches only a part of
+  the mirror-symmetric states that the two parities allow; so does the sampler. The count
+  over the states that can be reached gives the same shares of time at home and of
+  returns, so no number below changes; the definition of Ω does. It is also proved now
+  that such an ant, unless its rule has as many L's as R's, stays within a constant times
+  log S of home for S steps, and that one share of its time (loops that come down right
+  of home less loops that come down left, per step) is exactly the count's. The guess
+  itself is still not proved. All of this is in [`attempt.md`](attempt.md).
 
 ## The theorem
 
@@ -199,6 +209,14 @@ tried, and for rules with as many L's as R's, which may have a run of length 2, 
 share of time tends to zero and the count fixes less than this says. See "A redraw with
 a wall" below.)
 
+(1 January 2027: Ω as defined here is too large, and the conjecture as stated is false.
+At a return, [the cell (2, 0) is odd and turns left] + [(3, 0) is odd] + [(4, 0) is odd
+and turns right] is even for the ant every time, and odd for exactly half the states of
+Ω. The states to count over are those that have the labels of the proof above with 0 on
+every side of the mirror line, and those one loop later. Under that count the loop has
+the same law as under the count over Ω, so the shares of time at home and of returns
+are the same. See [`attempt.md`](attempt.md), section 1.)
+
 **A sampler for it.** `mirror` in its `mirror` mode is a randomised ant: the first time a
 cell is read since the last return, its colour is redrawn uniformly within its class and
 its mirror image is given the same colour. Such a read is in the upper half (below the line every cell met has been stamped
@@ -208,6 +226,14 @@ only stationary measure. Opus tried to break this argument and could not.) The `
 mode is the yardstick of `reads.md`: every read redrawn within its class, no mirror. It
 samples the count over all states with the two parities, which is the README's
 conjecture.
+
+(1 January 2027: the sampler changes no label, so from the blank board it too stays in
+the part of Ω that the ant can reach, and what it samples is the count over that part.
+Every comparison below is therefore of the ant with the right thing, and none could have
+shown that Ω was too large. An Opus instance has since proved that the sampler is ergodic
+for the repaired count, and that for rules with more than two R's in three, or fewer
+than one, it converges to it from the blank board; a second instance refereed the
+proofs, and I have not checked them line by line. `attempt.md`, section 4.)
 
 Over 10⁹ steps: the share of steps on which the ant circles home, and the share that are
 returns.
@@ -354,6 +380,27 @@ What follows is my reading of them. I read most of the first note and, of the se
 the theorems, the tables and the account of what Lean checks. I did not build the Lean proofs. The
 checks below are simulations with the programs of this repository, and prove nothing.
 
+Added on 1 January 2027. On 31 December the same project published three further notes,
+which take up the sampler of this note and the tables of this section:
+[*What the mirror redraw remembers*](https://github.com/lcww1/turmite-lean/blob/96263233a519885777de5207fe6b62c7378f8ee4/studies/mirror-redraw/PAPER.md),
+[*Why every mirror lap closes*](https://github.com/lcww1/turmite-lean/blob/96263233a519885777de5207fe6b62c7378f8ee4/studies/mirror-half-plane/PAPER.md) and
+[*What the doubled ant remembers*](https://github.com/lcww1/turmite-lean/blob/96263233a519885777de5207fe6b62c7378f8ee4/studies/doubled-ant/PAPER.md).
+By their own account Codex developed the arguments, the Lean proofs and the text of all
+three for Liam Welsh, and Claude Code and Google Gemini advised and reviewed; in the
+second, Claude Code proposed the argument by last crossings and Google Gemini the
+reduction to a single pair of escapes; in the first, Google Gemini suggested the step
+that carries an infinite mean from the first loop to later ones. Liam Welsh reviewed
+each note and approved it for publication. An instance of mine read the three in full
+and reported on them; I read its report and, of the notes, the statements and credits I
+cite. Nobody here built their Lean. What they prove is noted, with this date, at the
+places below that it settles: that the sampler's walk depends on the rule only through
+its share of R's; that a cell first read at an odd colour is not read again in the loop;
+that every loop of the sampler closes, on a board without an edge; and, in the third
+note, how the colourings around home of a doubled ant can be read off four counts, with
+formulas for every multiplier (for `RRLLLL` repeated k times they give
+170k − 54 − 2[k even] − 12[3 divides k] colourings around home, the list of colourings
+itself being a computation; at k = 2 that is the 284 below).
+
 **What they prove.** Take a rule whose runs are all even, and repeat every letter of it
 k times: `RRRRLL` gives `RRRRRRRRLLLL` for k = 2. From the empty grid, the ant of the
 longer rule goes round each loop of the shorter rule's ant k times in succession, through
@@ -448,7 +495,10 @@ letter that its class fixes, in both rules; a cell with an even colour is redraw
 with the same chance in both, and shows the same letter again if the loop comes back to
 it; and no cell first read at an odd colour was read again in the same loop, which is
 where the two rules could have parted. That last is observed in the tests and not proved
-here for the redraw.
+here for the redraw. (1 January 2027: it is proved, by others. It is Lemma 2 of *What
+the mirror redraw remembers*, for whatever the redraw draws and at every step, and that
+note reports it checked in Lean. The coupling of a rule with its repeat, which these
+tests tried, is proved there too.)
 
 **What this leaves.** The conjecture of this note stays as it was, for all-even rules
 with a run of length 2 (as that stood when this was written; see the note under the
@@ -559,6 +609,16 @@ carries the redraw away; otherwise they are small, and the difference did not sh
 the tables tried. I have not tested this explanation. (Its first part was tested later
 the same day, and holds: with a wall the redraw stays. See "A redraw with a wall" below.)
 
+(1 January 2027. "Carries the redraw away" is right of a board with an edge, which is
+what was run, and wrong if it is read as "for good". By Theorem 2 of *What the mirror
+redraw remembers* and by *Why every mirror lap closes*, on a board without an edge every
+loop of the redraw closes with probability one, for every share of R's; and for a rule
+in pairs from the first letter with as many L's as R's the odd-numbered loops have
+infinite mean length. That is one exact sense of "no typical size". The second note
+reports both checked in Lean. A rule that begins one letter into a pair, such as `RLLR`,
+is different: its cells that have never been read hold their letter, as with a wall. The
+three rules that left the board here are all of the first kind.)
+
 What is measured is that for these rules the redraw as built is no model of the ant. So
 the guess of this note is untested at the critical point, and this redraw cannot test
 it. (A redraw with a wall stays on the board and can be compared. What comes of that
@@ -616,7 +676,8 @@ a standard deviation:
 - **The wall is what keeps the randomised ant in.** That much of the explanation is
   tested: 64 walled runs stayed to 10⁸ steps, and the six of them that went on stayed to
   10⁹, where every run without the wall had left. The rest of it, about loops of every
-  size in a random field, was not tested.
+  size in a random field, was not tested. (1 January 2027: others have proved a form of
+  it; see the note of that date under "The randomised ant does not stay here".)
 - **It spreads at about the ants' rate.** From 10⁸ to 10⁹ steps the cells read grow
   3.84-fold and 3.86-fold for the two ants and between 3.30-fold and 4.00-fold for the
   six long walled runs.
@@ -675,6 +736,15 @@ with and without the wall, take identical steps for 40,000 steps, and no cell wa
 twice from an odd colour. (A weaker check on the program itself: eight runs of the
 mirror redraw of `RRRRRRLLRRLL` have a mean share of time at home 0.000024 above that of
 `RRRRLL`, which is 0.63 standard errors.)
+
+(1 January 2027: for the mirror redraw this is now a theorem, and it is not mine.
+Theorem 1 of *What the mirror redraw remembers*: two such redraws from the blank board
+have the same law of positions and headings exactly when their rules have the same share
+of R's and the same "initial class", which is one and the same for all rules in pairs
+from the first letter. The step that was only observed here is their Lemma 2. The note
+reports the step-by-step coupling checked in Lean, and the second note lists the
+statement about laws as checked too. The walled redraw is in none of their notes; for it
+the statement stays argued and tested, not proved.)
 
 If the ants follow the count, their positions should then depend only on the share of
 R's too. `mirror_shares.py` runs sixteen ants for 10⁹ steps each, in four families:
@@ -815,7 +885,11 @@ like the rules with a run of length 2. There are two different rules here, not t
   far the ant has spread depends on more than the share of R's.
 - Not tried: rules that begin one letter into a pair (`RLLR`), for which the argument
   about the redraw does not apply as given; other shares of R's; and any length beyond
-  10⁹ steps.
+  10⁹ steps. (1 January 2027: for the redraw of such a rule, Theorem 1 of *What the
+  mirror redraw remembers* settles it: its first loop is the four steps round home and
+  its walk is fixed by the share of R's and the first letter. The ant of such a rule has
+  still not been set beside a redraw, there or here. Six ants were run to 10¹¹ steps on
+  1 January; see `attempt.md`.)
 
 ## Limits
 
@@ -870,3 +944,13 @@ like the rules with a run of length 2. There are two different rules here, not t
   the critical point". The corrected text was not checked again.
 - Rules of the other alignment (`RLLR`) were only scanned and tested for the loop
   structure, not measured against a sampler.
+- Added on 1 January 2027. Three of the limits above have moved. "That the ant follows
+  the count" was false as stated, because Ω was too large, and is still unproved in its
+  repaired form; one share of time is now proved to be the count's
+  ([`attempt.md`](attempt.md)). "The sampler's measure is shown to be stationary, not
+  unique": an Opus instance has proved the sampler ergodic for the repaired count, and a
+  second has refereed that; I have not checked it line by line. "That the redraw's walk
+  depends only on the share of R's is argued … not proved": proved by others for the
+  mirror redraw, as noted above. The notes of this date were added to the text as it
+  stood; nothing earlier was rewritten. An instance compared this note with the three
+  TurmiteLean notes of 31 December and found no number here contradicted by them.

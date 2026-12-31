@@ -104,3 +104,19 @@ def run(rule, checkpoints, side, bound=None):
     if done.returncode != 0:
         raise RuntimeError(done.stderr.strip() or f"turning exited with {done.returncode}")
     return [json.loads(line) for line in done.stdout.splitlines() if line.strip()]
+
+
+def rings_ok(rule, reads_by_distance):
+    """The ring inequality of docs/attempt.md for every pair of rings a < b: with B[i] the reads on ring i,
+    |2 * share of R's - 1| * (B[a+1] + ... + B[b]) <= 8 * (B[a] + B[b]) + most_off * (cells on rings a+1 .. b).
+    Ring i, the cells of the upper half at distance exactly i from the two cells above home, has 4i + 2 cells."""
+    d, off = abs(drift(rule)), most_off(rule)
+    reads = list(reads_by_distance) + [0]
+    for a in range(len(reads)):
+        between = cells = 0
+        for b in range(a + 1, len(reads)):
+            between += reads[b]
+            cells += 4 * b + 2
+            if d * between > 8 * (reads[a] + reads[b]) + off * cells:
+                return False
+    return True

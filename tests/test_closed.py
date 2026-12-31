@@ -173,3 +173,43 @@ def test_the_three_cell_pattern_shows_at_half_the_allowed_colourings_and_at_none
     out = closed.census("RRRRLL", (-1, 4, 0))
     assert sum(c["pattern"] for c in out["cycles"]) * 2 == out["allowed"]
     assert all(c["pattern"] == 0 for c in out["cycles"] if c["agreeing"])
+
+
+@pytest.mark.parametrize("rule,box", TINY)
+def test_under_the_count_every_cell_is_read_equally_often_at_each_of_its_colours(rule, box):
+    """Over all allowed states, and over those the blank board can reach, one loop from each."""
+    n, where = len(rule), closed.cells(box)
+    for reach in (False, True):
+        reads = [[0] * n for _ in where]
+        for colours in colourings(rule, box):
+            if not closed.allowed(rule, box, colours):
+                continue
+            after = closed.loop(rule, box, colours)["colours"]
+            if reach and any(closed.line_differences(rule, box, colours)) and any(closed.line_differences(rule, box, after)):
+                continue
+            for i, (b, a) in enumerate(zip(colours, after)):
+                for k in range((a - b) % n):
+                    reads[i][(b + k) % n] += 1
+        for row in reads:
+            assert len(set(row)) == 1 and row[0] > 0
+
+
+@pytest.mark.parametrize("rule,box", TINY)
+def test_under_the_count_the_turns_of_all_loops_add_up_as_the_letters_say(rule, box):
+    """4 * (loops down on the right - loops down on the left) = (2 * share of R's - 1) * (steps in the box)
+    + (steps outside it, which all turn right), summed over one loop from every allowed state."""
+    total = Fraction(0)
+    drift = Fraction(rule.count("R") - rule.count("L"), len(rule))
+    for colours in colourings(rule, box):
+        if closed.allowed(rule, box, colours):
+            out = closed.loop(rule, box, colours)
+            total += 4 * (1 if out["down"] > 0 else -1) - drift * (out["steps"] - out["outside"]) - out["outside"]
+    assert total == 0
+
+
+@pytest.mark.parametrize("box", [(0, 1, -1), (-1, 2, -1), (-2, 3, 0), (-2, 3, -1)])
+def test_under_the_count_a_loop_is_no_longer_on_average_than_four_over_the_drift(box):
+    tally = closed.tally(box)
+    for a, b in [(2, 1), (3, 1), (3, 2), (5, 1), (5, 4)]:
+        count = closed.count(tally, a, b)
+        assert count["steps"] / count["states"] <= Fraction(4 * (a + b), a - b)
