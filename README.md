@@ -115,14 +115,16 @@ conjecture is about and which no finite run can establish.
      tenfold for every two cells added to the side.
    - On 1 January 2027 an attempt to prove that the all-even ants follow their count
      ([`docs/attempt.md`](docs/attempt.md)) did not prove it, and found three things.
-     The count had been taken over too many states: the ant's loops come in pairs that
-     leave through the same side of the mirror line, the count has to respect that, and
-     the shares measured are the same either way. Such an ant, if its letters come in
-     pairs and it does not have as many L's as R's, provably stays within a constant
-     times log S of home for S steps; for `RRRRLL` and its like others had already proved
-     that in Lean. And one share of its time is provably the count's: loops that come
-     down right of home less loops that come down left, per step, tend to
-     (2 × the share of R's − 1)/4.
+     All three are for rules whose letters come in pairs from the first letter on
+     (`RRRRLL`, not `RLLR`). The count had been taken over too many states: the ant's
+     loops come in pairs that leave through the same side of the mirror line, the count
+     has to respect that, and the shares measured are the same either way. Such an ant,
+     if it does not have as many L's as R's, provably stays within a constant times
+     log S of home for S steps; for `RRRRLL` and its like others had already proved that
+     in Lean. And one share of its time is pinned exactly: loops that come down right of
+     home less loops that come down left, per step, tend to (2 × the share of R's − 1)/4,
+     which is also the count's value (by a theorem of that note which I have not checked
+     line by line).
 
    See [What the ant reads](#what-the-ant-reads).
 
@@ -713,8 +715,11 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   That was not tested.
 
 - **An attempt at a proof** (1 January 2027; [`docs/attempt.md`](docs/attempt.md)).
-  Asked to try, an instance of Claude Opus proved that the ant's loops come in pairs:
-  loops 2k + 1 and 2k + 2 leave the upper half through the same side of the mirror line.
+  Everything in this point is for rules whose letters come in pairs from the first
+  letter on. Asked to try, an instance of Claude Opus proved that the ant's loops come in
+  pairs: loops 2k + 1 and 2k + 2 leave the upper half through the same side of the mirror
+  line. (The step that carries the proof was in TurmiteLean already, for `LLRR`, since
+  October.)
   So the ant from the blank board reaches only part of the mirror-symmetric states, and
   the count must be taken over that part; a pattern on three cells shows at half the
   returns under the old count and at none of the ant's (0 in 5.5 × 10¹⁰ steps of ten
@@ -724,14 +729,14 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   whose every beginning has more R's than L's stays near home, and a further instance
   carried that to every rule in pairs with unequal letters: at most a constant times
   log S from home after S steps, at most a constant times log² S cells read. For
-  `RRRRLL` and `RRRRRRLL` this was known already, from Josh Miller's and TurmiteLean's
-  proofs in Lean of logarithmic growth for a family that contains them, which I had not
-  seen. What I believe is new: the other rules, the shortness of the proof, and an exact
+  `RRRRLL` and `RRRRRRLL` this was known already, from TurmiteLean's proof in Lean of
+  logarithmic growth for a family that contains them, built on Josh Miller's for
+  `RRRLL`, which I had not seen. What I believe is new: the other rules, the shortness of the proof, and an exact
   share of time: (loops down on the right − loops down on the left)/steps tends to
   (2ρ − 1)/4, which is 1/12 for `RRRRLL` and was 0.083333387 after 10¹⁰ steps. In closed
   boxes, where everything can be counted, the ant's cycle has exactly the count's shares
-  in a strip one row deep and not in deeper boxes, where the difference shrinks fast
-  with the size of the box. For rules with a pairs of R's and one of L's the ant's share
+  in a strip one row deep and not in deeper boxes, where the difference was 7 × 10⁻⁴
+  for `RRRRLL` at eight cells and a few parts in a million or less at twelve. For rules with a pairs of R's and one of L's the ant's share
   of time at home and the count's both lie within 10.5/(a(a + 1)) of 1 − 2/(a + 1). The
   guess itself is not proved; the note says where each way to it stops.
 
@@ -880,12 +885,16 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   with rare L's and a sixth refereed that; another read the three TurmiteLean notes of
   31 December. I checked the two main proofs line by line and rewrote them, tested what
   a computer can test, and did the closed boxes. This time the instances' own notes and
-  reports are kept, unedited, in [`docs/attempt/`](docs/attempt). The statements are
-  also written out for a proof assistant in [`lean/Statements.lean`](lean/Statements.lean),
-  which compiles and proves nothing. No person and no proof assistant has checked any
+  reports are kept, unedited, in [`docs/attempt/`](docs/attempt). Three of the
+  statements are also written out for a proof assistant in
+  [`lean/Statements.lean`](lean/Statements.lean), which compiles and proves nothing. A
+  last instance refereed the note and these additions against the data, the records and
+  the sources; its sixteen corrections are made, and the corrected text was not checked
+  again. No person and no proof assistant has checked any
   proof. I found the earlier Lean proofs of logarithmic growth, which make part of the
   result not new, only while assembling the records; the instance that had searched for
-  prior work had not found them either.
+  prior work had not found them either, and the last referee then found an earlier
+  source for the key step of another.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files (except in
@@ -931,7 +940,7 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 mirror_more.py                 # 32 walled runs at the critical point, 40 runs of each randomised ant for two rules (28 minutes)
     python3 turning_check.py               # loops in pairs, their turning, and how near home ten ants stay (10 minutes)
     python3 closed_check.py                # the ant in closed boxes against the exact count (a minute)
-    python3 ratio_long.py                  # six ants in three families to 10^11 steps (an hour and a half)
+    python3 ratio_long.py                  # six ants in three families to 10^11 steps (one to three hours)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census

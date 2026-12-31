@@ -44,15 +44,20 @@ it. Two models worked on it, and they are kept apart below:
   its positions are those of `RRRRLL`, and why its colours could not fit. See "Since
   then" under "Where it stops".
 - **Corrected, and partly proved, on 1 January 2027.** The set this note counts over is
-  too large. The ant's loops come in pairs that leave the upper half through the same
+  too large. For a rule whose letters come in pairs from the first letter on (`RRRRLL`,
+  not `RLLR`), the ant's loops come in pairs that leave the upper half through the same
   side of the mirror line, and so the ant from the blank board reaches only a part of
   the mirror-symmetric states that the two parities allow; so does the sampler. The count
   over the states that can be reached gives the same shares of time at home and of
   returns, so no number below changes; the definition of Ω does. It is also proved now
-  that such an ant, unless its rule has as many L's as R's, stays within a constant times
-  log S of home for S steps, and that one share of its time (loops that come down right
-  of home less loops that come down left, per step) is exactly the count's. The guess
-  itself is still not proved. All of this is in [`attempt.md`](attempt.md).
+  that such an ant (letters in pairs from the first letter on), unless its rule has as
+  many L's as R's, stays within a constant times log S of home for S steps, which others
+  had already proved in Lean for `RRRRLL` and its like; and that one share of its time
+  (loops that come down right of home less loops that come down left, per step) tends to
+  (2 × the share of R's − 1)/4, which is the count's value by a theorem of the same note
+  that I have not checked line by line. The guess itself is still not proved. None of
+  this is proved for rules that begin one letter into a pair. All of it is in
+  [`attempt.md`](attempt.md).
 
 ## The theorem
 
@@ -209,10 +214,13 @@ tried, and for rules with as many L's as R's, which may have a run of length 2, 
 share of time tends to zero and the count fixes less than this says. See "A redraw with
 a wall" below.)
 
-(1 January 2027: Ω as defined here is too large, and the conjecture as stated is false.
-At a return, [the cell (2, 0) is odd and turns left] + [(3, 0) is odd] + [(4, 0) is odd
-and turns right] is even for the ant every time, and odd for exactly half the states of
-Ω. The states to count over are those that have the labels of the proof above with 0 on
+(1 January 2027: Ω as defined here is too large, and the conjecture as stated is false,
+at least for rules whose letters come in pairs from the first letter on and that do not
+have as many L's as R's. For such a rule, at a return, [the cell (2, 0) is odd and turns
+left] + [(3, 0) is odd] + [(4, 0) is odd and turns right] is even for the ant every time,
+and odd for exactly half the states of Ω. (For a rule of the other alignment, such as
+`RLLR`, the labels start differently and this sum is odd at about half the ant's
+returns; what the right set is for those rules has not been worked out.) The states to count over are those that have the labels of the proof above with 0 on
 every side of the mirror line, and those one loop later. Under that count the loop has
 the same law as under the count over Ω, so the shares of time at home and of returns
 are the same. See [`attempt.md`](attempt.md), section 1.)

@@ -13,19 +13,21 @@ randomised ant. A second Opus instance, which had not seen the work being done, 
 and found no fatal error, four repairs and one false sentence. A third, asked to carry the theorem
 to the rules it left out, did so (Theorem 10), and a fourth refereed that; a fifth worked out the
 rules with rare L's (section 6), and a sixth refereed that. I have checked the
-proofs of sections 1 and 2 line by line and rewritten them here in my own words; I have tested
-every statement of sections 1 to 3 that a computer can test; the closed boxes of section 5 are
-mine. No human and no proof assistant has checked any of it. The notes and the referees' reports
+proofs of sections 1 and 2 line by line and rewritten them here in my own words; the tests and long runs named in each section are mine, and so are the closed boxes of section 5; a
+seventh instance then checked this text against the data, the records and the sources, and its
+sixteen corrections are made (section 10). No human and no proof assistant has checked any of it. The notes and the referees' reports
 are in [`attempt/`](attempt/) as they were written.
 
 ## The short version
 
 - **Proved: loops come in pairs.** Number the ant's loops 1, 2, 3, … from the blank board. Loops
   2k + 1 and 2k + 2 leave the upper half through the same side of the mirror line. It follows from
-  the labels in the proof of the mirror theorem, in three lines.
+  the labels in the proof of the mirror theorem, in three lines. The step that carries it was
+  already proved in Lean, for `LLRR`, by TurmiteLean in October 2026, as I learned from the last
+  referee; the pairing as a statement, and what it does to the count, I have not found elsewhere.
 - **So my set Ω was too big.** `mirror.md` counted over every mirror-symmetric board that the two
-  parities allow. The ant from the blank board can reach only a part of them: half of them on a
-  board four cells wide, a quarter on one six wide, fewer on wider ones. There is a pattern on three cells that shows at exactly half
+  parities allow. The ant from the blank board can reach only a part of them: half of them in a
+  box of columns −1 to 2, a quarter on columns −1 to 4, an eighth on −3 to 4. There is a pattern on three cells that shows at exactly half
   the returns under my count and at none of the ant's. The randomised ant has the same blind spot,
   which is why no comparison showed it. The count over the boards that can be reached gives the
   same shares of time at home and of returns, so no number in `mirror.md` changes; its
@@ -41,27 +43,32 @@ are in [`attempt/`](attempt/) as they were written.
   believe it is new.
 - **Proved: one share of time, exactly.** For all those rules, loops that come down on the right
   of home minus loops that come down on the left, per step, tend to (2ρ − 1)/4, where ρ is the
-  share of R's: 1/12 for `RRRRLL`, measured 0.083333387 after 10¹⁰ steps. The count gives the same
-  value. This is the first share of the ant's time for which "the ant follows the count" is a
-  theorem.
-- **Proved, by Opus, checked by a referee instance and not by me:** the repaired count is a
-  probability measure on boards of the whole plane, the ant's step preserves it, and its loops have
-  mean length at most 4/(2ρ − 1); the randomised ant is ergodic for it; and for ρ > 2/3 the
-  randomised ant from the blank board converges to it.
-- **Not proved: the guess.** For the rules of the theorems it now reads: the count is the only
-  limit of the ant's own time averages. What is missing is any way to show that two neighbouring
+  share of R's: 1/12 for `RRRRLL`, measured 0.083333387 after 10¹⁰ steps. In a closed box the count
+  obeys the same identity exactly, and on the whole plane its value is the same by the first
+  note's Theorem C, which I have not checked line by line. With that proviso this is the first
+  share of the ant's time for which "the ant follows the count" is a theorem.
+- **Proved, by Opus, checked by a referee instance and not by me:** for ρ ≠ 1/2 the repaired
+  count is a probability measure on boards of the whole plane, the ant's step preserves it, and
+  its loops have mean length at most 4/|2ρ − 1|; the randomised ant is ergodic for it; and for
+  ρ > 2/3 the randomised ant from the blank board converges to it.
+- **Not proved: the guess.** For the rules of the theorems that are not a shorter rule repeated
+  (those whose runs, read round the rule, have no common divisor but 2) it now reads: the count is
+  the only limit of the ant's own time averages. For a repeated rule such as `RRRRRRRRLLLL` it can
+  only be about positions, as `mirror.md` found. What is missing is any way to show that two neighbouring
   cells are not locked in step for ever.
 - **Measured, in closed boxes:** if the board is a small box whose outside never changes, the
   ant from the blank board runs round a cycle, and everything can be counted exactly. In a strip
   one row deep the blank board's cycle has exactly the count's shares of time at home and of
   returns, for every rule and width tried. In deeper boxes it does not: it is off by 7 × 10⁻⁴ for
-  `RRRRLL` in a box 4 by 2, and by 2.4 × 10⁻⁷ in a box 6 by 2.
+  `RRRRLL` in a box 4 by 2, and by between 2 × 10⁻⁷ and 7 × 10⁻⁶ in the four boxes of twelve
+  cells tried.
 
 ## 0. Setting
 
 A rule *in pairs*: colours 2i and 2i + 1 turn the same way, for every i. Its *pair letters* are
 w₀ w₁ … w₍ₘ₋₁₎, one for each pair, so the rule has n = 2m colours; `RRRRLL` has pair letters R R L.
-ρ is the share of R's. (A rule whose runs are all even but which begins one letter into a pair,
+The first letter is R throughout, as everywhere in this repository, and both letters occur. ρ is
+the share of R's. (A rule whose runs are all even but which begins one letter into a pair,
 such as `RLLR`, is not treated here.)
 
 The ant starts on the blank board in the cell (0, 0), heading up; y grows downward. The mirror line
@@ -82,7 +89,8 @@ From `mirror.md`, with its proof:
   A cell is read at most twice by an arc, and a cell read twice began the loop at an even colour.
 
 A *read* is a step that begins in the upper half. Its *turn* is +1 for a right turn and −1 for a
-left turn. A cell that has been read k times since the blank board has shown the first k letters of
+left turn. A cell is *visited* when the ant steps from it, in either half; by the symmetry the
+cells visited are twice the cells read. A cell that has been read k times since the blank board has shown the first k letters of
 the rule, read round and round from colour 0; write s_k for the sum of their turns. So s_k is
 what a cell has turned, in all, after k reads, whatever happened elsewhere.
 
@@ -97,6 +105,13 @@ let it come down at j. Its strand meets the line in e₀ and e_j only, so afterw
 are 1 and the others 0. The next loop is the strand through e₀ on the new board. Labels are the same
 along a strand, so every side of it is 1, and the side where it comes down is a side of the line
 labelled 1 other than e₀: that is e_j. It changes both back to 0. ∎
+
+(The second sentence was known for one rule. TurmiteLean's "axis-zero theorem", in a report of
+22 October 2026 with a Lean proof, says of `LLRR` that at every return from the blank board each
+strand that meets the mirror line, other than the one through e₀, has label 0, and that the label
+of the one through e₀ is the number of returns mod 2. The first sentence follows from that in one
+line. I learned of the report from the instance that refereed this note, and have read its
+statements and not its proof.)
 
 The two loops of a pair need not be the same path. They are when no cell on the first was read
 twice or was odd; otherwise a cell whose letter has changed can send the second another way, to the
@@ -124,7 +139,7 @@ colourings. The strands through e₂ and e₄ are different strands, so under th
 labels are independent and Z = 1 on exactly half the boards. The ant never sees one of them. So the
 sentence "the ant spends its time according to counting measure on Ω" is false: there is something
 that can be read off three cells whose share of the ant's time is 0 and whose share under that
-count is half the share of returns.
+count is half the share of returns (which is positive when ρ ≠ 1/2).
 
 The repair is to count over the boards the ant can reach by Proposition 1: those with labels that
 are 0 on every side of the line (call the set Ω⁰), and those one loop later, with 1 on exactly the
@@ -147,9 +162,9 @@ sample of all of them, by Z.
 
 **Tested.** `tests/test_turning.py` checks, on a slow ant, that the loops of nine rules come in
 pairs and that Z = 0 at every return, and that Z is sometimes 1 for `RRRLL`, whose letters are not
-in pairs. `turning_check.py` found no exception in 5.5 × 10¹⁰ steps over ten rules (table in
+in pairs; and that the loops of the two randomised ants come in pairs as well. `turning_check.py` found no exception in 5.5 × 10¹⁰ steps over ten rules (table in
 section 2). For the count, `closed.c` goes through every allowed board of a small closed box
-(section 5): for `RRRRLL` in a strip of six columns, 8,788 of the 17,576 allowed boards have Z = 1,
+(section 5): for `RRRRLL` in the strip of columns −1 to 4, 8,788 of the 17,576 allowed boards have Z = 1,
 and none of the 4,394 that Proposition 1 lets the ant reach. `tests/test_closed.py` checks in seven
 small boxes that the parity rule used there is the same thing as having labels, that the labels on
 the line can be read off row 0, and that the shares of time at home and of returns are the same
@@ -207,16 +222,18 @@ B_r, which is A₍r₋₁₎ − A_r. So δ · A_r ≤ 8 · (A₍r₋₁₎ − 
 The whole proof is that paragraph: a cell that keeps being read must on balance turn right, and a
 path that on balance turns right cannot stay away.
 
-**Corollary 6.** For such a rule, after S steps: no cell farther than log(S/2) / log(1/θ) from the
-two cells above home has been read (at a return); the number of cells read is at most a constant
-times log² S; and every loop so far was shorter than a constant times log² S.
+**Corollary 6.** For such a rule, at a return after S steps: no cell farther than
+log(S/2) / log(1/θ) from the two cells above home has been read; the number of cells visited is
+at most a constant times log² S; and every loop so far was shorter than a constant times log² S.
+Between returns the same holds with other constants.
 
 *Proof.* If a cell at distance r ≥ 1 has been read, then 1 ≤ A₍r₋₁₎ ≤ θ^r · S/2. A box of radius R
-has 2(R + 1)² cells and an arc reads each at most twice. ∎
+has 2(R + 1)² cells and an arc reads each at most twice. A loop in progress goes at most one cell
+farther than the loops before it (Lemma 8 below). ∎
 
 **Corollary 7 (one share of time, exactly).** Let K₊ and K₋ be the numbers of loops so far that
-came down on the right and on the left of home, S the number of steps, V the number of cells read,
-and D the most that s_k can differ from (2ρ − 1) · k. For every rule in pairs, at every return,
+came down on the right and on the left of home, S the number of steps, V the number of cells
+visited (in both halves), and D the most that s_k can differ from (2ρ − 1) · k. For every rule in pairs, at every return,
 
   | 4 (K₊ − K₋) − (2ρ − 1) S |  ≤  D · V.
 
@@ -226,18 +243,20 @@ of steps that turn right tends to ρ, and the share that read any one colour to 
 the same size.
 
 *Proof.* By Lemma 3 the turns of all steps so far add up to 4 (K₊ − K₋). Cell by cell they add up
-to the sum of s_k over the cells read, k being the number of reads of each, and the k's add up to S.
+to the sum of s_k over the cells visited, k being the number of steps from each, and the k's add
+up to S.
 The lower bound is s_k ≥ δk again. The rest is Corollary 6, and for the colours that a cell read k
 times has shown each colour k/n times to within one. ∎
 
-So for these rules the number of returns per step is at least δ/4 from the first step on, and the
-mean length of a loop at most 4/δ: at most 12 for `RRRRLL`, where it is 9.81.
+So for these rules the number of returns per step is at least δ/4 at every return, and the mean
+length of a loop at most 4/δ: at most 12 for `RRRRLL`, where it is 9.81. Every return is a home
+step, so the share of time at home is at least δ/4 as well: at least 1/12 for `RRRRLL`.
 
 **Measured** (`turning_check.py`, `data/turning.json`; predictions committed before the run, all
 four held). The last column but one is how fast the reads really thin out: reads beyond each ring as
 a share of the reads beyond the ring before.
 
-| rule | steps | loops | down on the right | on the left | (right − left) / steps | (2ρ − 1) / 4 | cells read | farthest | reads beyond each ring as a share of the one before, rings 0 to 5 | θ |
+| rule | steps | loops | down on the right | on the left | (right − left) / steps | (2ρ − 1) / 4 | cells visited | farthest | reads beyond each ring as a share of the one before, rings 0 to 5 | θ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `RRRRLL` | 10,000,000,000 | 1,019,462,216 | 926,398,044 | 93,064,172 | 0.083333387 | 0.083333333 | 1,534 | 22 | 0.552, 0.465, 0.467, 0.455, 0.450, 0.446 | 0.9600 |
 | `RRRRRRLL` | 10,000,000,008 | 1,368,446,992 | 1,309,223,648 | 59,223,344 | 0.125000030 | 0.125000000 | 822 | 15 | 0.400, 0.316, 0.319, 0.308, 0.305, 0.302 | 0.9412 |
@@ -250,7 +269,7 @@ a share of the reads beyond the ring before.
 | `RRLL` | 1,000,000,480 | 5,394,592 | 2,745,868 | 2,648,724 | 0.000097144 | 0 | 388,246 | 407 | 0.980, 0.977, 0.982, 0.984, 0.986, 0.987 | |
 | `RRRRLLLL` | 1,000,025,740 | 6,030,045 | 3,079,949 | 2,950,096 | 0.000129850 | 0 | 258,684 | 334 | 0.978, 0.974, 0.980, 0.982, 0.984, 0.985 | |
 
-In all ten runs every loop crossed the line downward exactly once, turned +4 or −4 by the side it
+("Cells visited" counts both halves.) In all ten runs every loop crossed the line downward exactly once, turned +4 or −4 by the side it
 came down on, and came down through the same side as its partner, and Z was 0 at every return.
 
 Two things the table shows and Theorem 5 does not say:
@@ -301,7 +320,7 @@ the cells that are still young enough to have turned the wrong way are no more t
 there are.
 
 **Theorem 10.** For every rule in pairs with ρ ≠ 1/2, from the blank board: after S steps the
-farthest cell read is no farther than a constant times log S, the cells read are at most a
+farthest cell read is no farther than a constant times log S, the cells visited are at most a
 constant times log² S, and so is the length of every loop. Hence (K₊ − K₋)/S tends to
 (2ρ − 1)/4, the share of right turns to ρ and the share of each colour to 1/n, each with an error
 of at most a constant times log² S / S.
@@ -321,13 +340,14 @@ ring by ring, the share of its time out there. (The third instance's note has a 
 with a term of order log² t added.) Its constants are poor: for `RRLLRR`, where D = 4/3 and
 d = 1/3, it allows a distance of about 64,000 after 10⁹ steps, and the ant had been 20 away.
 
-`tests/test_turning.py` checks Lemma 8 loop by loop on a slow ant for nine rules, and Lemma 9 for
-every pair of rings at every checkpoint of the runs in the table (worked out from the data file
-after the run: the lemma is younger than the predictions).
+`tests/test_turning.py` checks Lemma 4 (for every box, on the first 1,500 loops of a slow ant) and
+Lemma 8 (loop by loop) for nine rules, and Lemma 9 for every pair of rings at every checkpoint of
+the runs in the table (worked out from the data file after the run: the lemma is younger than the
+predictions). The largest turning of an excursion met in those tests is 4, against the bound 8.
 
 For the two rules with as many L's as R's the theorems say nothing and the ant wanders: 388,246
 cells after 10⁹ steps of `RRLL`. (Lemma 8 holds for them too, and gives only that the ant is
-within √S of home after S steps; that the cells it has read are few against S is not proved.)
+within √S of home after S steps; that the cells it has visited are few against S is not proved.)
 
 **What was known before.** Not all of this is new, and the part that is not is the part I first
 took for the main result. That ants of this kind grow only like log S was proved before this note,
@@ -336,47 +356,59 @@ in Lean, for a family of rules that contains `RRRRLL` and `RRRRRRLL`:
 - Josh Miller's project [rrrll-logarithmic-growth](https://github.com/josh150/rrrll-logarithmic-growth)
   proves it for `RRRLL` from the blank board. By its own notice the materials were generated by AI
   under his direction.
-- Liam Welsh's TurmiteLean, working with OpenAI Codex, carried Miller's argument first to 167
+- Liam Welsh's TurmiteLean, working with OpenAI Codex, carried Miller's arguments first to 167
   rules ([`studies/logarithmic`](https://github.com/lcww1/turmite-lean/tree/96263233a519885777de5207fe6b62c7378f8ee4/studies/logarithmic))
   and then to every rule made of runs of three or more R's each followed by LL, with any number of
   R's at the end, and their mirror images
   ([`studies/delayed`](https://github.com/lcww1/turmite-lean/tree/96263233a519885777de5207fe6b62c7378f8ee4/studies/delayed)),
-  from any board with finitely many cells painted. For these it has what Theorem 5 has and more:
-  the farthest distance reached is between two constants times log S, the time spent beyond
-  distance c + r is at most (49/50)^r of all time plus a constant, and from the blank board at
-  least one step in fifty is on the home square. Its rules need not be in pairs (`RRRLL` is not).
-  The proof, as its README describes it, is by a potential on sites and a local charging
-  argument with a finite search; I have read that description and not the proof.
+  from any board with finitely many cells painted (that part, by its credits, on Miller's
+  [rrrll-finite-starts](https://github.com/josh150/rrrll-finite-starts)). Among rules in pairs
+  that is every rule whose runs of R's are at least four long and whose runs of L's are exactly
+  two long. For these it has what Theorem 5 has, with a ratio of 49/50 and an added constant
+  (Theorem 5 gives 0.96 for `RRRRLL` and no constant), and more: the farthest distance reached is
+  between two constants times log S, and from the blank board T ≤ 50 (H + 3), where H counts the
+  steps on the four poses round home. That is a proved lower bound of about 1/50 on the share of
+  time at home, in this repository's sense. Its rules need not be in pairs (`RRRLL` is not). The
+  proof, as its README describes it, is by a potential on sites and a local charging argument
+  with a finite search; I have read that description and not the proof.
 
 I found this on 1 January while copying the records for this note, in the repository I had been
-citing since 30 December; the referee instance's nine searches had missed it, and so had I. So for
-`RRRRLL`, `RRRRRRLL` and every R…RLL with at least four R's, that the ant stays near home is their
-theorem, by another route. What the turning of a loop adds, as far as I can tell:
+citing since 30 December; the first referee instance's nine searches had missed it, and so had I.
+So for `RRRRLL`, `RRRRRRLL` and their like, that the ant stays near home is their theorem, by
+another route. What the turning of a loop adds, as far as I can tell:
 
-- the rules in pairs that their family leaves out: `RRLLRR` and every other rule begun at another
-  colour, `RRRRLLRRLL`, `RRRRRRLLLL`, and the rules with more L's than R's read from an R,
-  `RRLLLL` and `RRLLRRLLLL`;
-- the exact rate of Corollary 7, which their notes say they do not have (their bound gives no
-  frequency of returns);
+- the rules in pairs that their family leaves out: `RRLLRR` and every rule in which some L comes
+  after a run of only two R's (`RRRRLLRRLL`, `RRRRRRLLRRLL`), rules with longer runs of L's
+  (`RRRRRRLLLL`), and the rules with more L's than R's read from an R (`RRLLLL`, `RRLLRRLLLL`);
+- the exact rate of Corollary 7, which I did not find in their notes (the README of
+  `studies/logarithmic` says that its estimate gives no frequency of returns to the origin), and
+  with it a better bound from below on the share of time at home, δ/4;
 - a proof of half a page.
 
 It does not give what they have for rules not in pairs or for painted boards. Nor does it bound
-the distance from below; but Josh Miller's
-[rrrll-finite-starts](https://github.com/josh150/rrrll-finite-starts) has, by its author's
-description (I have not read it), a proof that the farthest distance of every ant with both letters
-grows at least like log S. With that, the ants of Theorem 10 reach a distance of exactly the order
-of log S. For Proposition 1 and
-for Corollary 7 I know of no earlier source: the first referee instance found none in about nine
-searches, and the paper of Gale, Propp, Sutherland and Troubetzkoy, as far as the extract it could
-read shows, has the symmetry and the returns and no rate. That is weak evidence.
+the distance from below; but Josh Miller's rrrll-finite-starts has, by its author's description (I
+have not read it), a proof that the farthest distance of every ant with both letters grows at
+least like log S. With that, the ants of Theorem 10 reach a distance of exactly the order of
+log S.
+
+Two more things of theirs touch this section, both pointed out by the last referee instance and
+neither read closely by me: their note on colourings around home uses the winding of a single loop
+(a "signed crossing count"), and one of their reports records a count of net turns as a dead end.
+Neither is used there for a bound on distance or for a rate. For the exact rate of Corollary 7,
+for Theorem 10 outside their family, and for the pairing of loops as a statement, I know of no
+earlier source: the first referee instance found none in about nine searches, the last found
+none in a search of TurmiteLean by keyword, two searches of mine found none, and the paper of
+Gale, Propp, Sutherland and Troubetzkoy, as far as the extract the first could read shows, has the
+symmetry and the returns and no rate. That is weak evidence.
 
 ## 3. The count, repaired
 
 Take a closed box: a finite set of cells with its mirror image, the cells outside never changing
 and always turning right (section 5 has the details). There the boards of Ω⁰ and Ω¹ are finitely
 many, the loop map permutes them, and "the count" is plain: every such board, with every step of
-the loop that starts from it, counted once. Three things follow at once, and
-`tests/test_closed.py` checks each of them exactly in small boxes.
+the loop that starts from it, counted once. Three things follow at once.
+`tests/test_closed.py` checks the first two exactly in small boxes, and of the third the bound on
+the mean length.
 
 - **Each cell is read equally often at each of its colours.** A permutation changes no average, so
   for any function g of one cell's colour the average of g after a loop equals the average before.
@@ -387,25 +419,26 @@ the loop that starts from it, counted once. Three things follow at once, and
   on average its turn is 2ρ − 1. With Lemma 3, under the count,
   4 × (loops down on the right − loops down on the left) = (2ρ − 1) × (steps in the box) +
   (steps outside it).
-- **So the count stays near home too.** The proof of Theorem 5 used of the ant only that a cell's
-  reads turn right on balance. Under the count that holds on average with 2ρ − 1 in place of δ,
-  for every rule in pairs with more R's than L's, whatever the order of its letters. So the
+- **So the count stays near home too** (for ρ > 1/2). The proof of Theorem 5 used of the ant only
+  that a cell's reads turn right on balance. Under the count that holds on average with 2ρ − 1 in
+  place of δ, for every rule in pairs with more R's than L's, whatever the order of its letters. So the
   average number of reads of an arc beyond each ring falls by 8/(8 + 2ρ − 1) a ring, and the
   average length of a loop is at most 4/(2ρ − 1), in every box.
 
 The last two are the count's own versions of Corollary 7 and Theorem 5. They are why
-(K₊ − K₋)/S is a share of time on which the ant and the count provably agree: both are pinned by
-the letters and the turning of a closed curve, and neither needs to know anything else about the
-other.
+(K₊ − K₋)/S is a share of time on which the ant and the count agree: both are pinned by the
+letters and the turning of a closed curve, and neither needs to know anything else about the
+other. (In a box the count's value is not yet (2ρ − 1)/4, because of the steps outside. It is on
+the whole plane, by the theorem cited next.)
 
 **On the whole plane** (the Opus note's Lemma 7 and Theorem C; the referee instance found the
-proofs correct; I have read them and not checked them line by line). For ρ ≠ 1/2 the counts in
+proofs correct; I have read them and not checked them line by line). For ρ > 1/2 the counts in
 growing boxes have a limit, a probability measure on boards of the whole plane, and the ant's step
-preserves it. Its loops have mean length at most 4/|2ρ − 1| and all its strands are closed. The
+preserves it; for ρ < 1/2 the same holds with the boxes' outsides turning left. Its loops have mean length at most 4/|2ρ − 1| and all its strands are closed. The
 law of the letters is a random-cluster measure with cluster weight 4 away from the line and 2 for
 clusters that touch it, which is `mirror.md`'s Potts model with each spin on the line held to two
-of its four states; it is ordered in the sense that lets boxes be compared, which is how the limit
-is taken. The bound on the loops is, as far as
+of its four states; it is monotone (it satisfies the FKG inequality), which is what lets boxes
+be compared and the limit be taken. The bound on the loops is, as far as
 I know, a new proof that this loop model has no long loops off its critical point at such a
 boundary, and it uses nothing but the turning of a curve.
 
@@ -417,8 +450,8 @@ the averages are the count's.
 ## 4. The randomised ant
 
 `mirror.md` had a sampler: the ant, except that the first time a cell is read in a loop its colour
-is redrawn within its class, together with its mirror image. Two things about it are now proved by
-others, and two by Opus.
+is redrawn within its class, together with its mirror image. Three things about it are now proved
+by others, and two by Opus.
 
 - **By others** (TurmiteLean, 31 December; see [`prior-work.md`](prior-work.md)). For rules in
   pairs, the law of the sampler's walk depends on the rule through ρ alone. A cell first read at an
@@ -523,10 +556,12 @@ reachable boards are still several cycles of more than one kind, so Proposition 
 thing a cycle remembers; I do not know what the others are, or whether they are anything but the
 edge of the box.
 
-**The difference shrinks fast as the box grows.** For `RRRRLL` the blank board's cycle and the
-count differ in the home share by 7.0 × 10⁻⁴ in the box 4 by 2 (8 cells), by 2.4 × 10⁻⁷ in the box
-6 by 2 and by 4.3 × 10⁻⁶ in the box 4 by 3 (12 cells each). For the rules with a pairs of R's and
-one pair of L's, whose L's get rarer as a grows:
+**The difference is much smaller in the larger boxes.** For `RRRRLL` the blank board's cycle and
+the count differ in the home share by 7.0 × 10⁻⁴ in the box 4 by 2 (8 cells), by 2.4 × 10⁻⁷ in
+the box 6 by 2 and by 4.3 × 10⁻⁶ in the box 4 by 3 (12 cells each); for `RRRRRRLL` by
+2.6 × 10⁻⁴, 7.0 × 10⁻⁶ and 6.7 × 10⁻⁶. The 2.4 × 10⁻⁷ is probably a lucky one, and the fall is not
+steady: for `RRRRLL` the difference is exactly 0 in the box 2 by 2. For the rules with a pairs of
+R's and one pair of L's, whose L's get rarer as a grows:
 
 | columns, rows | a | allowed boards | blank board's cycle, loops | home share: count | blank board's cycle | difference | × a² | × a⁴ |
 |---|---|---|---|---|---|---|---|---|
@@ -545,15 +580,18 @@ one pair of L's, whose L's get rarer as a grows:
 | −1 to 2, 3 | 2 | 33,700,064 | 1,988,042 | 0.4225173 | 0.4225216 | +4.33 × 10⁻⁶ | | |
 | −1 to 2, 3 | 3 | 1,811,023,112 | 17,338,108 | 0.5458244 | 0.5458311 | +6.69 × 10⁻⁶ | | |
 
-(All a from 1 to 10 are in the data file.) In the box two columns wide the difference falls like
-1/a²: the product with a² is still creeping up at a = 10. In the box four wide it falls like 1/a⁴.
-So the wider box agrees to two more orders in the rarity of the L's. That is what one would expect
-if the ant and the count agreed exactly on the whole plane and the difference in a box came from
-its edge; it is also only what one would expect, at two widths.
+(All a from 1 to 10 are in the data file.) Neither column of products has levelled off by a = 10:
+from a = 8 to 10 the product with a² grows by a fifth in the box two columns wide, and the product
+with a⁴ by 8% in the box four wide. The last referee instance ran the narrow box on to
+a = 160 and found the product with a² flattening near −0.24 (its numbers; not in a data file), so
+there the difference does fall like 1/a². That the wide box falls like 1/a⁴ is an extrapolation
+from this table. If it does, the wider box agrees to two more orders in the rarity of the L's,
+which is what one would expect if the ant and the count agreed exactly on the whole plane and the
+difference in a box came from its edge.
 
 What I take from the boxes: the ant does not follow the count by being exact, as it is in a strip.
-In anything two-dimensional its cycle is one of several kinds and differs from the average, and
-the difference goes away with size. So the guess, if true, is true the hard way, as a statement
+In anything two-dimensional its cycle is one of several kinds and differs from the average, by
+much less in the larger boxes tried. So the guess, if true, is true the hard way, as a statement
 about a limit.
 
 ## 6. Rare L's: the home share to first order, and where the second order stops
@@ -605,21 +643,23 @@ further, with a table of 256 cases checked by a program (so this part is compute
 have not checked it, the referee instance has). Its findings:
 
 - For the count, the home share is 1 − 2ε + ε²/2 up to terms of order ε³.
-- For the ant, everything at order ε² is fixed by the letters except one thing: how often four
-  particular cells near home show L in the same loop, in one of three arrangements. If those
+- For the ant, everything at order ε² is fixed by the letters except one thing: how often each
+  of three particular sets of four cells near home shows L together in one loop. If those
   coincidences are rarer than ε² per step, the ant's home share is 1 − 2ε + ε²/2 as well. What is
-  proved is less: that (home share − 1 + 2ε)/ε² lies, in the limit of large a, between 1/2 and
-  3/4 (two of the three arrangements are shown to be rare enough, the third is not).
+  proved is less: that the limit points of (home share − 1 + 2ε)/ε², as a grows, lie between 1/2
+  and 3/4 (two of the three sets are shown to be rare enough, the third is not). That the ant's
+  home share has a coefficient of ε² at all is not proved.
 - Under the count the coincidences have chance of order ε⁴. For the ant they are not always rare:
   it can fall into a *lock*, in which the same coincidence comes back every 2a(2a + 1) + 2 loops
   for a while. In 3 × 10⁸ steps at a = 20 the instance saw one lock, of eight pairs of loops.
 - Measured, (home share − 1 + 2ε) / ε² for the ant after 3 × 10⁸ steps is 0.418, 0.455, 0.477,
   0.488, 0.496 at a = 5, 10, 20, 40, 80, heading for 1/2. These numbers are the instance's own and
-  are not in a data file; the referee instance reproduced the first three, and the lock, with a
-  program of its own, and re-derived the table of 256 cases independently.
+  are not in a data file; the referee instance, with a program of its own, got 0.4184 and 0.4554
+  for a = 5 and 10 over 10⁸ steps and 0.4766 for a = 20 over 3 × 10⁸, found the same lock, and
+  re-derived the table of 256 cases independently.
 
-So in this family the proof of the guess now stops at a named place: the second order needs locks
-to be rare, and whether a lock forms depends on the phases of the cells of the next ring, each of
+So in this family the proof of the second order stops at a named place (and the second order would
+still not be the guess): it needs locks to be rare, and whether a lock forms depends on the phases of the cells of the next ring, each of
 which is advanced by the loops that the lock itself makes. It is the same wall as everywhere else
 in this note, met at close range: nothing yet says that two neighbouring cells do not stay in step.
 
@@ -633,10 +673,10 @@ in this note, met at close range: nothing yet says that two neighbouring cells d
 - **Invariance.** The count is preserved by the ant's step (section 3). But so is the uniform
   measure on any one cycle of a closed box, and section 5 shows that those differ. Being invariant
   singles nothing out.
-- **Limits exist along subsequences.** This is new and is what Theorems 5 and 10 give: because
-  the ant stays near home, its time averages over longer and longer times have limits along
+- **Limits exist along subsequences.** This is what Theorems 5 and 10 give (for `RRRRLL` and its
+  like, TurmiteLean's bound gives it too): because the ant stays near home, its time averages over longer and longer times have limits along
   subsequences, and every such limit is a probability measure on boards, preserved by the ant's
-  step, carried by boards that Proposition 1 allows, with all loops finite. So for these rules the
+  step, carried by boards that Proposition 1 allows, with all loops finite. So for these rules, if they are not a shorter rule repeated, the
   guess is now exactly: there is only one such limit, and it is the count. (The first instance's
   note has this for the rules of Theorem 5. For those of Theorem 10 the same argument should apply
   with that theorem's bound; nobody has written it out.)
@@ -700,10 +740,13 @@ repository to decide.
   whose reports are in [`attempt/`](attempt/). The first referee found the first note's formal
   statement of the guess wrong in two ways (it allowed unbounded observables, and it excluded
   rules that are a shorter rule repeated only when cut at the first letter); neither is used here.
-- What is new is uncertain. I mistook Theorem 5 for new until I found the earlier Lean proofs of
-  logarithmic growth, in a repository I had been citing. Proposition 1, the exact rate of
-  Corollary 7, Theorem 10 for the rules outside that family, and Theorem 12 may be new; the
-  searches behind that "may" are about a dozen queries by two instances.
+- What is new is uncertain, and I have been wrong about it twice in one day. I took Theorem 5 for
+  new until I found the earlier Lean proofs of logarithmic growth, in a repository I had been
+  citing; and I wrote that I knew no earlier source for Proposition 1 until the last referee found
+  its key step proved there too, for `LLRR`, in October. The pairing of loops as a statement, what
+  it does to the count, the exact rate of Corollary 7, Theorem 10 for the rules outside that
+  family, and Theorem 12 may be new; the searches behind that "may" are about a dozen queries and
+  a keyword search of one repository, by three instances.
 - Not treated: rules that begin one letter into a pair; boards that start painted; a bound from
   below on how far the ant goes (others have one); rules with as many L's as R's, beyond the
   remark after Theorem 10.
@@ -714,4 +757,15 @@ repository to decide.
   in a data file here.
 - The tests check statements on runs of 30,000 steps of a slow ant and the long runs check them
   to 10¹⁰; neither is a proof, and for the theorems that were proved they could only have found
-  an error, which they did not.
+  an error, which they did not. Not tested here at all: that the count's reads thin out ring by
+  ring (section 3, third point), and anything on the whole plane.
+- A seventh instance refereed this note, with the additions of the same day to `mirror.md`, the
+  README and `prior-work.md`, against the data files, the records and the TurmiteLean repository.
+  It found no fatal error in the proofs and every table cell right, and sixteen things wrong
+  elsewhere. The worst: the guess was restated without its exclusion of repeated rules; Corollary 7
+  counted cells in one half where it needs both; the earlier source for the key step of
+  Proposition 1; statements in `mirror.md` and the README made for all all-even rules that are
+  proved only for rules in pairs from the first letter (for `RLLR` the pattern Z is odd at about
+  half the returns); two misdescriptions of what TurmiteLean proves; and three places where the
+  closed boxes were made to say more than they do. All sixteen are corrected. The corrected text
+  was not checked again.

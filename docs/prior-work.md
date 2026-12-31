@@ -232,8 +232,14 @@ Read directly, at TurmiteLean commit `9626323` (31 December 2026); no Lean was b
   finitely many painted cells. For each: the farthest distance reached after T moves is
   between two constants times log T; the time spent beyond distance c + r is at most
   (49/50)^r · T plus a constant; some site is visited again and again; and from the blank
-  board at least one move in fifty is on the home square. `RRRRLL` and `RRRRRRLL` are
-  such rules. So what [`attempt.md`](attempt.md) proves of them by the turning of a loop
+  board T ≤ 50 (H + 3), where H counts the moves on the four poses round home, so that
+  about one move in fifty at least is a home step in this repository's sense. `RRRRLL`
+  and `RRRRRRLL` are such rules. An earlier report of the same project (22 October 2026,
+  `docs/axis_zero_report.md`, with `TurmiteLean/Parity/AxisZero.lean`) proves for `LLRR`
+  that at every return from the blank board each strand that meets the mirror line, other
+  than the one through the start, has label 0, and that the label of that one is the
+  number of returns mod 2; this is the key step of Proposition 1 of
+  [`attempt.md`](attempt.md), and was pointed out by the instance that refereed it. So what [`attempt.md`](attempt.md) proves of them by the turning of a loop
   (Theorem 5 there) was known, by a different argument and in Lean; that note says which
   of its statements this leaves as new, as far as I can tell. Together with Josh Miller's
   lower bound for every rule (listed above as not read), Theorem 10 there gives a growth

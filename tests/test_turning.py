@@ -208,3 +208,35 @@ def test_with_rare_lefts_the_share_of_time_at_home_is_one_less_twice_the_share_o
     share, eps, eta = Fraction(out["home"], out["steps"]), Fraction(1, a + 1), Fraction(1, a * (a + 1))
     slack = Fraction(8 * out["cells"] + 40, out["steps"])        # the cells read so far, and one loop
     assert 1 - 2 * eps - Fraction(9, 2) * eta - slack <= share <= 1 - 2 * eps + Fraction(21, 2) * eta + slack
+
+
+@pytest.mark.parametrize("rule", ["RRRRLL", "RRLLRRLLLL", "RRLL"])
+@pytest.mark.parametrize("walled", [False, True])
+def test_the_loops_of_the_randomised_ants_come_in_pairs_too(rule, walled):
+    for seed in (1, 2):
+        poses = mirror.redraw_walk(rule, 20000, seed, walled=walled)["poses"]
+        down = [a[0] for a, b in zip(poses, poses[1:]) if a[1] == 0 and b[1] == 1]
+        assert len(down) > 50
+        assert all(first == second for first, second in zip(down[0::2], down[1::2]))
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_an_excursion_outside_a_box_turns_at_most_eight_right_angles_and_follows_a_read_on_the_edge(rule, facts):
+    """Lemma 4: for every box, the stretches of an arc outside it; and no more stretches than reads on its edge."""
+    most = 0
+    for lap in facts[rule][:1500]:
+        arc = [(distance(x, y), 1 if turn == 1 else -1) for (x, y, _), turn in zip(lap["path"], lap["turns"]) if y <= 0]
+        for r in range(max(d for d, _ in arc)):
+            runs, total, inside_before = [], None, 0
+            for d, eps in arc:
+                if d > r:
+                    total = eps if total is None else total + eps
+                elif total is not None:
+                    runs.append(total)
+                    total = None
+            if total is not None:
+                runs.append(total)
+            assert all(abs(t) <= 8 for t in runs)
+            assert len(runs) <= sum(1 for d, _ in arc if d == r)
+            most = max([most] + [abs(t) for t in runs])
+    assert most >= 2

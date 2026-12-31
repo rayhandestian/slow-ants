@@ -83,8 +83,10 @@ def NetLoopsFollowTheLetters (rule : Rule) : Prop :=
     (4 * (rule.length : Int) * net rule S - ((rights rule : Int) - (lefts rule : Int)) * (S : Int)).natAbs
       ≤ C * (Nat.log2 S + 1) ^ 2
 
-/-- The theorems of docs/attempt.md, as one statement. They are proved there on paper, by
-instances of Claude, and have been checked by no person and by no proof assistant. -/
+/-- Three of the theorems of docs/attempt.md (Proposition 1, the distance in Theorem 10, the rate of
+Corollary 7), as one statement. They are proved there on paper, by instances of Claude, and have been
+checked by no person and by no proof assistant. Not stated here: Theorem 5, the bounds on cells and
+loops, Proposition 11, Theorem 12, and anything about the count. -/
 def Theorems : Prop :=
   ∀ rule : Rule, InPairs rule →
     LoopsComeInPairs rule ∧
