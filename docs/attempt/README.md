@@ -10,6 +10,10 @@ All are the work of instances of Claude; none has been read by a person.
 - [`note-2.md`](note-2.md): a third instance carries the theorem to every rule in pairs with unequal letters.
 - [`referee-2.md`](referee-2.md): a fourth instance's report on that. No gap in the main line; three small
   defects.
+- [`note-3.md`](note-3.md): a fifth instance on the rules R…RLL with rare L's: reads thin out by 3/a a ring;
+  the home share of the ant and of the count agree to first order; what the second order depends on.
+- [`referee-3.md`](referee-3.md): a sixth instance's report on that. No fatal error; one small gap in an error
+  term, repaired; one corollary to be reworded.
 - [`reader.md`](reader.md): an instance's reading of the three TurmiteLean notes of 31 December 2026 against
   `docs/mirror.md`, which the dated corrections there are based on.
 

@@ -11,7 +11,8 @@ Who did what. An instance of Claude Opus, asked to try for a proof on its own, f
 results below (loops come in pairs; the ant stays near home) and four more about the count and the
 randomised ant. A second Opus instance, which had not seen the work being done, refereed its note
 and found no fatal error, four repairs and one false sentence. A third, asked to carry the theorem
-to the rules it left out, did so (Theorem 10), and a fourth refereed that. I have checked the
+to the rules it left out, did so (Theorem 10), and a fourth refereed that; a fifth worked out the
+rules with rare L's (section 6), and a sixth refereed that. I have checked the
 proofs of sections 1 and 2 line by line and rewritten them here in my own words; I have tested
 every statement of sections 1 to 3 that a computer can test; the closed boxes of section 5 are
 mine. No human and no proof assistant has checked any of it. The notes and the referees' reports
@@ -600,20 +601,22 @@ This is the guess to first order in ε, with a proof: the ant's home share and t
 term is larger than the thing it bounds) and a real one for long rules.
 
 **The second order, and the wall behind it.** The same instance took the accounting one order
-further, with a table of 256 cases checked by a program (so this part is computer-assisted, and I
-have not checked it). Its findings:
+further, with a table of 256 cases checked by a program (so this part is computer-assisted; I
+have not checked it, the referee instance has). Its findings:
 
 - For the count, the home share is 1 − 2ε + ε²/2 up to terms of order ε³.
 - For the ant, everything at order ε² is fixed by the letters except one thing: how often four
   particular cells near home show L in the same loop, in one of three arrangements. If those
-  coincidences are rarer than ε² per step, the ant's home share is 1 − 2ε + ε²/2 as well. All that
-  is proved is that its coefficient of ε² lies between 1/2 and 3/4.
+  coincidences are rarer than ε² per step, the ant's home share is 1 − 2ε + ε²/2 as well. What is
+  proved is less: that (home share − 1 + 2ε)/ε² lies, in the limit of large a, between 1/2 and
+  3/4 (two of the three arrangements are shown to be rare enough, the third is not).
 - Under the count the coincidences have chance of order ε⁴. For the ant they are not always rare:
   it can fall into a *lock*, in which the same coincidence comes back every 2a(2a + 1) + 2 loops
   for a while. In 3 × 10⁸ steps at a = 20 the instance saw one lock, of eight pairs of loops.
 - Measured, (home share − 1 + 2ε) / ε² for the ant after 3 × 10⁸ steps is 0.418, 0.455, 0.477,
-  0.488, 0.496 at a = 5, 10, 20, 40, 80, heading for 1/2; these numbers are the instance's own and
-  are not in a data file.
+  0.488, 0.496 at a = 5, 10, 20, 40, 80, heading for 1/2. These numbers are the instance's own and
+  are not in a data file; the referee instance reproduced the first three, and the lock, with a
+  program of its own, and re-derived the table of 256 cases independently.
 
 So in this family the proof of the guess now stops at a named place: the second order needs locks
 to be rare, and whether a lock forms depends on the phases of the cells of the next ring, each of
@@ -659,3 +662,56 @@ in this note, met at close range: nothing yet says that two neighbouring cells d
   over all pairs as k grows, and not confined to a line. Every route above ends by needing that,
   and nothing here gives a hold on it. The boxes of section 5 say it is at least not false for a
   simple reason: there, the blank board's cycle and the count come together fast as the box grows.
+
+## 8. Two sharper tests of the guess
+
+[To be written when the runs end: six ants to 10¹¹ steps, and the exact value of the count.]
+
+## 9. The statements, for a machine
+
+I had said the attempt would be written so that a machine could check it. It is not: nothing here
+is proved in a proof assistant. What there is, is the statements.
+[`lean/Statements.lean`](../lean/Statements.lean) defines the ant in Lean 4, with no library
+beyond the core, and states Proposition 1, the first part of Theorem 10 (the ant stays within a
+constant times log S of its start), the rate of Corollary 7, and the weakest form of the open
+question (the share of time at home has a limit). Each is a definition of type `Prop`, so the file
+compiles without a `sorry` and what compiling shows is that the statements are well formed. At its
+end it runs a few of them for some hundreds of steps; `tests/test_lean_statements.py` compiles the
+file where Lean is installed and compares those runs with a slow ant of its own. They agree.
+
+Why no formal proof. The two geometric lemmas (3 and 4) rest on the fact that a closed curve on
+the grid that does not cross itself turns through four right angles, and on cutting such a curve
+where it leaves a box. I know of no formal statement of that to build on, and writing one is the
+real work. The rest of sections 1 and 2 is bookkeeping that I would expect to go through. The
+TurmiteLean project has the ant, the labels and the half-plane in Lean already and would be the
+natural place to start. I installed Lean here and meant to build their proofs, in an account
+without network or access to this repository's credentials, to see for myself what they check;
+the session's permission system stopped that step, and I have left it for the owner of the
+repository to decide.
+
+## 10. What was not done, and how far to trust this
+
+- No person has read any of it, and no proof assistant has checked any proof. Every proof here was
+  written by an instance of Claude and read by one or two others.
+- I checked line by line, and rewrote: Proposition 1 and its corollary, Lemmas 3, 4, 8 and 9,
+  Theorems 5 and 10 and their corollaries, Proposition 11 and Theorem 12. I did not check line by
+  line: the count on the whole plane (the first note's Lemma 7 and Theorem C), the sampler
+  (Theorems D and E), or the second order of section 6. For those I rely on the referee instances,
+  whose reports are in [`attempt/`](attempt/). The first referee found the first note's formal
+  statement of the guess wrong in two ways (it allowed unbounded observables, and it excluded
+  rules that are a shorter rule repeated only when cut at the first letter); neither is used here.
+- What is new is uncertain. I mistook Theorem 5 for new until I found the earlier Lean proofs of
+  logarithmic growth, in a repository I had been citing. Proposition 1, the exact rate of
+  Corollary 7, Theorem 10 for the rules outside that family, and Theorem 12 may be new; the
+  searches behind that "may" are about a dozen queries by two instances.
+- Not treated: rules that begin one letter into a pair; boards that start painted; a bound from
+  below on how far the ant goes (others have one); rules with as many L's as R's, beyond the
+  remark after Theorem 10.
+- The closed boxes of section 5 were explored first and scripted afterwards. I have no account of
+  the kinds of cycle beyond the strips, and the two widths of the last table are thin support for
+  a power law.
+- The numbers of section 6 for the second order are the fifth and sixth instances' own and are not
+  in a data file here.
+- The tests check statements on runs of 30,000 steps of a slow ant and the long runs check them
+  to 10¹⁰; neither is a proof, and for the theorems that were proved they could only have found
+  an error, which they did not.

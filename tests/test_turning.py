@@ -190,3 +190,21 @@ def test_the_long_runs_of_turning_check_satisfy_the_ring_inequality_at_every_che
         assert len(rows) >= 4
         for row in rows:
             assert turning.rings_ok(rule, row["reads_by_distance"])
+
+
+@pytest.mark.parametrize("a", [4, 5, 8, 12])
+def test_with_rare_lefts_the_reads_beyond_each_ring_shrink_by_three_over_a(a):
+    rule = "R" * (2 * a) + "LL"
+    for row in turning.run(rule, [10 ** 5, 10 ** 6, 10 ** 7], side=256):
+        beyond = turning.beyond(row["reads_by_distance"])
+        for nearer, farther in zip(beyond, beyond[1:]):
+            assert a * farther <= 3 * nearer
+
+
+@pytest.mark.parametrize("a", [2, 3, 5, 6])
+def test_with_rare_lefts_the_share_of_time_at_home_is_one_less_twice_the_share_of_lefts_to_first_order(a):
+    rule, steps = "R" * (2 * a) + "LL", 10 ** 7
+    out = mirror.run(rule, [steps], side=256)[0]
+    share, eps, eta = Fraction(out["home"], out["steps"]), Fraction(1, a + 1), Fraction(1, a * (a + 1))
+    slack = Fraction(8 * out["cells"] + 40, out["steps"])        # the cells read so far, and one loop
+    assert 1 - 2 * eps - Fraction(9, 2) * eta - slack <= share <= 1 - 2 * eps + Fraction(21, 2) * eta + slack
