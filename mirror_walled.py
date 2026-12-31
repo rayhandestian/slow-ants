@@ -1,6 +1,6 @@
 """Does a redraw that leaves never-visited cells alone behave like the ant? Writes data/mirror_walled.json.
 
-    python3 mirror_walled.py             # about 10 minutes
+    python3 mirror_walled.py             # about 4 minutes
 
 The mirror redraw of mirror.c draws the colour of a cell it has never read at random within its class. For
 the ant such a cell still has colour 0. docs/mirror.md found that for rules with as many L's as R's the mirror

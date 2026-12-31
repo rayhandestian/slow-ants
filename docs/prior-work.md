@@ -200,6 +200,21 @@ here; the descriptions are their authors':
   rules, with most rules that build no highway growing in width like the cube root of
   time, and box sides of 35, 42, 49, 56 and 64 for `RRRLL` after 10⁷ to 10¹¹ moves.
 
+## An analogy, added on 31 December 2026
+
+- A. E. Holroyd and J. Propp, "Rotor walks and Markov chains" (2009; revised 2010),
+  <https://arxiv.org/abs/0904.4507>. The rotor walk sends a walker on to the neighbours
+  of a vertex in a fixed cyclic order, where a random walk picks one at random. By its
+  abstract, the paper proves that hitting frequencies, hitting times and occupation
+  frequencies of the rotor walk stay close to what is expected of the random walk, with
+  an error after n runs of the order of 1/n, where n random runs give about 1/√n. Only
+  the abstract and its opening were read. It is cited in
+  [`mirror.md`](mirror.md) for an analogy: an ant's cell deals out its letters in a
+  fixed cycle, where the randomised ants of that note draw them at random, and the ants
+  were found to be steadier than the randomised ants. Nothing in the paper is about
+  these ants, and the analogy was not worked out. (One of its authors is an author of
+  the 1995 paper that has the mirror theorem.)
+
 ## Searches that found nothing
 
 No source was found for: reading cells as gates between corners (the underlying arcs

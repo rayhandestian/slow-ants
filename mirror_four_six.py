@@ -1,7 +1,7 @@
 """All-even rules with runs of 4 and 6: do they follow the mirror count in what they read? Writes
 data/mirror_four_six.json.
 
-    python3 mirror_four_six.py           # about a minute
+    python3 mirror_four_six.py           # seconds
 
 docs/mirror.md has two kinds of all-even rule. Those with a run of length 2 read their colours as the count
 over mirror-symmetric states requires, as far as tried. Those that are a shorter rule with every letter

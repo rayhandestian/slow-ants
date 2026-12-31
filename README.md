@@ -106,6 +106,10 @@ conjecture is about and which no finite run can establish.
      that count either. Liam Welsh's TurmiteLean project then proved why: each of those
      tried is a shorter ant (`RRRRLL`, for that one) going round every loop of its walk
      two or three times.
+   - Among all-even ants that are not such repeats, sixteen in four families were then
+     run: the share of time at home depends only on the share of R's in the rule, to
+     about a part in 100,000. At the Potts critical point (as many L's as R's) the count
+     gives the rate at which the ants spread and not the amount.
    - On boards that wrap around, the departure of `RRRLL` from the count falls about
      tenfold for every two cells added to the side.
 
@@ -650,6 +654,32 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   having read millions of cells, where the ant itself reads 101,070 in 10⁸ steps. So at
   the critical point the randomised ant is no model of the ant, and the count above is
   untested there.
+- **A randomised ant with a wall** (later on 31 December 2026). The randomised ant
+  draws a cell it has never visited at random; for the ant such a cell is still blank.
+  A second randomised ant that leaves those cells alone (`mirror_walled.py`) stays on
+  the board for rules with as many L's as R's, through 10⁹ steps, so that was the
+  reason. It spreads at the ants' rate (cells read grow 3.3- to 4.0-fold from 10⁸ to 10⁹
+  steps, the ants' 3.84- and 3.86-fold), but it is neither ant: at 10⁸ steps it has read
+  30% fewer cells than `RRLL` and 12% more than `RRRRLLRRLLLL`, and at 10⁹ steps the two
+  ants differ from each other by 64% in cells read, while their randomised ants are one
+  and the same process. So with as
+  many L's as R's the count gives the rate and not the amount, and the conjecture does
+  not hold there as it stands.
+- **Only the share of R's matters** (`mirror_shares.py`, 10⁹ steps each). For rules
+  whose letters come in pairs, the randomised ant's walk depends on the rule only
+  through its share of R's. The ants do the same: in four families of rules with equal
+  shares (sixteen ants, among them different arrangements, different lengths and three
+  rules with runs of 4 and 6) the share of time at home agrees within each family to
+  between 3 and 14 parts in a million, and with eight runs of either randomised ant to
+  within their scatter of about 5 parts in 100,000. The ants agree with each other
+  several times better than two runs of a randomised ant do.
+- **Runs of 4 and 6** (`mirror_four_six.py`). Three such rules, which are neither
+  repeats nor have a run of length 2, read their colours as the count requires and show
+  every colouring counted, as far as the same tables go.
+- Twelve predictions were committed before these three runs. Ten held. Two failed: that
+  the walled randomised ant would match the ant better in the number of cells read
+  (not for `RRLLRRLLLL`), and that a gap I had seen for `RRRRRRLL` in two runs was
+  real (with eight runs it was chance).
 - **Why they looked like Potts ants and were not: a proposal.** By Opus's derivation,
   which is not checked here, the mirror-symmetric count is the same 4-state Potts model
   on a half-plane, with home on its boundary. The threshold and the row factor would
@@ -661,7 +691,8 @@ measure on pairs: a mirror-symmetric state at a return, and a step of the loop t
 follows it. The symmetry is proved. That the ant follows this count is not, and for
 rules whose runs are all multiples of 4 it is known to fail for the colours. Those tried
 here are shorter rules with every letter repeated, and each follows whatever its shorter
-rule follows.
+rule follows. As tried on the last day of December, the replacement also holds for rules
+with runs of 4 and 6, and does not hold as it stands for rules with as many L's as R's.
 
 ## The census
 
@@ -717,7 +748,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 217 tests, including exact
+  implementation and hand-worked cases. `make test` runs 224 tests, including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -780,6 +811,10 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   here. Another instance checked those paragraphs against the two notes and the data. It
   found no wrong number and a dozen faults of wording and attribution, which are
   corrected; the corrected text was not checked again.
+- **The walled randomised ant and the three runs that go with it** were added later
+  that day, by me alone. The program has a slow counterpart in the tests that
+  reproduces it count for count, and the predictions were committed before each run.
+  The text had not been checked by another instance when this line was written.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files. The code in
@@ -797,8 +832,9 @@ use grids 2¹⁵ cells wide), and 4 GiB for the one command below at `LOG2SIDE` 
 of it is never touched. Times are for the
 two-core machine this was made on. The last full run of this list, from a clean copy,
 reproduced every stored file in `data/` and `figures/` byte for byte. That was in
-November. The seven commands added in December (`reads_check.py`, `reads_home.py`,
-`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`, `mirror_escape.py`) were each run in the working copy and in a fresh
+November. The ten commands added in December (`reads_check.py`, `reads_home.py`,
+`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`, `mirror_escape.py`,
+`mirror_walled.py`, `mirror_shares.py`, `mirror_four_six.py`) were each run in the working copy and in a fresh
 clone, with identical numbers; the rest of the list was not rerun then.
 
     make test                              # build the six C programs, run the tests (seconds)
@@ -817,6 +853,9 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 mirror_fours.py                # all-even rules whose runs are multiples of 4 (seconds)
     python3 dilation_check.py              # those rules against the shorter rules they repeat (3 minutes)
     python3 mirror_escape.py               # the randomised ant of rules with as many L's as R's leaves the board (seconds)
+    python3 mirror_walled.py               # a randomised ant with a wall, against the ant (4 minutes)
+    python3 mirror_shares.py               # sixteen ants in four families, and eight runs of each randomised ant (13 minutes)
+    python3 mirror_four_six.py             # what rules with runs of 4 and 6 read (seconds)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census

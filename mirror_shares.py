@@ -1,6 +1,6 @@
 """Does an all-even ant's share of time at home depend only on its share of R's? Writes data/mirror_shares.json.
 
-    python3 mirror_shares.py             # about 12 minutes
+    python3 mirror_shares.py             # about 13 minutes
 
 For a rule whose letters come in pairs from the first letter on (every all-even rule that starts at the
 beginning of a run), the mirror redraw shows an R on an even colour with chance (number of R's) / (length),
