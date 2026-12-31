@@ -738,7 +738,11 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   in a strip one row deep and not in deeper boxes, where the difference was 7 × 10⁻⁴
   for `RRRRLL` at eight cells and a few parts in a million or less at twelve. For rules with a pairs of R's and one of L's the ant's share
   of time at home and the count's both lie within 10.5/(a(a + 1)) of 1 − 2/(a + 1). The
-  guess itself is not proved; the note says where each way to it stops.
+  guess itself is not proved; the note says where each way to it stops. It is tested
+  harder than before: another instance computed the count's shares without sampling, to
+  twelve digits by its own estimate (0.3707339809 of the time at home for a share of R's
+  of 2/3), and six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of those
+  values, all six on the upper side.
 
 So for all-even rules with a run of length 2 the conjecture is replaced by counting
 measure on pairs: a mirror-symmetric state at a return, and a step of the loop that
@@ -916,9 +920,13 @@ reproduced every stored file in `data/` and `figures/` byte for byte. That was i
 November. The eleven commands added in December (`reads_check.py`, `reads_home.py`,
 `mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`, `mirror_escape.py`,
 `mirror_walled.py`, `mirror_shares.py`, `mirror_four_six.py`, `mirror_more.py`) were each run in the working copy and in a fresh
-clone, with identical numbers; the rest of the list was not rerun then.
+clone, with identical numbers; the rest of the list was not rerun then. Of the commands
+added on 1 January 2027, `turning_check.py` and `closed_check.py` were run in the working
+copy and in a fresh clone, with identical data files. `ratio_long.py` was run once (83
+minutes); its rows at 10⁹ steps are those of `mirror_shares.py`, and it was not repeated.
+The data behind `count_exact.py tables` was computed once.
 
-    make test                              # build the eight C programs, run the tests (a minute)
+    make test                              # build the nine C programs, run the tests (a minute)
     python3 ising_check.py                 # laps next to home against Onsager (5 minutes)
     python3 gate_checks.py                 # lattice equation and gate balance (1 minute)
     python3 law_families.py                # 47 hand-picked rules: 28 with an odd run, 19 all-even (2 minutes)
@@ -941,6 +949,7 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 turning_check.py               # loops in pairs, their turning, and how near home ten ants stay (10 minutes)
     python3 closed_check.py                # the ant in closed boxes against the exact count (a minute)
     python3 ratio_long.py                  # six ants in three families to 10^11 steps (one to three hours)
+    python3 count_exact.py tables          # the count without sampling: tables from the stored data (seconds; see below)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census
@@ -961,7 +970,7 @@ To rerun the census itself (about an hour on two cores; it appends to the files 
 
 (The stored `X.jsonl` also carries three bookkeeping fields that `census.py` adds.)
 
-The eight C programs. `ant`, `visits`, `resample`, `reads` and `mirror` take rules of up to 15 letters;
+The nine C programs. `ant`, `visits`, `resample`, `reads` and `mirror` take rules of up to 15 letters;
 `LOG2SIDE` is the base-2 logarithm of the grid's side, 10 to 16 for `ant` and 6 to 13 for
 `visits`, `reach` and `resample`; `reads` and `mirror` take the side itself.
 
@@ -986,6 +995,12 @@ The eight C programs. `ant`, `visits`, `resample`, `reads` and `mirror` take rul
   changes: every allowed board and the cycles of the loop map, one orbit, or a tally that
   gives the exact count. See the top of `closed.c`; `closed.py` wraps it and has a slow
   counterpart.
+- `count_exact DEPTH A B TOP TOLERANCE` computes the count's shares of time on a strip of
+  the given depth by a transfer matrix, for a rule with A pairs of R's and B of L's. It
+  and `count_exact.py` are the work of another instance and were not reviewed line by
+  line; [`docs/attempt/count-report.md`](docs/attempt/count-report.md) describes them and
+  gives the commands and times that produced `data/count_exact.json` (about an hour on
+  two cores, not rerun in a fresh clone).
 
 ## Prior work
 

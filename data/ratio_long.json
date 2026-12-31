@@ -1,0 +1,312 @@
+{
+ "predictions": {
+  "L1": "no run reaches the edge of the board or has an asymmetric return",
+  "L2": "at 10^11 steps the two ants of each pair differ in the share of time at home by less than 0.000004",
+  "L3": "the largest of the three differences at 10^11 steps is smaller than the largest at 10^9 steps",
+  "L4": "at 10^11 steps the two ants of each pair differ in the share of steps that are returns by less than 0.0000015"
+ },
+ "ants": {
+  "RRRRLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370744126,
+    "returns": 101948891,
+    "asymmetric": 0,
+    "cells": 1170
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 3707339386,
+    "returns": 1019462216,
+    "asymmetric": 0,
+    "cells": 1534
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 11122065300,
+    "returns": 3058398639,
+    "asymmetric": 0,
+    "cells": 1704
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 37073440604,
+    "returns": 10194626222,
+    "asymmetric": 0,
+    "cells": 1926
+   }
+  ],
+  "RRRRRRLLRRLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370730582,
+    "returns": 101945716,
+    "asymmetric": 0,
+    "cells": 1124
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 3707346778,
+    "returns": 1019462534,
+    "asymmetric": 0,
+    "cells": 1468
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 11122028268,
+    "returns": 3058387232,
+    "asymmetric": 0,
+    "cells": 1644
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 37073413139,
+    "returns": 10194614312,
+    "asymmetric": 0,
+    "cells": 1848
+   }
+  ],
+  "RRLLRRLLLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134003169,
+    "returns": 73249844,
+    "asymmetric": 0,
+    "cells": 4696
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 1340077954,
+    "returns": 732516526,
+    "asymmetric": 0,
+    "cells": 5456
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 4020290758,
+    "returns": 2197572078,
+    "asymmetric": 0,
+    "cells": 6486
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 13400931251,
+    "returns": 7325230079,
+    "asymmetric": 0,
+    "cells": 6908
+   }
+  ],
+  "RRRRLLLLLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134008458,
+    "returns": 73250074,
+    "asymmetric": 0,
+    "cells": 4912
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 1340123802,
+    "returns": 732532943,
+    "asymmetric": 0,
+    "cells": 5946
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 4020299998,
+    "returns": 2197580722,
+    "asymmetric": 0,
+    "cells": 7226
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 13401003055,
+    "returns": 7325258064,
+    "asymmetric": 0,
+    "cells": 7956
+   }
+  ],
+  "RRRRLLRRLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247786526,
+    "returns": 73252480,
+    "asymmetric": 0,
+    "cells": 2188
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 2477855284,
+    "returns": 732527320,
+    "asymmetric": 0,
+    "cells": 2932
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 7433558116,
+    "returns": 2197586940,
+    "asymmetric": 0,
+    "cells": 3294
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 24778484461,
+    "returns": 7325282188,
+    "asymmetric": 0,
+    "cells": 3768
+   }
+  ],
+  "RRRRRRLLLL": [
+   {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247785556,
+    "returns": 73255013,
+    "asymmetric": 0,
+    "cells": 2076
+   },
+   {
+    "steps": 10000000000,
+    "edge": false,
+    "home": 2477809484,
+    "returns": 732515130,
+    "asymmetric": 0,
+    "cells": 2780
+   },
+   {
+    "steps": 30000000000,
+    "edge": false,
+    "home": 7433455782,
+    "returns": 2197570982,
+    "asymmetric": 0,
+    "cells": 3182
+   },
+   {
+    "steps": 100000000000,
+    "edge": false,
+    "home": 24778346577,
+    "returns": 7325251781,
+    "asymmetric": 0,
+    "cells": 3626
+   }
+  ]
+ },
+ "pairs": [
+  {
+   "first": "RRRRLL",
+   "second": "RRRRRRLLRRLL",
+   "at": [
+    {
+     "steps": 1000000000,
+     "whole": true,
+     "home_difference": 1.3544000000031975e-05,
+     "returns_difference": 3.1749999999941547e-06
+    },
+    {
+     "steps": 10000000000,
+     "whole": true,
+     "home_difference": -7.392000000439047e-07,
+     "returns_difference": -3.18000000082419e-08
+    },
+    {
+     "steps": 30000000000,
+     "whole": true,
+     "home_difference": 1.2343999999941957e-06,
+     "returns_difference": 3.8023333333303544e-07
+    },
+    {
+     "steps": 100000000000,
+     "whole": true,
+     "home_difference": 2.7465000002058204e-07,
+     "returns_difference": 1.1910000000114884e-07
+    }
+   ]
+  },
+  {
+   "first": "RRLLRRLLLL",
+   "second": "RRRRLLLLLL",
+   "at": [
+    {
+     "steps": 1000000000,
+     "whole": true,
+     "home_difference": -5.2889999999916615e-06,
+     "returns_difference": -2.3000000000383825e-07
+    },
+    {
+     "steps": 10000000000,
+     "whole": true,
+     "home_difference": -4.584800000012601e-06,
+     "returns_difference": -1.64169999999908e-06
+    },
+    {
+     "steps": 30000000000,
+     "whole": true,
+     "home_difference": -3.0800000000441585e-07,
+     "returns_difference": -2.881333333315528e-07
+    },
+    {
+     "steps": 100000000000,
+     "whole": true,
+     "home_difference": -7.180399999862086e-07,
+     "returns_difference": -2.7984999999286497e-07
+    }
+   ]
+  },
+  {
+   "first": "RRRRLLRRLL",
+   "second": "RRRRRRLLLL",
+   "at": [
+    {
+     "steps": 1000000000,
+     "whole": true,
+     "home_difference": 9.700000000167908e-07,
+     "returns_difference": -2.5329999999990083e-06
+    },
+    {
+     "steps": 10000000000,
+     "whole": true,
+     "home_difference": 4.580000000004025e-06,
+     "returns_difference": 1.2189999999967505e-06
+    },
+    {
+     "steps": 30000000000,
+     "whole": true,
+     "home_difference": 3.4111333333253224e-06,
+     "returns_difference": 5.319333333253518e-07
+    },
+    {
+     "steps": 100000000000,
+     "whole": true,
+     "home_difference": 1.3788400000103174e-06,
+     "returns_difference": 3.040699999984353e-07
+    }
+   ]
+  }
+ ],
+ "verdicts": {
+  "L1": true,
+  "L2": true,
+  "L3": true,
+  "L4": true
+ }
+}

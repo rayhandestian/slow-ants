@@ -705,7 +705,75 @@ in this note, met at close range: nothing yet says that two neighbouring cells d
 
 ## 8. Two sharper tests of the guess
 
-[To be written when the runs end: six ants to 10¹¹ steps, and the exact value of the count.]
+Until now the ant had been set beside runs of the randomised ant, which are noisy: the best
+comparison in `mirror.md` was good to about 1 part in 100,000. Two things done on 1 January make
+the test ten to a hundred times sharper. Neither is a step in a proof.
+
+**The count without sampling.** An instance computed the count's share of time at home and its
+returns per step directly (`count_exact.py`, `count_exact.c`, `data/count_exact.json`; its report
+is [`attempt/count-report.md`](attempt/count-report.md)). Summing over the labels of the strands
+turns the count into a model with a 0 or a 1 on every corner and a weight for each cell that
+depends on its four corners only, which is the description by spins of section 5. For a strip D
+rows deep below the mirror line and endless along it, with the labels on the line held at 0 and
+the commoner letter frozen above, the two shares are then read off the leading vectors of a
+matrix of side 2^D. It did this for D up to 24, where the values change from one depth to the
+next by a constant factor, and extrapolated.
+
+| share of R's | share of time at home | returns per step | factor per row of depth |
+|---|---|---|---|
+| 2/3 | 0.3707339809245 | 0.1019461258200 | 0.4349897 |
+| 3/4 | 0.5236279305676 | 0.1368447384691 | 0.2972274 |
+| 3/5 | 0.2477830280193 | 0.0732523419218 | 0.5788771 |
+| 2/5 | 0.1340092769059 | 0.0732523419218 | 0.578877 |
+
+Its own estimate of the error is 10⁻¹³ for the first two and 2 × 10⁻¹² for the others. How far I
+trust that: its 21 tests pass here; in 37 closed boxes it gets the same whole numbers from the ant
+itself, from every tiling, and from the matrix; a second way of ending the strip gives the same
+limits; it wrote down the values for depth 25 at one share before computing them and was right to
+sixteen places; and the earlier means of forty sampler runs for `RRRRLL`, 0.370738 and 0.370735
+with standard errors of 0.000008, sit on its value. But the extrapolation in the depth is by rule
+of thumb, that large boxes have one limit is assumed, and I have read the report only in part and
+not checked its derivation. It also found that the order of the limits matters if the rarer letter
+is frozen above the strip, which is why the share 2/5 was computed with L's above. The returns per
+step come out the same for 3/5 and 2/5, as they must: one count is the other with the board
+reflected in the column of the start.
+
+(The same instance worked out, under the count, the steps of a loop in each row, and fitted the
+factor per row as the README does for its ants: 2.30046, 3.36811 and 1.73105 for the shares 2/3,
+3/4 and 3/5, where the README's table has 2.3008, 3.3690 and 1.7311 for ants. That the two fits
+are of the same thing is its reading of the README, and I have not checked it. If it is, the count
+on the half-plane accounts for the row factors, which `mirror.md` listed as untested.)
+
+**Six ants to 10¹¹ steps** (`ratio_long.py`, `data/ratio_long.json`; four predictions committed
+before the run, all held). Three pairs of ants with the same share of R's, each run a hundred times
+longer than before. "Minus the count" uses the table above.
+
+| rule | share of R's | share of time at home after 10¹¹ steps | minus the count | returns per step | minus the count | cells visited |
+|---|---|---|---|---|---|---|
+| `RRRRLL` | 2/3 | 0.370734406 | +4.3 × 10⁻⁷ | 0.101946262 | +1.4 × 10⁻⁷ | 1,926 |
+| `RRRRRRLLRRLL` | 2/3 | 0.370734131 | +1.5 × 10⁻⁷ | 0.101946143 | +1.7 × 10⁻⁸ | 1,848 |
+| `RRLLRRLLLL` | 2/5 | 0.134009313 | +3.6 × 10⁻⁸ | 0.073252301 | −4.1 × 10⁻⁸ | 6,908 |
+| `RRRRLLLLLL` | 2/5 | 0.134010031 | +7.5 × 10⁻⁷ | 0.073252581 | +2.4 × 10⁻⁷ | 7,956 |
+| `RRRRLLRRLL` | 3/5 | 0.247784845 | +1.8 × 10⁻⁶ | 0.073252822 | +4.8 × 10⁻⁷ | 3,768 |
+| `RRRRRRLLLL` | 3/5 | 0.247783466 | +4.4 × 10⁻⁷ | 0.073252518 | +1.8 × 10⁻⁷ | 3,626 |
+
+For one ant, `RRRRLL`, the share of time at home minus the count's was +1.0 × 10⁻⁵ after 10⁹
+steps, −4 × 10⁻⁸ after 10¹⁰, +1.5 × 10⁻⁶ after 3 × 10¹⁰ and +4.3 × 10⁻⁷ after 10¹¹.
+
+- The two ants of a pair, which are different rules, differ at 10¹¹ steps by 3 × 10⁻⁷,
+  7 × 10⁻⁷ and 1.4 × 10⁻⁶ in the share of time at home; at 10⁹ steps the largest of the three
+  differences was 1.35 × 10⁻⁵.
+- Each of the six is within 2 × 10⁻⁶ of the count, and four are within 5 × 10⁻⁷. That is as
+  close as an ant comes to itself from one checkpoint to the next, and between five and a few
+  hundred times closer than the randomised ants could show.
+- All six shares of time at home are above the count at 10¹¹ steps. At the three earlier
+  checkpoints three, three and five of the six were. Six of six is what a small excess would look
+  like, and also what chance gives once in thirty-two; `mirror.md` once read the same pattern in
+  six sampler runs as real and was wrong. An excess of a few parts in ten million is not excluded.
+- None of the runs came near the edge of its board or had an asymmetric return.
+
+So the guess has now been tested, for three shares of R's, to about one part in a million of all
+steps against a value that needs no sampling. It is still a test.
 
 ## 9. The statements, for a machine
 
@@ -755,6 +823,10 @@ repository to decide.
   a power law.
 - The numbers of section 6 for the second order are the fifth and sixth instances' own and are not
   in a data file here.
+- The exact count of section 8 is one instance's work, tested by its own tests and not refereed.
+  I read its report in part. Its twelve digits rest on an extrapolation that is not proved, and
+  section 8 was written after the last referee had reported, so nobody has checked that section
+  but me.
 - The tests check statements on runs of 30,000 steps of a slow ant and the long runs check them
   to 10¹⁰; neither is a proof, and for the theorems that were proved they could only have found
   an error, which they did not. Not tested here at all: that the count's reads thin out ring by

@@ -14,6 +14,10 @@ All are the work of instances of Claude; none has been read by a person.
   the home share of the ant and of the count agree to first order; what the second order depends on.
 - [`referee-3.md`](referee-3.md): a sixth instance's report on that. No fatal error; one small gap in an error
   term, repaired; one corollary to be reworded.
+- [`count-report.md`](count-report.md): the instance that computed the count's shares of time to twelve digits,
+  with a transfer matrix, on what it did and how far it trusts it.
+- [`referee-final.md`](referee-final.md): a seventh instance's report on `attempt.md` itself and on the dated
+  additions elsewhere, before its sixteen corrections were made.
 - [`reader.md`](reader.md): an instance's reading of the three TurmiteLean notes of 31 December 2026 against
   `docs/mirror.md`, which the dated corrections there are based on.
 
