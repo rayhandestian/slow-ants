@@ -596,10 +596,16 @@ rule with as many L's as R's; it has runs of length 2 and is not a shorter rule 
   process, for the reason given in the next part: in both, a cell on an even colour
   shows an R with chance one half. Their numbers are alike (231 to 269 thousand cells at
   10⁹ steps against 263 and 274 thousand). The two ants are not alike: 388,246 cells
-  against 236,104, and 5,394,592 returns against 6,141,883. So at the critical point the
-  count, as either redraw samples it, gives the rate at which these ants spread and not
-  the amount, and the guess of this note cannot hold there as it stands, since one count
-  would have to fit two ants that differ.
+  against 236,104, and 5,394,592 returns against 6,141,883. The difference is steady.
+  At 10⁶, 10⁷, 10⁸ and 10⁹ steps the ant of `RRLL` has read 1.63, 1.63, 1.65 and 1.64
+  times as many cells as the other, and the other has made 1.12, 1.13, 1.14 and 1.14
+  times as many returns. So at the critical point the count, as either redraw samples
+  it, gives the rate at which these two ants spread and not the amount, and the guess of
+  this note cannot hold there as it stands, since one count would have to fit two ants
+  that differ. A possible reason, not tested: cells near the edge of the visited region
+  have been read only a few times, and what an ant shows there is the first letters of
+  its rule in order, which the count knows nothing of; away from the critical point that
+  edge is far from home and seldom reached, and at it nothing is far.
 
 ### Away from the critical point, only the share of R's matters
 
@@ -637,11 +643,15 @@ R's too. `mirror_shares.py` runs sixteen ants for 10⁹ steps each, in four fami
 
 Within each family the share of time at home agrees to between 3 and 14 parts in a
 million, and the share of steps that are returns to between 2 and 3 parts in a million.
-That holds across rules that are different ants: `RRRRLLRRLL` and `RRRRRRLLLL` take the
-same turns only until a cell is visited for the fifth time, and they end at 0.247787 and
-0.247786. It holds for `RRRRRRRRLLLL`, which it had to (it is `RRRRLL` after half as many
-steps). And it holds for three rules with runs of 4 and 6, a kind this note had not
-tried.
+How much of a test that is depends on the pair. Eight of the sixteen are a rule already
+in the table begun at another pair of its letters, which is the same ant set down on a
+board of another uniform colour: a different walk, and a weaker test. `RRRRRRRRLLLL` had
+to agree (it is `RRRRLL` after half as many steps). That leaves three comparisons
+between different rules, one in each family but the second: `RRRRLL` with
+`RRRRRRLLRRLL` (0.370744 and 0.370731), `RRLLRRLLLL` with `RRRRLLLLLL` (0.134003 and
+0.134008), and `RRRRLLRRLL` with `RRRRRRLLLL` (0.247787 and 0.247786). The two ants of
+that last pair take the same turns only until a cell is visited for the fifth time. Two
+of the three pairs involve a rule with runs of 4 and 6, a kind this note had not tried.
 
 Against the redraws, eight runs each at 10⁹ steps:
 
@@ -653,8 +663,9 @@ Against the redraws, eight runs each at 10⁹ steps:
 | `RRRRLLRRLL` | 6 in 10 | 0.247787 | 0.247747, 0.000042 | 0.247733, 0.000050 | 0.073252 | 0.073244, 0.000012 | 0.073236, 0.000014 |
 
 The ant is within one spread of the eight runs in every case; taking it as a ninth run,
-t is between −0.01 and +1.14 for all sixteen comparisons. So no difference between the
-ant and either redraw shows at this length. The comparison is no sharper than about 5
+t is between −0.01 and +1.14 in all sixteen cases (four rules, two redraws, two shares;
+they are not independent of each other). So no difference between the ant and either
+redraw shows at this length. The comparison is no sharper than about 5
 parts in 100,000, which is the scatter of the redraw.
 
 - **A suspicion of mine that was wrong.** After two runs of each redraw for `RRRRRRLL`,
@@ -663,8 +674,9 @@ parts in 100,000, which is the scatter of the redraw.
   to 8 parts in 100,000, and their mean is the ant's to the last digit for the walled
   redraw. Two runs had happened to agree.
 - **The ants are steadier than the redraws.** Different ants of a family agree with each
-  other several times better than two runs of the same redraw do (a range of 3 to 14
-  parts in a million against a spread of 23 to 77). The same shows in one ant over time:
+  other several times better than runs of the same redraw do: the three to five ants of
+  a family span 3 to 14 parts in a million, and eight runs of a redraw have a standard
+  deviation of 23 to 77. The same shows in one ant over time:
   `RRRRLL` gives 0.370740, 0.370744 and 0.370734 after 10⁸, 10⁹ and 10¹⁰ steps
   (`data/mirror.json`), where a redraw at 10⁸ steps should scatter by about 0.00015 if
   its scatter shrinks as the square root of the length (that was not measured). I have no
