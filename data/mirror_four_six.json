@@ -1,0 +1,377 @@
+{
+ "predictions": {
+  "C1": "each of the three rules with runs of 4 and 6 reads the colours of a class equally often above the line: chi-square per degree of freedom below 2 (the repeated rules gave ten thousand)",
+  "C2": "on each of the three tables each of them is no farther from a run of the mirror redraw than twice the distance between two such runs"
+ },
+ "steps": 100000000,
+ "rules": {
+  "RRRRLLLLLL": {
+   "runs": [
+    4,
+    6
+   ],
+   "control": false,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7324011,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7324011,
+    "home_share": 0.1340076,
+    "return_share": 0.0732401,
+    "home": 13400756,
+    "above": {
+     "chi2": 5141.274,
+     "dof": 5437,
+     "per_dof": 0.9456
+    },
+    "below": {
+     "chi2": 9988233.462,
+     "dof": 6076,
+     "per_dof": 1643.8831
+    },
+    "colourings": 331
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7322314,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7322313,
+    "home_share": 0.1339808,
+    "return_share": 0.0732231,
+    "home": 13398075,
+    "above": {
+     "chi2": 5330.455,
+     "dof": 5448,
+     "per_dof": 0.9784
+    },
+    "below": {
+     "chi2": 9984096.482,
+     "dof": 6084,
+     "per_dof": 1641.0415
+    },
+    "colourings": 331
+   },
+   "mirror_2": {
+    "colourings": 331
+   },
+   "counted": 331,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.09,
+     "reads below the line": 1.068,
+     "visits near home": 0.896
+    },
+    "ant, mirror 2": {
+     "reads above the line": 1.094,
+     "reads below the line": 1.12,
+     "visits near home": 0.685
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.12,
+     "reads below the line": 1.114,
+     "visits near home": 1.396
+    }
+   }
+  },
+  "RRLLLLLLRR": {
+   "runs": [
+    6,
+    4
+   ],
+   "control": false,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7325450,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7325450,
+    "home_share": 0.1340263,
+    "return_share": 0.0732545,
+    "home": 13402626,
+    "above": {
+     "chi2": 5213.015,
+     "dof": 5447,
+     "per_dof": 0.957
+    },
+    "below": {
+     "chi2": 9990670.755,
+     "dof": 6080,
+     "per_dof": 1643.2024
+    },
+    "colourings": 331
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7323864,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7323863,
+    "home_share": 0.1339548,
+    "return_share": 0.0732386,
+    "home": 13395485,
+    "above": {
+     "chi2": 5562.631,
+     "dof": 5430,
+     "per_dof": 1.0244
+    },
+    "below": {
+     "chi2": 9991513.982,
+     "dof": 6078,
+     "per_dof": 1643.8819
+    },
+    "colourings": 331
+   },
+   "mirror_2": {
+    "colourings": 331
+   },
+   "counted": 331,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.123,
+     "reads below the line": 1.07,
+     "visits near home": 0.936
+    },
+    "ant, mirror 2": {
+     "reads above the line": 1.143,
+     "reads below the line": 1.11,
+     "visits near home": 1.021
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.112,
+     "reads below the line": 1.101,
+     "visits near home": 1.27
+    }
+   }
+  },
+  "RRRRRRLLLL": {
+   "runs": [
+    6,
+    4
+   ],
+   "control": false,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7326098,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7326098,
+    "home_share": 0.2477928,
+    "return_share": 0.073261,
+    "home": 24779276,
+    "above": {
+     "chi2": 4976.616,
+     "dof": 5426,
+     "per_dof": 0.9172
+    },
+    "below": {
+     "chi2": 9990731.42,
+     "dof": 6072,
+     "per_dof": 1645.3774
+    },
+    "colourings": 356
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7327029,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7327029,
+    "home_share": 0.2478331,
+    "return_share": 0.0732703,
+    "home": 24783308,
+    "above": {
+     "chi2": 5461.32,
+     "dof": 5443,
+     "per_dof": 1.0034
+    },
+    "below": {
+     "chi2": 9994456.847,
+     "dof": 6058,
+     "per_dof": 1649.7948
+    },
+    "colourings": 356
+   },
+   "mirror_2": {
+    "colourings": 356
+   },
+   "counted": 356,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.065,
+     "reads below the line": 1.064,
+     "visits near home": 0.813
+    },
+    "ant, mirror 2": {
+     "reads above the line": 1.037,
+     "reads below the line": 1.068,
+     "visits near home": 1.016
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.126,
+     "reads below the line": 1.118,
+     "visits near home": 1.272
+    }
+   }
+  },
+  "RRLLRRLLLL": {
+   "runs": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "control": true,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7323268,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7323268,
+    "home_share": 0.1339734,
+    "return_share": 0.0732327,
+    "home": 13397340,
+    "above": {
+     "chi2": 5334.367,
+     "dof": 5428,
+     "per_dof": 0.9827
+    },
+    "below": {
+     "chi2": 9990206.76,
+     "dof": 6085,
+     "per_dof": 1641.776
+    },
+    "colourings": 331
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7322925,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7322924,
+    "home_share": 0.1339936,
+    "return_share": 0.0732292,
+    "home": 13399359,
+    "above": {
+     "chi2": 5605.492,
+     "dof": 5429,
+     "per_dof": 1.0325
+    },
+    "below": {
+     "chi2": 9989425.239,
+     "dof": 6049,
+     "per_dof": 1651.4176
+    },
+    "colourings": 331
+   },
+   "mirror_2": {
+    "colourings": 331
+   },
+   "counted": 331,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.046,
+     "reads below the line": 1.025,
+     "visits near home": 0.729
+    },
+    "ant, mirror 2": {
+     "reads above the line": 1.078,
+     "reads below the line": 1.067,
+     "visits near home": 1.17
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.132,
+     "reads below the line": 1.131,
+     "visits near home": 1.961
+    }
+   }
+  },
+  "RRRRLLRRLL": {
+   "runs": [
+    4,
+    2,
+    2,
+    2
+   ],
+   "control": true,
+   "ant": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7325592,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7325592,
+    "home_share": 0.2478095,
+    "return_share": 0.0732559,
+    "home": 24780948,
+    "above": {
+     "chi2": 5241.407,
+     "dof": 5421,
+     "per_dof": 0.9669
+    },
+    "below": {
+     "chi2": 9990132.306,
+     "dof": 6037,
+     "per_dof": 1654.8173
+    },
+    "colourings": 356
+   },
+   "mirror_1": {
+    "steps": 100000000,
+    "edge": false,
+    "returns": 7328101,
+    "asymmetric": 0,
+    "up_elsewhere": 0,
+    "down": 7328101,
+    "home_share": 0.2478019,
+    "return_share": 0.073281,
+    "home": 24780192,
+    "above": {
+     "chi2": 5452.236,
+     "dof": 5441,
+     "per_dof": 1.0021
+    },
+    "below": {
+     "chi2": 9993425.953,
+     "dof": 6085,
+     "per_dof": 1642.305
+    },
+    "colourings": 356
+   },
+   "mirror_2": {
+    "colourings": 356
+   },
+   "counted": 356,
+   "distance": {
+    "ant, mirror 1": {
+     "reads above the line": 1.009,
+     "reads below the line": 1.04,
+     "visits near home": 0.689
+    },
+    "ant, mirror 2": {
+     "reads above the line": 1.112,
+     "reads below the line": 1.141,
+     "visits near home": 1.522
+    },
+    "mirror 1, mirror 2": {
+     "reads above the line": 1.178,
+     "reads below the line": 1.121,
+     "visits near home": 1.763
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "C1": true,
+  "C2": true
+ }
+}
