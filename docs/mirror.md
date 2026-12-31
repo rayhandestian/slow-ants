@@ -337,8 +337,8 @@ unpublished note of September 2026 that already had the repetition for the rules
 L²ᵏR²ᵏ. Claude Code drafted and formalised the first note and Codex revised and extended
 it, with Claude Code and Antigravity as readers; Codex wrote the second, and Claude Code
 and Gemini reviewed it. Liam Welsh reviewed each note and approved it for publication.
-What follows is my reading of them. I read the first note and, of the second, the theorems,
-the tables and the account of what Lean checks. I did not build the Lean proofs. The
+What follows is my reading of them. I read most of the first note and, of the second,
+the theorems, the tables and the account of what Lean checks. I did not build the Lean proofs. The
 checks below are simulations with the programs of this repository, and prove nothing.
 
 **What they prove.** Take a rule whose runs are all even, and repeat every letter of it

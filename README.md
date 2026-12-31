@@ -774,7 +774,7 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   corrected text was not checked again.
 - **The paragraphs dated 31 December** report two notes of Liam Welsh's TurmiteLean
   project, which by their own account were written and proved by AI models (Claude Code,
-  Codex) and reviewed and approved by him. I read the first note and part of the second,
+  Codex) and reviewed and approved by him. I read most of the first note and part of the second,
   and did not build the Lean. The comparison in `dilation_check.py` and the tests that
   go with it are mine, and so is the reading of what the theorems mean for the tables
   here. Another instance checked those paragraphs against the two notes and the data. It
@@ -928,8 +928,8 @@ detail, and leads that were not re-checked, are in
   the same ant taking each loop k times, and decides for which rules the crossing counts
   suggested there are conserved. The second proves the exact number of colourings that
   the repeats of `RRRRLL` and of `RRLL` show around home, 296 for `RRRRRRRRLLLL`. Both
-  are reported under [The mirror](#the-mirror). The first note and part of the second
-  were read; the Lean was not built.
+  are reported under [The mirror](#the-mirror). Most of the first note and part of the
+  second were read; the Lean was not built.
 
 ## Licence
 

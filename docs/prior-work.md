@@ -157,7 +157,7 @@ Read directly:
   repository and to Josh Miller, and the open question "Does the ant RRRLL settle to
   22.24% of its time at home?", with its own measurement of 22.241% over 6 × 10⁹ steps.
 - Liam Welsh's TurmiteLean project, <https://github.com/lcww1/turmite-lean> (commit
-  `57320f7`, 31 December 2026), two notes with Lean 4 proofs. Read: all of the first
+  `57320f7`, 31 December 2026), two notes with Lean 4 proofs. Read: most of the first
   note; of the second, the theorems, the tables and the account of what Lean checks. The
   Lean was not built.
   - *Exact lap repetition for generalised Langton's ants with even runs* (Draft 4, 30
