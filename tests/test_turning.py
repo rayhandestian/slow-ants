@@ -1,0 +1,141 @@
+"""Laws of the paired ant that follow from the turning of its loops (docs/attempt.md).
+
+Most of these are theorems there; the tests check them on a slow reference ant and check the fast
+program against the slow one.
+"""
+from fractions import Fraction
+
+import pytest
+
+import mirror
+import turning
+
+PAIRED = ["RRLL", "RRRRLL", "RRRRRRLL", "RRLLRRLLLL", "RRRRLLRRLL", "RRLLRR", "RRLLLL", "RRRRLLLL", "RRRRRRLLRRLL"]
+STEPS = 30000
+
+
+@pytest.fixture(scope="module")
+def facts():
+    return {rule: turning.lap_facts(rule, STEPS) for rule in PAIRED}
+
+
+def test_delta_is_the_least_average_turn_of_a_cell_over_its_first_reads():
+    assert turning.delta("RRRRLL") == Fraction(1, 3)
+    assert turning.delta("RRRRRRLL") == Fraction(1, 2)
+    assert turning.delta("RRRRRRLLRRLL") == Fraction(1, 3)
+    assert turning.delta("RRRRLLRRLL") == Fraction(1, 5)
+    assert turning.delta("RRRRRRLLLL") == Fraction(1, 5)
+
+
+def test_delta_is_none_unless_every_prefix_has_more_of_the_first_letter():
+    for rule in ["RRLL", "RRLLRR", "RRLLRRLLLL", "RRLLLL", "RRRRLLLL", "RRRRLLLLRR"]:
+        assert turning.delta(rule) is None
+
+
+def test_delta_wants_letters_in_pairs():
+    with pytest.raises(ValueError):
+        turning.delta("RRRLL")
+    with pytest.raises(ValueError):
+        turning.delta("RLLR")
+
+
+def test_drift_and_the_most_a_cell_can_be_off_it():
+    # RRRRLL: sums 1 2 3 4 3 2 against k/3
+    assert turning.drift("RRRRLL") == Fraction(1, 3)
+    assert turning.most_off("RRRRLL") == Fraction(4) - Fraction(4, 3)
+    assert turning.drift("RRLL") == 0
+    assert turning.most_off("RRLL") == 2
+    assert turning.drift("RRLLLL") == Fraction(-1, 3)
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_a_lap_turns_four_right_angles_clockwise_if_it_comes_down_on_the_right_and_four_the_other_way_if_on_the_left(rule, facts):
+    assert len(facts[rule]) > 100
+    for lap in facts[rule]:
+        assert lap["down"] % 2 == 1
+        assert lap["turning"] == (4 if lap["down"] > 0 else -4)
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_a_lap_crosses_the_line_downward_once(rule, facts):
+    assert all(lap["crossings"] == 1 for lap in facts[rule])
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_laps_come_in_pairs_that_come_down_through_the_same_side(rule, facts):
+    laps = facts[rule]
+    for first, second in zip(laps[0::2], laps[1::2]):
+        assert first["down"] == second["down"]
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_the_three_cell_pattern_never_occurs_at_a_return(rule, facts):
+    assert all(lap["z"] == 0 for lap in facts[rule])
+
+
+def test_the_three_cell_pattern_is_not_always_even_for_an_ant_whose_letters_are_not_in_pairs():
+    assert any(lap["z"] for lap in turning.lap_facts("RRRLL", STEPS))
+
+
+@pytest.mark.parametrize("rule", ["RRRRLL", "RRRRRRLL", "RRRRLLRRLL", "RRRRRRLLRRLL"])
+def test_net_laps_are_at_least_delta_times_a_quarter_of_the_steps_at_every_return(rule, facts):
+    d, steps, net = turning.delta(rule), 0, 0
+    for lap in facts[rule]:
+        steps += lap["length"]
+        net += 1 if lap["down"] > 0 else -1
+        assert 4 * net >= d * steps
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_net_laps_are_the_drift_times_a_quarter_of_the_steps_up_to_the_cells_visited(rule, facts):
+    steps, net, seen = 0, 0, set()
+    for lap in facts[rule]:
+        steps += lap["length"]
+        net += 1 if lap["down"] > 0 else -1
+        seen |= lap["cells"]
+        assert abs(4 * net - turning.drift(rule) * steps) <= turning.most_off(rule) * len(seen)
+
+
+@pytest.mark.parametrize("rule", ["RRRRLL", "RRRRRRLL", "RRRRLLRRLL"])
+def test_reads_beyond_each_distance_shrink_by_theta(rule):
+    out = turning.run(rule, [10**6], side=256)[-1]
+    theta = 8 / (8 + turning.delta(rule))
+    beyond = turning.beyond(out["reads_by_distance"])
+    assert beyond[0] * 2 == out["steps"]
+    for nearer, farther in zip(beyond, beyond[1:]):
+        assert farther <= theta * nearer
+
+
+@pytest.mark.parametrize("rule", PAIRED)
+def test_the_program_counts_what_the_slow_ant_counts(rule, facts):
+    laps = facts[rule]
+    steps = sum(lap["length"] for lap in laps)
+    out = turning.run(rule, [steps], side=256)[-1]
+    assert out["steps"] == steps
+    assert out["laps"] == len(laps)
+    assert out["right"] == sum(1 for lap in laps if lap["down"] > 0)
+    assert out["left"] == sum(1 for lap in laps if lap["down"] < 0)
+    assert out["bad_turning"] == out["bad_pairs"] == out["bad_crossings"] == out["pattern"] == 0
+    cells = set().union(*(lap["cells"] for lap in laps))
+    assert out["cells"] == len(cells)
+    by_distance = {}
+    for lap in laps:
+        for x, y, _ in lap["path"]:
+            if y <= 0:
+                r = max(x - 1, -x, -y)
+                by_distance[r] = by_distance.get(r, 0) + 1
+    assert out["reads_by_distance"] == [by_distance.get(r, 0) for r in range(max(by_distance) + 1)]
+    assert out["radius"] == max(by_distance)
+    rights = sum(1 for lap in laps for turn in lap["turns"] if turn == 1)
+    assert out["right_turns"] == rights
+
+
+def test_the_program_reports_at_the_first_return_at_or_after_each_checkpoint():
+    rows = turning.run("RRRRLL", [1000, 5000], side=128)
+    assert [row["checkpoint"] for row in rows] == [1000, 5000]
+    assert 1000 <= rows[0]["steps"] < 1100 and 5000 <= rows[1]["steps"] < 5200
+
+
+def test_the_program_sees_an_ant_whose_laps_break_the_laws():
+    out = turning.run("RRRLL", [20000], side=256)[-1]
+    assert out["bad_pairs"] > 0 or out["bad_turning"] > 0 or out["bad_crossings"] > 0 or out["pattern"] > 0
