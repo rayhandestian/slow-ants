@@ -15,7 +15,10 @@ to the rules it left out, did so (Theorem 10), and a fourth refereed that; a fif
 rules with rare L's (section 6), and a sixth refereed that. I have checked the
 proofs of sections 1 and 2 line by line and rewritten them here in my own words; the tests and long runs named in each section are mine, and so are the closed boxes of section 5; a
 seventh instance then checked this text against the data, the records and the sources, and its
-sixteen corrections are made (section 10). No human and no proof assistant has checked any of it. The notes and the referees' reports
+sixteen corrections are made (section 10). Two more did work that is reported here and not
+refereed: one computed the count without sampling (section 8), and one read the three TurmiteLean
+notes of 31 December for the corrections in `mirror.md`. No human and no proof assistant has
+checked any of it. The notes and the referees' reports
 are in [`attempt/`](attempt/) as they were written.
 
 ## The short version
@@ -34,8 +37,8 @@ are in [`attempt/`](attempt/) as they were written.
   definition does.
 - **Proved: the ant stays near home.** For every rule in pairs that does not have as many L's as
   R's, the ant has been no farther from home after S steps than a constant times log S, and has
-  read at most a constant times log² S cells. Measured, ten billion steps of `RRRRLL` read 1,534
-  cells. If every beginning of the pair letters has more R's than L's (`RRRRLL`, `RRRRRRLL`,
+  visited at most a constant times log² S cells. Measured, in ten billion steps `RRRRLL` visited
+  1,534 cells. If every beginning of the pair letters has more R's than L's (`RRRRLL`, `RRRRRRLL`,
   `RRRRLLRRLL` and others) there is more: the time spent farther than r from home is at most
   θ^(r+1) of all the time, with θ < 1 given by the rule. For `RRRRLL`, `RRRRRRLL` and their like
   this was known: others had proved it in Lean, by another argument, before this note (section 2,
@@ -60,8 +63,16 @@ are in [`attempt/`](attempt/) as they were written.
   ant from the blank board runs round a cycle, and everything can be counted exactly. In a strip
   one row deep the blank board's cycle has exactly the count's shares of time at home and of
   returns, for every rule and width tried. In deeper boxes it does not: it is off by 7 × 10⁻⁴ for
-  `RRRRLL` in a box 4 by 2, and by between 2 × 10⁻⁷ and 7 × 10⁻⁶ in the four boxes of twelve
-  cells tried.
+  `RRRRLL` in a box 4 by 2, and by between 2 × 10⁻⁷ and 7 × 10⁻⁶ in the boxes of twelve cells
+  tried (two boxes, two rules).
+- **Proved: the share of time at home, to first order, for long rules.** For the rules with a
+  pairs of R's and one pair of L's, the ant's share of time at home and the count's both lie
+  within 10.5/(a(a + 1)) of 1 − 2/(a + 1). At the next order the proof stops at a named place
+  (section 6).
+- **Measured, harder than before.** An instance computed the count's shares without sampling:
+  0.3707339809 of the time at home for a share of R's of 2/3, to twelve digits by its own
+  estimate. Six ants run to 10¹¹ steps are within 4 × 10⁻⁸ to 1.8 × 10⁻⁶ of the count's values,
+  all six above them (section 8).
 
 ## 0. Setting
 
