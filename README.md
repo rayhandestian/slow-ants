@@ -621,23 +621,35 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   still agree with that count and its colours do not: around home it shows 296 of 524
   colourings. More is conserved there, and the count that goes with it has not been
   tried.
-- **Why not, proved by others** (added 31 December 2026). Liam Welsh's TurmiteLean
+- **What those ants are, proved by others** (added 31 December 2026). Liam Welsh's TurmiteLean
   project, [lcww1/turmite-lean](https://github.com/lcww1/turmite-lean), took up that
   last point and proved in Lean that if every letter of an all-even rule is repeated k
   times, the new ant goes round each loop of the old one k times in succession, through
   the same cells, and leaves every colour k times as large. So `RRRRRRRRLLLL` is the ant
   of `RRRRLL` taking every loop twice. Its positions are those of `RRRRLL` exactly. Its
-  colours are fixed by the loops of `RRRRLL`, which is why no count over the states of
-  the 12-letter rule fitted them: the count for it is that of `RRRRLL`, carried along.
+  colours are fixed by the loops of `RRRRLL` (their formula), which is why the count over
+  the mirror-symmetric states of the 12-letter rule did not fit them. If `RRRRLL` follows
+  its own count, as guessed above, the longer ant follows that count carried along; that
+  image was not computed or compared here.
   A second note of theirs proves that it shows exactly 296 colourings around home, ever.
   `dilation_check.py` compares the pairs of ants with the programs here: every loop
-  of `RRRRLL` taken twice in the 30,690 loops compared, every count at matching returns
-  exactly doubled, and the 296th colouring first seen at step 29,676, as their note has
-  it. The
+  of `RRRRLL` taken twice in the 30,690 loops compared; at matching returns the steps at
+  home, the returns and the visits to each cell near the start exactly doubled, and the
+  cells read the same; and the 296th colouring first seen at step 29,676, as their note
+  has it. The
   same theorem makes `RRRRLLLL`, which [`docs/mirror.md`](docs/mirror.md) ran as a
   second rule with as many L's as R's, the ant of `RRLL` over again. Their theorems are
   theirs; I did not build the Lean, and the details are in
   [`docs/mirror.md`](docs/mirror.md#since-then-each-of-these-ants-is-a-shorter-one-going-round-every-loop-several-times).
+- **A correction, and a limit of the randomised ant** (31 December 2026). For the two
+  rules with as many L's as R's in `mirror_fours.py`, the randomised ant had left the
+  board after 6 million and 0.4 million steps, and [`docs/mirror.md`](docs/mirror.md) had
+  compared it with the ant at 10⁸ steps without saying so. It is corrected there.
+  `mirror_escape.py` shows that this is what the randomised ant does for such rules: on
+  a board 8,192 cells wide the one for `RRLL` is gone within 4.5 and 10.2 million steps,
+  having read millions of cells, where the ant itself reads 101,070 in 10⁸ steps. So at
+  the critical point the randomised ant is no model of the ant, and the count above is
+  untested there.
 - **Why they looked like Potts ants and were not: a proposal.** By Opus's derivation,
   which is not checked here, the mirror-symmetric count is the same 4-state Potts model
   on a half-plane, with home on its boundary. The threshold and the row factor would
@@ -765,7 +777,9 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   Codex) and reviewed and approved by him. I read the first note and part of the second,
   and did not build the Lean. The comparison in `dilation_check.py` and the tests that
   go with it are mine, and so is the reading of what the theorems mean for the tables
-  here. Nobody checked those paragraphs.
+  here. Another instance checked those paragraphs against the two notes and the data. It
+  found no wrong number and a dozen faults of wording and attribution, which are
+  corrected; the corrected text was not checked again.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files. The code in
@@ -783,8 +797,8 @@ use grids 2¹⁵ cells wide), and 4 GiB for the one command below at `LOG2SIDE` 
 of it is never touched. Times are for the
 two-core machine this was made on. The last full run of this list, from a clean copy,
 reproduced every stored file in `data/` and `figures/` byte for byte. That was in
-November. The six commands added in December (`reads_check.py`, `reads_home.py`,
-`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`) were each run in the working copy and in a fresh
+November. The seven commands added in December (`reads_check.py`, `reads_home.py`,
+`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`, `mirror_escape.py`) were each run in the working copy and in a fresh
 clone, with identical numbers; the rest of the list was not rerun then.
 
     make test                              # build the six C programs, run the tests (seconds)
@@ -802,6 +816,7 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 mirror_critical.py             # all-even rules with as many L's as R's, to 10^10 steps (6 minutes)
     python3 mirror_fours.py                # all-even rules whose runs are multiples of 4 (seconds)
     python3 dilation_check.py              # those rules against the shorter rules they repeat (3 minutes)
+    python3 mirror_escape.py               # the randomised ant of rules with as many L's as R's leaves the board (seconds)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census
@@ -907,11 +922,12 @@ detail, and leads that were not re-checked, are in
   steps gives 22.2421%.
 - Liam Welsh's TurmiteLean project,
   [lcww1/turmite-lean](https://github.com/lcww1/turmite-lean): two notes with Lean
-  proofs, of 30 and 31 December, that take up the limit and the lead reported in
-  [`docs/mirror.md`](docs/mirror.md). The first proves that an all-even rule with every
-  letter repeated k times gives the same ant taking each loop k times, and decides for
-  which rules the crossing counts suggested there are conserved. The second proves the
-  exact number of colourings such ants show around home, 296 for `RRRRRRRRLLLL`. Both
+  proofs, dated 30 and 31 December, that take up the limit and the lead reported in
+  [`docs/mirror.md`](docs/mirror.md). The first, which extends an earlier note of the
+  same programme, proves that an all-even rule with every letter repeated k times gives
+  the same ant taking each loop k times, and decides for which rules the crossing counts
+  suggested there are conserved. The second proves the exact number of colourings that
+  the repeats of `RRRRLL` and of `RRLL` show around home, 296 for `RRRRRRRRLLLL`. Both
   are reported under [The mirror](#the-mirror). The first note and part of the second
   were read; the Lean was not built.
 

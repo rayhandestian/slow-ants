@@ -1,0 +1,161 @@
+{
+ "steps": 100000000,
+ "rules": {
+  "RRLL": {
+   "ant": {
+    "steps_run": 100000000,
+    "reached_the_edge": false,
+    "returns": 783430,
+    "cells": 101070,
+    "colourings": 55
+   },
+   "redraw": {
+    "side 2048, seed 1": {
+     "steps_run": 1734177,
+     "reached_the_edge": true,
+     "returns": 3971,
+     "cells": 283786,
+     "colourings": 55
+    },
+    "side 2048, seed 2": {
+     "steps_run": 261678,
+     "reached_the_edge": true,
+     "returns": 61,
+     "cells": 174019,
+     "colourings": 27
+    },
+    "side 8192, seed 1": {
+     "steps_run": 4454402,
+     "reached_the_edge": true,
+     "returns": 3971,
+     "cells": 2098963,
+     "colourings": 55
+    },
+    "side 8192, seed 2": {
+     "steps_run": 10214594,
+     "reached_the_edge": true,
+     "returns": 687,
+     "cells": 5044687,
+     "colourings": 54
+    }
+   }
+  },
+  "RRRRLLLL": {
+   "ant": {
+    "steps_run": 100000000,
+    "reached_the_edge": false,
+    "returns": 877062,
+    "cells": 66984,
+    "colourings": 130
+   },
+   "redraw": {
+    "side 2048, seed 1": {
+     "steps_run": 6006359,
+     "reached_the_edge": true,
+     "returns": 25457,
+     "cells": 1079215,
+     "colourings": 220
+    },
+    "side 2048, seed 2": {
+     "steps_run": 1926847,
+     "reached_the_edge": true,
+     "returns": 2821,
+     "cells": 643199,
+     "colourings": 214
+    },
+    "side 8192, seed 1": {
+     "steps_run": 8250294,
+     "reached_the_edge": true,
+     "returns": 25457,
+     "cells": 2575896,
+     "colourings": 220
+    },
+    "side 8192, seed 2": {
+     "steps_run": 3833107,
+     "reached_the_edge": true,
+     "returns": 2821,
+     "cells": 1912741,
+     "colourings": 214
+    }
+   }
+  },
+  "RRRRRRLLLLLL": {
+   "ant": {
+    "steps_run": 100000000,
+    "reached_the_edge": false,
+    "returns": 937794,
+    "cells": 53162,
+    "colourings": 201
+   },
+   "redraw": {
+    "side 2048, seed 1": {
+     "steps_run": 414318,
+     "reached_the_edge": true,
+     "returns": 1519,
+     "cells": 161390,
+     "colourings": 446
+    },
+    "side 2048, seed 2": {
+     "steps_run": 150145,
+     "reached_the_edge": true,
+     "returns": 263,
+     "cells": 77042,
+     "colourings": 318
+    },
+    "side 8192, seed 1": {
+     "steps_run": 4327910,
+     "reached_the_edge": true,
+     "returns": 5407,
+     "cells": 2269226,
+     "colourings": 486
+    },
+    "side 8192, seed 2": {
+     "steps_run": 2752010,
+     "reached_the_edge": true,
+     "returns": 5179,
+     "cells": 1373847,
+     "colourings": 486
+    }
+   }
+  },
+  "RRRRLL": {
+   "ant": {
+    "steps_run": 100000000,
+    "reached_the_edge": false,
+    "returns": 10194853,
+    "cells": 862,
+    "colourings": 131
+   },
+   "redraw": {
+    "side 2048, seed 1": {
+     "steps_run": 100000000,
+     "reached_the_edge": false,
+     "returns": 10191148,
+     "cells": 1360,
+     "colourings": 131
+    },
+    "side 2048, seed 2": {
+     "steps_run": 100000000,
+     "reached_the_edge": false,
+     "returns": 10197546,
+     "cells": 1168,
+     "colourings": 131
+    },
+    "side 8192, seed 1": {
+     "steps_run": 100000000,
+     "reached_the_edge": false,
+     "returns": 10191148,
+     "cells": 1360,
+     "colourings": 131
+    },
+    "side 8192, seed 2": {
+     "steps_run": 100000000,
+     "reached_the_edge": false,
+     "returns": 10197546,
+     "cells": 1168,
+     "colourings": 131
+    }
+   }
+  }
+ }
+}

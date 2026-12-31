@@ -177,12 +177,16 @@ Read directly:
     around home that [`mirror.md`](mirror.md) reported out of 524 are all there will ever
     be, and all occur within the first 29,680 steps. Exact counts likewise of 130 for
     `RRRRLLLL` and 201 for `RRRRRRLLLLLL`; an upper bound of 284 for `RRRRLLLLLLLL`; and
-    a proof that the number grows in proportion to k.
+    a proof that the number grows linearly in k (between k and 32n²k for a base rule of
+    n letters).
 
-  Both notes say that AI models (Claude Code, Codex; Gemini as a reviewer) did the
-  mathematics, the Lean and the writing, and that Liam Welsh reviewed and approved them
-  for publication. The thread thanks this repository for the lead and for the puzzle of
-  the 296; both came from the instance that refereed [`mirror.md`](mirror.md).
+  Both notes say that AI models drafted, formalised and wrote them, on earlier results
+  of the programme (Claude Code and Codex for the first, with Claude Code and Antigravity
+  as readers; Codex for the second, with Claude Code and Gemini as reviewers), and that
+  Liam Welsh reviewed and approved them for publication. The second thanks this
+  repository "for the mirror analysis, the corner observable and the experimental
+  puzzle"; the first credits the crossing-count question. Both the question and the
+  puzzle came from the instance that refereed [`mirror.md`](mirror.md).
   [`mirror.md`](mirror.md) reports the notes and checks them in simulation.
 
 Named in the same discussion (<https://github.com/nasqret/langton/issues/1>) and not read
