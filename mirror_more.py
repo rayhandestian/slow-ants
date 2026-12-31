@@ -1,6 +1,6 @@
 """More runs of the redraws, after a referee's report on "A redraw with a wall". Writes data/mirror_more.json.
 
-    python3 mirror_more.py               # about 25 minutes
+    python3 mirror_more.py               # about 28 minutes
 
 The referee of that section (docs/mirror.md, Limits) made two points that needed more runs than were there.
 

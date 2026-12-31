@@ -31,8 +31,9 @@ it. Two models worked on it, and they are kept apart below:
   the count over mirror-symmetric states (precisely: over pairs of such a state and a step
   of the loop that follows it). This replaces the README's conjecture for those rules. It
   is supported by the measurements and not proved. On 31 December it was also tried for
-  three rules with runs of 4 and 6, and held, and for two rules with as many L's as R's,
-  where it does not hold as it stands; see "A redraw with a wall".
+  two rules with runs of 4 and 6, and held as far as tried; and for two rules with as
+  many L's as R's, where every share of time tends to zero and it fixes ratios at most.
+  See "A redraw with a wall".
 - **Known not to hold**: the same guess for the rules tried whose runs are all multiples
   of 4, or of 6. A third instance, asked to referee this note, found that. Their
   positions fit and their colours do not; see "Where it stops".
@@ -454,7 +455,7 @@ with a run of length 2 (as that stood when this was written; see the note under 
 conjecture). A rule that is a shorter all-even rule with every letter repeated
 inherits the shorter rule's ant, and with it whatever that ant follows. All-even rules of
 neither kind were not tried here: runs of 4 and 6, say, or `RLLLLRRR`, whose runs are
-multiples of 4 but which begins inside one. (Three rules with runs of 4 and 6 were tried
+multiples of 4 but which begins inside one. (Two rules with runs of 4 and 6 were tried
 later the same day, and follow the count as far as tried: see "A redraw with a wall".)
 
 ## At the critical point
@@ -555,22 +556,24 @@ The redraw treats such a cell like any other of its class and draws its colour a
 random, so past what it has visited it meets a random field and no wall. When the rule
 has as many L's as R's the loops of such a field have no typical size, and one of them
 carries the redraw away; otherwise they are small, and the difference did not show in
-the tables tried. I have not tested this explanation. (It was tested later the same day,
-and holds: see "A redraw with a wall" below.)
+the tables tried. I have not tested this explanation. (Its first part was tested later
+the same day, and holds: with a wall the redraw stays. See "A redraw with a wall" below.)
 
 What is measured is that for these rules the redraw as built is no model of the ant. So
 the guess of this note is untested at the critical point, and this redraw cannot test
-it. (A redraw with a wall can. It shows that the guess does not hold there as it stands:
-next section.)
+it. (A redraw with a wall stays on the board and can be compared. What comes of that
+is in the next section.)
 
 ## A redraw with a wall, and what depends only on the share of R's
 
 Added on 31 December 2026, later the same day. The paragraphs just above ended on an
-explanation that was not tested. This section tests it, and the test led to two more
-measurements. Three scripts, each with its predictions written into it and committed
+explanation that was not tested. This section tests it, and the test led to more
+measurements. Four scripts, each with its predictions written into it and committed
 before it was run (`mirror_walled.py` at `d3dce3e`, `mirror_shares.py` at `9bc39d3`,
-`mirror_four_six.py` at `268e96c`). Ten predictions held and two failed; both failures
-are reported below.
+`mirror_four_six.py` at `268e96c`, `mirror_more.py` at `da8aa00`). Of fourteen
+predictions eleven held and three failed, and the three are reported below. A fifth
+instance refereed the first version of this section. Its report changed several of the
+conclusions, and `mirror_more.py` was run because of it; what it found is under Limits.
 
 ### The wall
 
@@ -582,9 +585,10 @@ start exactly, over 30,000 steps of three rules. It follows the program line for
 so it is a second writing of the same thing and not a second definition.
 
 For rules with as many L's as R's the mirror redraw walked off a board 8,192 cells wide
-after between 2.8 and 10.2 million steps. The walled redraw does not. No run below reached the edge of
-that board in 10⁹ steps, and none had an asymmetric return. `RRRRLLRRLLLL` is a second
-rule with as many L's as R's; it has runs of length 2 and is not a shorter rule repeated.
+after between 2.8 and 10.2 million steps. The walled redraw does not: none of six runs
+to 10⁹ steps, and none of 64 runs to 10⁸, reached the edge of that board, and none had an
+asymmetric return. `RRRRLLRRLLLL` is a second rule with as many L's as R's; it has runs
+of length 2 and is not a shorter rule repeated. The six long runs:
 
 | rule | walker | returns after 10⁸ steps | distinct cells read | returns after 10⁹ steps | distinct cells read |
 |---|---|---|---|---|---|
@@ -597,28 +601,64 @@ rule with as many L's as R's; it has runs of length 2 and is not a shorter rule 
 | `RRRRLLRRLLLL` | walled redraw, seed 1 | 863,904 | 68,774 | 6,033,445 | 263,042 |
 | `RRRRLLRRLLLL` | walled redraw, seed 2 | 867,867 | 68,425 | 5,881,201 | 273,828 |
 
-- **The explanation holds.** Leaving the never-visited cells alone is what keeps the
-  randomised ant in. With the wall it returns and spreads on the scale of the ants, and
-  at about their rate: from 10⁸ to 10⁹ steps the cells read grow by 3.84 and 3.86 for the
-  two ants and by 3.30 to 4.00 for the six walled runs.
-- **But it is not either ant.** At 10⁸ steps the four walled runs for `RRLL` have read
-  30% to 31% fewer cells than the ant, and differ among themselves by under 2%. They
-  have made 6.5% to 12.7% more returns. For `RRRRLLRRLLLL` the two walled runs have read
-  12% more cells than the ant and made 3% fewer returns.
-- **One redraw, two ants.** The walled redraws of the two rules should be the same
-  process, for the reason given in the next part: in both, a cell on an even colour
-  shows an R with chance one half. Their numbers are alike (231 to 269 thousand cells at
-  10⁹ steps against 263 and 274 thousand). The two ants are not alike: 388,246 cells
-  against 236,104, and 5,394,592 returns against 6,141,883. The difference is steady.
-  At 10⁶, 10⁷, 10⁸ and 10⁹ steps the ant of `RRLL` has read 1.63, 1.63, 1.65 and 1.64
-  times as many cells as the other, and the other has made 1.12, 1.13, 1.14 and 1.14
-  times as many returns. So at the critical point the count, as either redraw samples
-  it, gives the rate at which these two ants spread and not the amount, and the guess of
-  this note cannot hold there as it stands, since one count would have to fit two ants
-  that differ. A possible reason, not tested: cells near the edge of the visited region
-  have been read only a few times, and what an ant shows there is the first letters of
-  its rule in order, which the count knows nothing of; away from the critical point that
-  edge is far from home and seldom reached, and at it nothing is far.
+And 32 runs of each rule to 10⁸ steps (`mirror_more.py`), with the spread among them as
+a standard deviation:
+
+| rule | steps | cells read: the ant | 32 walled runs, mean and spread | the ant, in spreads from the mean | returns: the ant | 32 walled runs, mean and spread | in spreads | returns per step at home: the ant | 32 walled runs, mean and spread |
+|---|---|---|---|---|---|---|---|---|---|
+| `RRLL` | 10⁶ | 6,654 | 4,740, 386 | +5.0 | 16,823 | 18,426, 1,261 | -1.3 | 0.3866 | 0.3847, 0.0023 |
+| `RRLL` | 10⁷ | 25,734 | 17,728, 903 | +8.9 | 114,920 | 126,110, 7,553 | -1.5 | 0.3890 | 0.3882, 0.0014 |
+| `RRLL` | 10⁸ | 101,070 | 68,321, 2,688 | +12.2 | 783,430 | 868,028, 34,333 | -2.5 | 0.3900 | 0.3899, 0.0004 |
+| `RRRRLLRRLLLL` | 10⁶ | 4,090 | 4,487, 366 | -1.1 | 18,810 | 19,192, 1,570 | -0.2 | 0.3847 | 0.3842, 0.0030 |
+| `RRRRLLRRLLLL` | 10⁷ | 15,776 | 17,889, 1,003 | -2.1 | 130,122 | 126,372, 7,001 | +0.5 | 0.3882 | 0.3884, 0.0010 |
+| `RRRRLLRRLLLL` | 10⁸ | 61,234 | 67,308, 3,893 | -1.6 | 895,608 | 873,042, 40,538 | +0.6 | 0.3900 | 0.3900, 0.0004 |
+
+- **The wall is what keeps the randomised ant in.** That much of the explanation is
+  tested: 64 walled runs stayed to 10⁸ steps, and the six of them that went on stayed to
+  10⁹, where every run without the wall had left. The rest of it, about loops of every
+  size in a random field, was not tested.
+- **It spreads at about the ants' rate.** From 10⁸ to 10⁹ steps the cells read grow
+  3.84-fold and 3.86-fold for the two ants and between 3.30-fold and 4.00-fold for the
+  six long walled runs.
+- **One redraw for both rules.** Both rules begin with `RR`, so a cell never read shows
+  an R twice in both; and on an even colour a cell shows an R with chance one half in
+  both. By the argument of the next part the two walled redraws are then the same
+  process, and the tests confirm it for 40,000 steps: given the same letters they take
+  the same steps. Their 32 runs are alike as well (68,321 cells with a spread of 2,688
+  at 10⁸ steps, against 67,308 with a spread of 3,893).
+- **Two ants.** The ants of the two rules are not alike: at 10⁹ steps 388,246 cells
+  against 236,104, and 5,394,592 returns against 6,141,883. The difference is steady. At
+  10⁶, 10⁷, 10⁸ and 10⁹ steps the ant of `RRLL` has read 1.63, 1.63, 1.65 and 1.64 times
+  as many cells as the other, and the other has made 1.12, 1.13, 1.14 and 1.14 times as
+  many returns.
+- **The redraw is not the ant of `RRLL`.** That ant has read 40%, 45% and 48% more cells
+  than the mean of the 32 walled runs at the three lengths, which is 5, 9 and 12 spreads,
+  and more than every one of the 32 each time. It has made about 9% fewer returns, fewer
+  than all 32 at 10⁸ steps.
+- **It cannot be told from the ant of `RRRRLLRRLLLL` with 32 runs.** That ant has read
+  9% to 12% fewer cells than the mean, between 1.1 and 2.1 spreads, with two to four of
+  the 32 runs below it; its returns are within 0.6 spreads. It is on the low side at all
+  three lengths, which are not independent of each other.
+- **What does agree for both ants** is a ratio: returns per step at home. At 10⁸ steps
+  it is 0.3900 for each ant, and 0.3899 and 0.3900 for the two sets of walled runs, with
+  a spread of 0.0004; at 10⁹ it is 0.3909 and 0.3908 for the ants and 0.3906 to 0.3910
+  for the six long runs.
+
+So what can be said of the guess of this note at the critical point is this. With as many
+L's as R's every share of time tends to zero, and the guess as stated then fixes ratios
+at most. The one ratio tried agrees. Amounts are another matter: how far an ant has
+spread is not fixed by the share of R's, since two ants with one and the same redraw
+differ by a steady factor of 1.64, and the walled redraw matches one of them within its
+scatter and not the other. A possible reason, not tested: cells near the edge of the
+visited region have been read only a few times, and what an ant shows there is the first
+letters of its rule in order (`RRLL` deals R, R, L, L to every cell without fail), which
+the count knows nothing of. Away from the critical point that edge is seldom reached;
+at it, nothing is far.
+
+The first version of this part said, from the six long runs alone, that the walled runs
+differ among themselves by under 2% and that the redraw "is not either ant". The referee
+ran 120 short runs and showed that the six had happened to agree at 10⁸ steps: 32 runs
+scatter by 4% to 6% there.
 
 ### Away from the critical point, only the share of R's matters
 
@@ -627,9 +667,13 @@ Take a rule whose letters come in pairs from the first letter on: `RRRRLL`, `RRL
 R's) / (length of the rule), the same letter again if the loop comes back to the cell,
 and on a cell of odd colour the letter its class fixes. So its walk should be one and the
 same for all such rules with the same share of R's, whatever their length and
-arrangement. (This is the argument of "Since then" above, where it was tested with
-matched random numbers for a rule and its repeat. Here: the mirror redraw of
-`RRRRRRLLRRLL`, eight runs, has a mean share of time at home 0.000024 above that of
+arrangement; for the walled redraw the rules must also begin with the same letter. The
+argument needs one thing that is observed and not proved: that no cell first read at an
+odd colour is read again in the same loop. It is tested as in "Since then" above: with
+each random number used to pick an R or an L, the redraws of five pairs of such rules,
+with and without the wall, take identical steps for 40,000 steps, and no cell was read
+twice from an odd colour. (A weaker check on the program itself: eight runs of the
+mirror redraw of `RRRRRRLLRRLL` have a mean share of time at home 0.000024 above that of
 `RRRRLL`, which is 0.63 standard errors.)
 
 If the ants follow the count, their positions should then depend only on the share of
@@ -654,19 +698,19 @@ R's too. `mirror_shares.py` runs sixteen ants for 10⁹ steps each, in four fami
 | 6 in 10 | `RRLLRRLLRR` | 2, 2, 2, 4 | the same letters, begun elsewhere | 0.247781 | 0.073253 |
 | 6 in 10 | `RRRRRRLLLL` | 6, 4 | runs of 6 and 4 | 0.247786 | 0.073255 |
 
-Within each family the share of time at home agrees to between 3 and 14 parts in a
-million, and the share of steps that are returns to between 2 and 3 parts in a million.
-How much of a test that is depends on the pair. Eight of the sixteen are a rule already
-in the table begun at another pair of its letters, which is the same ant set down on a
-board of another uniform colour: a different walk, and a weaker test. `RRRRRRRRLLLL` had
-to agree (it is `RRRRLL` after half as many steps). That leaves three comparisons
-between different rules, one in each family but the second: `RRRRLL` with
-`RRRRRRLLRRLL` (0.370744 and 0.370731), `RRLLRRLLLL` with `RRRRLLLLLL` (0.134003 and
-0.134008), and `RRRRLLRRLL` with `RRRRRRLLLL` (0.247787 and 0.247786). The two ants of
-that last pair take the same turns only until a cell is visited for the fifth time. Two
-of the three pairs involve a rule with runs of 4 and 6, a kind this note had not tried.
+Within each family the share of time at home agrees to between 0.000003 and 0.000014,
+and the share of steps that are returns to between 0.000002 and 0.000003. How much of a
+test that is depends on the pair. Eight of the sixteen are a rule already in the table
+begun at another pair of its letters, which is the same ant set down on a board of
+another uniform colour: a different walk, and a weaker test. `RRRRRRRRLLLL` had to agree
+(it is `RRRRLL` after half as many steps). That leaves three comparisons between
+different rules, one in each family but the second: `RRRRLL` with `RRRRRRLLRRLL`
+(0.370744 and 0.370731), `RRLLRRLLLL` with `RRRRLLLLLL` (0.134003 and 0.134008), and
+`RRRRLLRRLL` with `RRRRRRLLLL` (0.247787 and 0.247786). The two ants of that last pair
+take the same turns only until a cell is visited for the fifth time. Two of the three
+pairs involve a rule with runs of 4 and 6, a kind this note had not tried.
 
-Against the redraws, eight runs each at 10⁹ steps:
+Against the redraws, first with eight runs of each at 10⁹ steps:
 
 | rule | R's among its letters | share of steps at home: the ant | walled redraw, mean of 8 and their spread | mirror redraw, mean of 8 and their spread | share that are returns: the ant | walled redraw | mirror redraw |
 |---|---|---|---|---|---|---|---|
@@ -675,35 +719,60 @@ Against the redraws, eight runs each at 10⁹ steps:
 | `RRLLRRLLLL` | 4 in 10 | 0.134003 | 0.133986, 0.000023 | 0.134004, 0.000057 | 0.073250 | 0.073238, 0.000014 | 0.073250, 0.000027 |
 | `RRRRLLRRLL` | 6 in 10 | 0.247787 | 0.247747, 0.000042 | 0.247733, 0.000050 | 0.073252 | 0.073244, 0.000012 | 0.073236, 0.000014 |
 
-The ant is within one spread of the eight runs in every case; taking it as a ninth run,
-t is between −0.01 and +1.14 in all sixteen cases (four rules, two redraws, two shares;
-they are not independent of each other). So no difference between the ant and either
-redraw shows at this length. The comparison is no sharper than about 5
-parts in 100,000, which is the scatter of the redraw.
+By the scatter of single runs nothing shows: the ant is within 1.2 spreads of the eight
+in all sixteen cases (four rules, two redraws, two shares, not independent of each
+other). But that is the wrong yardstick, as the referee pointed out: the ants are
+steadier than single runs, so the comparison should be with the mean of the runs and its
+standard error. By that yardstick the ants of the family of `RRRRLLRRLL` stood 0.00004 to
+0.00005 above both redraws in the share of time at home, 2.6 and 2.9 standard errors,
+and 3.6 in the share of returns against the mirror redraw. I predicted that this gap was
+real. `mirror_more.py` ran forty runs of each redraw for that rule and for `RRRRLL`:
 
-- **A suspicion of mine that was wrong.** After two runs of each redraw for `RRRRRRLL`,
-  all four stood 4 to 6 parts in 100,000 above the ant, the two of each kind about 1 part
-  from each other, and I predicted that the gap was real. With eight runs it is not: the runs scatter by 6
-  to 8 parts in 100,000, and their mean is the ant's to the last digit for the walled
-  redraw. Two runs had happened to agree.
-- **The ants are steadier than the redraws.** Different ants of a family agree with each
-  other several times better than runs of the same redraw do: the three to five ants of
-  a family span 3 to 14 parts in a million, and eight runs of a redraw have a standard
-  deviation of 23 to 77. The same shows in one ant over time:
-  `RRRRLL` gives 0.370740, 0.370744 and 0.370734 after 10⁸, 10⁹ and 10¹⁰ steps
-  (`data/mirror.json`), where a redraw at 10⁸ steps should scatter by about 0.00015 if
-  its scatter shrinks as the square root of the length (that was not measured). I have no
-  proof of this and did not test it further. It is what one would expect if the
-  ant stands to the redraw as a rotor walk stands to a random walk: each cell deals out
-  its letters in a fixed cycle where the redraw draws them at random, and Holroyd and
-  Propp showed for rotor walks that such dealing keeps counts closer to their expected
-  values than chance does (see [`prior-work.md`](prior-work.md)). That is an analogy,
-  not a result about these ants.
-- **The number of distinct cells read is a poor yardstick.** I predicted that the walled
-  redraw would match the ant in it better than the mirror redraw does. For three
-  families it does (for `RRRRLL`: ants 1,052 to 1,322, walled 1,148 to 1,206, mirror
-  1,370 to 1,834). For `RRLLRRLLLL` it does not: ants 3,772 to 4,912, walled 4,874 to
-  7,616, mirror 3,100 to 4,772. The prediction failed.
+| rule | share of steps | the ants of its family: mean, spread | redraw | mean of 40 runs | their spread | standard error of the mean | ants minus mean | in standard errors |
+|---|---|---|---|---|---|---|---|---|
+| `RRRRLLRRLL` | at home | 0.247785, 0.000003 | walled | 0.247781 | 0.000064 | 0.000010 | +0.000004 | +0.37 |
+| `RRRRLLRRLL` | at home | 0.247785, 0.000003 | mirror | 0.247766 | 0.000064 | 0.000010 | +0.000019 | +1.82 |
+| `RRRRLLRRLL` | that are returns | 0.073253, 0.000001 | walled | 0.073252 | 0.000019 | 0.000003 | +0.000001 | +0.33 |
+| `RRRRLLRRLL` | that are returns | 0.073253, 0.000001 | mirror | 0.073248 | 0.000019 | 0.000003 | +0.000006 | +1.91 |
+| `RRRRLL` | at home | 0.370738, 0.000006 | walled | 0.370738 | 0.000052 | 0.000008 | -0.000000 | -0.03 |
+| `RRRRLL` | at home | 0.370738, 0.000006 | mirror | 0.370735 | 0.000053 | 0.000008 | +0.000003 | +0.31 |
+| `RRRRLL` | that are returns | 0.101947, 0.000002 | walled | 0.101948 | 0.000014 | 0.000002 | -0.000001 | -0.28 |
+| `RRRRLL` | that are returns | 0.101947, 0.000002 | mirror | 0.101946 | 0.000015 | 0.000002 | +0.000001 | +0.44 |
+
+The gap is not there. With forty runs the ants and the walled redraw agree in the share
+of time at home to 0.000004 for one rule and 0.0000003 for the other, with a standard
+error of 0.00001, and the mirror redraw is 1.8 and 0.3 standard errors below the ants.
+So for these two rules the ant cannot be told from either redraw at a resolution of
+about 1 part in 100,000 of all steps. For the other two rules there are eight runs only;
+there the ants stand between 0.1 and 2.4 standard errors above the means (the 2.4 is
+`RRLLRRLLLL` against the walled redraw), and that was not followed up.
+
+- **Two suspicions of mine that were wrong.** After two runs of each redraw for
+  `RRRRRRLL`, all four stood 0.00004 to 0.00006 above the ant, the two of each kind about
+  0.00001 from each other, and I predicted that the gap was real. With eight runs it is
+  not: the runs scatter by 0.00006 to 0.00008, and their mean is the ant's to the last
+  digit for the walled redraw. Then the gap for `RRRRLLRRLL` above, which forty runs
+  removed. Both times a few runs had happened to agree. The referee of 25 December had
+  already noted of the first six runs that an offset of a few 10⁻⁵ was not excluded;
+  for two rules it now is, down to about 10⁻⁵.
+- **The ants are steadier than the redraws.** This was already noted above, for
+  `RRRRLL`, from Opus's runs. Here it shows across rules: the three to five ants of a
+  family span 0.000003 to 0.000014 in the share of time at home, where eight runs of a
+  redraw have a standard deviation of 0.000023 to 0.000077. It shows less evenly in one
+  ant over time: from 10⁸ to 10⁹ steps the share moves by 0.000004 for `RRRRLL`, 0.000013
+  for `RRRRRRLL` and 0.000030 for `RRLLRRLLLL` (`data/mirror.json`). I have no proof of
+  it. It is what one would expect if the ant stands to the redraw as a rotor walk stands
+  to a random walk: each cell deals out its letters in a fixed cycle where the redraw
+  draws them at random, and Holroyd and Propp showed for rotor walks that such dealing
+  keeps counts closer to their expected values than chance does (see
+  [`prior-work.md`](prior-work.md)). That is an analogy, not a result about these ants.
+- **The number of distinct cells read is a poor yardstick.** I predicted, for the three
+  rules of `mirror_check.py` with two runs of each redraw, that the walled redraw would
+  be nearer the ant in it than the mirror redraw. It was for two rules and not for
+  `RRLLRRLLLL`, so the prediction failed. The eight runs of `mirror_shares.py` say the
+  same: for `RRRRLL` the ants of the family read 1,052 to 1,322 cells, the walled runs
+  1,148 to 1,206 and the mirror runs 1,370 to 1,834; for `RRLLRRLLLL` the ants read 3,772
+  to 4,912, the walled runs 4,874 to 7,616 and the mirror runs 3,100 to 4,772.
 
 ### Runs of 4 and 6
 
@@ -730,19 +799,23 @@ like the rules with a run of length 2. There are two different rules here, not t
 ### What this changes
 
 - The guess of this note is now tried, and holds as far as tried, for all-even rules
-  that are not a shorter rule repeated and do not have as many L's as R's: in positions
-  for the sixteen rules above, and in what is read for five with a run of length 2
-  (`RRRRLL`, `RRRRRRLL`, `RRLLRRLLLL`, `RRRRRRRRLL`, `RRRRLLRRLL`) and three with runs
-  of 4 and 6.
-- In positions it has a sharper form that needs no randomised ant: among rules whose
-  letters come in pairs, the share of time at home and the share of returns depend only
-  on the share of R's. That is what a count that is uniform within classes implies, and
-  it is how the 4-state Potts model of this note depends on the rule, through the ratio
-  of L's to R's alone.
-- At the critical point it does not hold as it stands (above).
+  whose letters come in pairs from the first letter on, that are not a shorter rule
+  repeated, and that do not have as many L's as R's. In positions: seven different rules
+  in four families (fifteen ants, eight of them one of the seven begun elsewhere). In
+  what is read: five rules with a run of length 2 (`RRRRLL`, `RRRRRRLL`, `RRLLRRLLLL`,
+  `RRRRRRRRLL`, `RRRRLLRRLL`) and two with runs of 4 and 6.
+- Against a randomised ant it holds to about 1 part in 100,000 of all steps in the share
+  of time at home, for the two rules with forty runs.
+- In positions the guess implies something that needs no randomised ant to check: among
+  such rules the share of time at home and the share of returns depend only on the share
+  of R's. That held for the four shares tried, in three comparisons between different
+  rules, to 0.000013 or better. It is how the 4-state Potts model of this note depends on
+  the rule, through the ratio of L's to R's alone.
+- With as many L's as R's the count fixes ratios at most, the one tried agrees, and how
+  far the ant has spread depends on more than the share of R's.
 - Not tried: rules that begin one letter into a pair (`RLLR`), for which the argument
-  about the redraw does not apply as given; and any length beyond 10⁹ steps for the
-  families.
+  about the redraw does not apply as given; other shares of R's; and any length beyond
+  10⁹ steps.
 
 ## Limits
 
@@ -770,11 +843,24 @@ like the rules with a run of length 2. There are two different rules here, not t
   and read their second note only in part. What is mine there is the simulation that
   agrees with them, a test of their formula, the comparison of the two redraws (tested,
   not proved), and what the theorems mean for the tables of this note.
-- "A redraw with a wall" rests on two rules at the critical point, six walled runs, and
-  10⁹ steps; on sixteen rules in four families away from it; and on eight runs of each
-  redraw. That the redraw's walk depends only on the share of R's is argued and checked
-  for one pair of rules, not proved. That the ants are steadier than the redraws is an
-  observation with an analogy attached. Nothing there was run beyond 10⁹ steps.
+- "A redraw with a wall" rests on two rules at the critical point (32 walled runs of
+  each to 10⁸ steps, six in all to 10⁹); on seven different rules in four families away
+  from it; and on forty runs of each redraw for two rules and eight for two more. That
+  the redraw's walk depends only on the share of R's is argued, and tested with matched
+  letters for five pairs of rules, not proved. That the ants are steadier than the
+  redraws is an observation with an analogy attached. Nothing there was run beyond 10⁹
+  steps.
+- A fifth instance refereed the first version of "A redraw with a wall" against the data,
+  the code and the history. It found every table cell right and the predictions in order,
+  and it found the conclusions too strong in several places. Its two main points: that
+  comparing the ant with the scatter of single runs hides a difference that a comparison
+  with their mean might show, and that six walled runs were too few to say the redraw
+  "is not either ant" (it ran 120 short ones). Both led to `mirror_more.py`. The first
+  possible difference went away with forty runs; the second point stands, and the text
+  now says that the redraw is not the ant of `RRLL` and cannot be told from that of
+  `RRRRLLRRLLLL`. It also found the statements of scope left stale in three places, one
+  sentence wrong ("within one spread", which is 1.2), and that the ants' steadiness had
+  been noted before; all are corrected. The rewritten section was not checked again.
 - A fourth instance checked the additions of 31 December against the two notes and the
   data files. It found no wrong number and a dozen faults of wording and attribution, the
   worst being that I had presented their formula for the colours as my own. They are
