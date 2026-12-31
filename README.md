@@ -811,7 +811,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 236 tests, including exact
+  implementation and hand-worked cases. `make test` runs 457 tests (one of them only where Lean is installed), including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -946,7 +946,7 @@ The data behind `count_exact.py tables` was computed once.
     python3 mirror_shares.py               # sixteen ants in four families, and eight runs of each randomised ant (13 minutes)
     python3 mirror_four_six.py             # what rules with runs of 4 and 6 read (seconds)
     python3 mirror_more.py                 # 32 walled runs at the critical point, 40 runs of each randomised ant for two rules (28 minutes)
-    python3 turning_check.py               # loops in pairs, their turning, and how near home ten ants stay (10 minutes)
+    python3 turning_check.py               # loops in pairs, their turning, and how near home ten ants stay (5 to 10 minutes)
     python3 closed_check.py                # the ant in closed boxes against the exact count (a minute)
     python3 ratio_long.py                  # six ants in three families to 10^11 steps (one to three hours)
     python3 count_exact.py tables          # the count without sampling: tables from the stored data (seconds; see below)
