@@ -1,0 +1,1245 @@
+{
+ "predictions": {
+  "A1": "RRRRLL and RRLLRRLLLL: the ant's share of time at home is within t = 3.5 of the walled redraw's",
+  "A2": "RRRRRRLL: the ant's share of time at home is more than t = 3.5 below the walled redraw's; the gap seen in two runs is real",
+  "A3": "the mirror redraw of RRRRRRLLRRLL has the same mean share of time at home as that of RRRRLL, within 3.5 standard errors of the difference",
+  "B1": "every rule in the families with a run of length 2, and the doubled rule, has a share of time at home within 0.00015 of the mean of the mirror redraw of its family",
+  "B2": "no prediction for the three rules with runs of 4 and 6 (RRRRLLLLLL, RRLLLLLLRR, RRRRRRLLLL); my guess is that they agree as well"
+ },
+ "steps": 1000000000,
+ "seeds": {
+  "RRRRLL": {
+   "runs": [
+    4,
+    2
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370744126,
+    "returns": 101948891,
+    "cells": 1170,
+    "asymmetric": 0
+   },
+   "walled": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370755232,
+      "returns": 101955125,
+      "cells": 1178,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370745354,
+      "returns": 101946915,
+      "cells": 1184,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370657328,
+      "returns": 101930482,
+      "cells": 1180,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370722116,
+      "returns": 101943419,
+      "cells": 1178,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370738760,
+      "returns": 101949629,
+      "cells": 1206,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370644147,
+      "returns": 101926445,
+      "cells": 1148,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370740153,
+      "returns": 101938671,
+      "cells": 1192,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370724126,
+      "returns": 101945755,
+      "cells": 1188,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.370715902,
+     "sd": 4.176603172436274e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.101942055125,
+     "sd": 9.683700273247335e-06,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.6371168456999988,
+     "returns": 0.6655436016467365
+    }
+   },
+   "mirror": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370773562,
+      "returns": 101960890,
+      "cells": 1490,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370790022,
+      "returns": 101963496,
+      "cells": 1834,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370659725,
+      "returns": 101922556,
+      "cells": 1574,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370726434,
+      "returns": 101947014,
+      "cells": 1452,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370706122,
+      "returns": 101946416,
+      "cells": 1570,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370673160,
+      "returns": 101931341,
+      "cells": 1388,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370776378,
+      "returns": 101954202,
+      "cells": 1370,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370721652,
+      "returns": 101943359,
+      "cells": 1472,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.370728381875,
+     "sd": 4.848001967361032e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.10194615925,
+     "sd": 1.3977408228485662e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.30618187661077034,
+     "returns": 0.18426295900061895
+    }
+   }
+  },
+  "RRRRRRLL": {
+   "runs": [
+    6,
+    2
+   ],
+   "share_of_r": 0.75,
+   "pairs": true,
+   "run_of_two": true,
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 523627380,
+    "returns": 136844350,
+    "cells": 642,
+    "asymmetric": 0
+   },
+   "walled": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523691061,
+      "returns": 136862157,
+      "cells": 686,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523680632,
+      "returns": 136856542,
+      "cells": 636,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523660283,
+      "returns": 136849060,
+      "cells": 634,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523537869,
+      "returns": 136820764,
+      "cells": 662,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523593208,
+      "returns": 136831304,
+      "cells": 630,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523655476,
+      "returns": 136850269,
+      "cells": 634,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523491956,
+      "returns": 136813702,
+      "cells": 662,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523703234,
+      "returns": 136861083,
+      "cells": 676,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.523626714875,
+     "sd": 7.74900293649575e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.136843110125,
+     "sd": 1.8732878502303082e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.008092471623625986,
+     "returns": 0.06240180121227907
+    }
+   },
+   "mirror": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523665131,
+      "returns": 136850706,
+      "cells": 838,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523676833,
+      "returns": 136857566,
+      "cells": 722,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523594770,
+      "returns": 136833546,
+      "cells": 750,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523529276,
+      "returns": 136818462,
+      "cells": 736,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523612020,
+      "returns": 136841165,
+      "cells": 808,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523564491,
+      "returns": 136828633,
+      "cells": 768,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523557873,
+      "returns": 136829257,
+      "cells": 722,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 523665874,
+      "returns": 136850256,
+      "cells": 760,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.5236082835,
+     "sd": 5.624576255023054e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.136838698875,
+     "sd": 1.3450132452215067e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.32010149825022133,
+     "returns": 0.3961248533458433
+    }
+   }
+  },
+  "RRLLRRLLLL": {
+   "runs": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "share_of_r": 0.4,
+   "pairs": true,
+   "run_of_two": true,
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134003169,
+    "returns": 73249844,
+    "cells": 4696,
+    "asymmetric": 0
+   },
+   "walled": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133978782,
+      "returns": 73237000,
+      "cells": 7332,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134002266,
+      "returns": 73247610,
+      "cells": 6158,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134003204,
+      "returns": 73234843,
+      "cells": 6472,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133986974,
+      "returns": 73228846,
+      "cells": 7492,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134020154,
+      "returns": 73264312,
+      "cells": 7616,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133988681,
+      "returns": 73248893,
+      "cells": 7314,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133953592,
+      "returns": 73220716,
+      "cells": 4874,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133958324,
+      "returns": 73225002,
+      "cells": 5260,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.133986497125,
+     "sd": 2.2682763824023654e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.07323840275,
+     "sd": 1.4464144128053988e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.6929664573543025,
+     "returns": 0.7457692519858943
+    }
+   },
+   "mirror": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134014040,
+      "returns": 73252936,
+      "cells": 3180,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134094040,
+      "returns": 73282402,
+      "cells": 3170,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133982845,
+      "returns": 73239891,
+      "cells": 3318,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133919994,
+      "returns": 73204072,
+      "cells": 3392,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134071868,
+      "returns": 73286523,
+      "cells": 4772,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 134009197,
+      "returns": 73257680,
+      "cells": 3354,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133975929,
+      "returns": 73232922,
+      "cells": 3240,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 133961170,
+      "returns": 73243004,
+      "cells": 3100,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.13400363537499999,
+     "sd": 5.727994640844442e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.07324992875,
+     "sd": 2.6735626796736334e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": -0.007676378808276764,
+     "returns": -0.002988636357220946
+    }
+   }
+  },
+  "RRRRLLRRLL": {
+   "runs": [
+    4,
+    2,
+    2,
+    2
+   ],
+   "share_of_r": 0.6,
+   "pairs": true,
+   "run_of_two": true,
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247786526,
+    "returns": 73252480,
+    "cells": 2188,
+    "asymmetric": 0
+   },
+   "walled": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247729269,
+      "returns": 73241846,
+      "cells": 2212,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247791314,
+      "returns": 73256474,
+      "cells": 2242,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247689860,
+      "returns": 73233257,
+      "cells": 2262,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247760048,
+      "returns": 73249137,
+      "cells": 2216,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247741284,
+      "returns": 73240042,
+      "cells": 2260,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247797913,
+      "returns": 73252386,
+      "cells": 2234,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247691236,
+      "returns": 73221312,
+      "cells": 2210,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247775472,
+      "returns": 73256067,
+      "cells": 2212,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.2477470495,
+     "sd": 4.184736544702762e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.073243815125,
+     "sd": 1.2236458246189707e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.8893941286966851,
+     "returns": 0.6676214906153177
+    }
+   },
+   "mirror": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247682819,
+      "returns": 73232926,
+      "cells": 4134,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247729185,
+      "returns": 73227620,
+      "cells": 3820,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247667695,
+      "returns": 73221697,
+      "cells": 3700,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247726768,
+      "returns": 73229622,
+      "cells": 3276,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247777030,
+      "returns": 73245136,
+      "cells": 2862,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247716980,
+      "returns": 73228500,
+      "cells": 3670,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247739588,
+      "returns": 73237215,
+      "cells": 3626,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 247826502,
+      "returns": 73265078,
+      "cells": 3794,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.247733320875,
+     "sd": 5.045047245549344e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.07323597425,
+     "sd": 1.3688608765267701e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": 0.9942874757568728,
+     "returns": 1.1368409021646757
+    }
+   }
+  },
+  "RRRRRRLLRRLL": {
+   "runs": [
+    6,
+    2,
+    2,
+    2
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370730582,
+    "returns": 101945716,
+    "cells": 1124,
+    "asymmetric": 0
+   },
+   "mirror": {
+    "runs": [
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370790452,
+      "returns": 101959158,
+      "cells": 1678,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370920056,
+      "returns": 101987958,
+      "cells": 1460,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370822063,
+      "returns": 101965651,
+      "cells": 1706,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370725812,
+      "returns": 101939972,
+      "cells": 1772,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370698807,
+      "returns": 101935320,
+      "cells": 1404,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370675632,
+      "returns": 101931506,
+      "cells": 1534,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370606673,
+      "returns": 101918885,
+      "cells": 1678,
+      "asymmetric": 0
+     },
+     {
+      "steps": 1000000000,
+      "edge": false,
+      "home": 370781452,
+      "returns": 101955862,
+      "cells": 1704,
+      "asymmetric": 0
+     }
+    ],
+    "home": {
+     "mean": 0.370752618375,
+     "sd": 9.70727823836133e-05,
+     "n": 8
+    },
+    "returns": {
+     "mean": 0.101949289,
+     "sd": 2.212363264539932e-05,
+     "n": 8
+    },
+    "stayed": true,
+    "t": {
+     "home": -0.2140259409854132,
+     "returns": -0.15226508049375326
+    }
+   }
+  }
+ },
+ "rules": {
+  "RRRRLL": {
+   "runs": [
+    4,
+    2
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370744126,
+    "returns": 101948891,
+    "cells": 1170,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 1.5744124999994558e-05,
+   "t": {
+    "home": 0.30618187661077034,
+    "returns": 0.18426295900061895
+   }
+  },
+  "RRLLRR": {
+   "runs": [
+    2,
+    4
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370733851,
+    "returns": 101946282,
+    "cells": 1322,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 5.469124999990527e-06,
+   "t": {
+    "home": 0.10636011565689156,
+    "returns": 0.008279776047200711
+   }
+  },
+  "RRRRRRLLRRLL": {
+   "runs": [
+    6,
+    2,
+    2,
+    2
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370730582,
+    "returns": 101945716,
+    "cells": 1124,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 2.2001249999625827e-06,
+   "t": {
+    "home": 0.042786652244379886,
+    "returns": -0.029898254443588592
+   }
+  },
+  "RRLLRRRRRRLL": {
+   "runs": [
+    2,
+    2,
+    6,
+    2
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370737666,
+    "returns": 101946358,
+    "cells": 1260,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 9.284125000008636e-06,
+   "t": {
+    "home": 0.180551844906757,
+    "returns": 0.01340615469984288
+   }
+  },
+  "RRRRRRRRLLLL": {
+   "runs": [
+    8,
+    4
+   ],
+   "share_of_r": 0.6666666666666666,
+   "pairs": true,
+   "run_of_two": false,
+   "base": "RRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 370743468,
+    "returns": 101948856,
+    "cells": 1052,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 1.5086125000007833e-05,
+   "t": {
+    "home": 0.29338550496065374,
+    "returns": 0.18190212672673303
+   }
+  },
+  "RRRRRRLL": {
+   "runs": [
+    6,
+    2
+   ],
+   "share_of_r": 0.75,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 523627380,
+    "returns": 136844350,
+    "cells": 642,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 1.9096499999982086e-05,
+   "t": {
+    "home": 0.32010149825022133,
+    "returns": 0.3961248533458433
+   }
+  },
+  "RRRRLLRR": {
+   "runs": [
+    2,
+    6
+   ],
+   "share_of_r": 0.75,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 523630152,
+    "returns": 136846018,
+    "cells": 680,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 2.1868499999966318e-05,
+   "t": {
+    "home": 0.36656662815074753,
+    "returns": 0.5130460425575917
+   }
+  },
+  "RRLLRRRR": {
+   "runs": [
+    2,
+    6
+   ],
+   "share_of_r": 0.75,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 523628256,
+    "returns": 136845306,
+    "cells": 748,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 1.9972499999965088e-05,
+   "t": {
+    "home": 0.3347852838895802,
+    "returns": 0.46313723756966
+   }
+  },
+  "RRLLRRLLLL": {
+   "runs": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "share_of_r": 0.4,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRLLRRLLLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134003169,
+    "returns": 73249844,
+    "cells": 4696,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": -4.6637499998003484e-07,
+   "t": {
+    "home": -0.007676378808276764,
+    "returns": -0.002988636357220946
+   }
+  },
+  "RRLLLLRRLL": {
+   "runs": [
+    2,
+    4,
+    2,
+    2
+   ],
+   "share_of_r": 0.4,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRLLRRLLLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134002903,
+    "returns": 73249575,
+    "cells": 4204,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": -7.323749999788021e-07,
+   "t": {
+    "home": -0.012054651149374741,
+    "returns": -0.012474691579007754
+   }
+  },
+  "RRRRLLLLLL": {
+   "runs": [
+    4,
+    6
+   ],
+   "share_of_r": 0.4,
+   "pairs": true,
+   "run_of_two": false,
+   "base": "RRLLRRLLLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134008458,
+    "returns": 73250074,
+    "cells": 4912,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 4.822625000011627e-06,
+   "t": {
+    "home": 0.07937881822983606,
+    "returns": 0.005122117178355938
+   }
+  },
+  "RRLLLLLLRR": {
+   "runs": [
+    6,
+    4
+   ],
+   "share_of_r": 0.4,
+   "pairs": true,
+   "run_of_two": false,
+   "base": "RRLLRRLLLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 134010428,
+    "returns": 73252822,
+    "cells": 3772,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 6.792625000001662e-06,
+   "t": {
+    "home": 0.11180436902667576,
+    "returns": 0.10202798985386853
+   }
+  },
+  "RRRRLLRRLL": {
+   "runs": [
+    4,
+    2,
+    2,
+    2
+   ],
+   "share_of_r": 0.6,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLLRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247786526,
+    "returns": 73252480,
+    "cells": 2188,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 5.3205125000010955e-05,
+   "t": {
+    "home": 0.9942874757568728,
+    "returns": 1.1368409021646757
+   }
+  },
+  "RRLLRRRRLL": {
+   "runs": [
+    2,
+    2,
+    4,
+    2
+   ],
+   "share_of_r": 0.6,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLLRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247787020,
+    "returns": 73252606,
+    "cells": 2378,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 5.3699125000000736e-05,
+   "t": {
+    "home": 1.0035192558347061,
+    "returns": 1.1455192084322674
+   }
+  },
+  "RRLLRRLLRR": {
+   "runs": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "share_of_r": 0.6,
+   "pairs": true,
+   "run_of_two": true,
+   "base": "RRRRLLRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247781198,
+    "returns": 73253291,
+    "cells": 2512,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 4.7877125000012066e-05,
+   "t": {
+    "home": 0.8947188031744773,
+    "returns": 1.1926988893303456
+   }
+  },
+  "RRRRRRLLLL": {
+   "runs": [
+    6,
+    4
+   ],
+   "share_of_r": 0.6,
+   "pairs": true,
+   "run_of_two": false,
+   "base": "RRRRLLRRLL",
+   "ant": {
+    "steps": 1000000000,
+    "edge": false,
+    "home": 247785556,
+    "returns": 73255013,
+    "cells": 2076,
+    "asymmetric": 0
+   },
+   "home_minus_redraw": 5.2235124999994165e-05,
+   "t": {
+    "home": 0.9761602962511267,
+    "returns": 1.3113024083175786
+   }
+  }
+ },
+ "second_against_first": {
+  "difference": 2.4236499999996663e-05,
+  "in_standard_errors": 0.6317761946887062
+ },
+ "verdicts": {
+  "A1": true,
+  "A2": false,
+  "A3": true,
+  "B1": true,
+  "B2": null
+ }
+}
