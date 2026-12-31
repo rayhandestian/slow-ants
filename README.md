@@ -890,8 +890,8 @@ The six C programs. `ant`, `visits`, `resample`, `reads` and `mirror` take rules
 - `reads RULE CLASSES CHECKPOINTS SIDE open|wrap RADIUS SEED OUT` counts the colours an ant
   reads, by situation, on the open grid or on a board that wraps around. Its arguments
   are described at the top of `reads.c`; `reads.py` wraps it.
-- `mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror SEED OUT` runs an ant, or
-  one of two randomised ants, and counts the returns to the start at which the board is
+- `mirror RULE CLASSES CHECKPOINTS SIDE RADIUS ant|plain|mirror|walled SEED OUT` runs an ant, or
+  one of three randomised ants, and counts the returns to the start at which the board is
   not its own mirror image. See the top of `mirror.c`; `mirror.py` wraps it.
 
 ## Prior work

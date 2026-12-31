@@ -314,3 +314,29 @@ def test_the_walled_redraw_is_not_the_ant_and_depends_on_its_seed():
     b = mirror.run("RRLL", [30000], side=1024, radius=6, mode="walled", seed=2)[0]
     ant = mirror.run("RRLL", [30000], side=1024, radius=6)[0]
     assert a["f1"] != b["f1"] and a["f1"] != ant["f1"] and a["up_elsewhere"] == 0
+
+
+@pytest.mark.parametrize("first,second", [("RRLL", "RRRRLLRRLLLL"), ("RRRRLL", "RRRRRRLLRRLL"), ("RRLLRRLLLL", "RRRRLLLLLL"),
+                                          ("RRRRLLRRLL", "RRRRRRLLLL"), ("RRRRLL", "RRLLRR")])
+@pytest.mark.parametrize("walled", [False, True])
+def test_two_rules_in_pairs_with_the_same_share_of_rs_have_the_same_redraw(first, second, walled):
+    # each random number is used to pick a place in the list of a class's colours, those that show R first: then the
+    # two redraws show the same letter at every redraw, and take the same steps
+    assert first.count("R") * len(second) == second.count("R") * len(first)
+    for seed in (5, 6):
+        a = mirror.redraw_walk(first, 40000, seed, walled=walled, by_letter=True)
+        b = mirror.redraw_walk(second, 40000, seed, walled=walled, by_letter=True)
+        assert a["poses"] == b["poses"] and a["odd_twice"] == 0 == b["odd_twice"] and a["asymmetric"] == 0 == b["asymmetric"]
+
+
+def test_a_different_share_of_rs_gives_a_different_redraw():
+    a = mirror.redraw_walk("RRRRLL", 40000, 5, by_letter=True)
+    b = mirror.redraw_walk("RRRRRRLL", 40000, 5, by_letter=True)
+    assert a["poses"] != b["poses"]
+
+
+def test_the_walled_reference_redraw_leaves_new_cells_alone():
+    # with the wall the first loop is the ant's own: four steps round home on cells never read before
+    a = mirror.redraw_walk("RRLL", 2000, 1, walled=True)
+    assert a["poses"][:5] == [(0, 0, 0), (1, 0, 1), (1, 1, 2), (0, 1, 3), (0, 0, 0)]
+    assert a["poses"] != mirror.redraw_walk("RRLL", 2000, 1)["poses"]

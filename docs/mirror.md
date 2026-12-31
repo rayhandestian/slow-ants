@@ -192,6 +192,12 @@ run the proof backwards), so counting measure on Ω is preserved. Ω is infinite
 in the README. The conjecture is that the ant from the empty board does so, for rules
 with a run of length 2.
 
+(31 December 2026: "with a run of length 2" was the kind of rule tried up to then, and
+is no longer the right line. Rules with runs of 4 and 6 follow the count as far as
+tried, and for rules with as many L's as R's, which may have a run of length 2, every
+share of time tends to zero and the count fixes less than this says. See "A redraw with
+a wall" below.)
+
 **A sampler for it.** `mirror` in its `mirror` mode is a randomised ant: the first time a
 cell is read since the last return, its colour is redrawn uniformly within its class and
 its mirror image is given the same colour. Such a read is in the upper half (below the line every cell met has been stamped
@@ -240,6 +246,9 @@ first table are within the sampler's noise. Those runs are its own. The referee 
 repeated the check for `RRRRLL` with 40 seeds at 10⁷ steps and came to the same
 conclusion; it also pointed out that all six of the sampler's shares in the table lie
 above the ant's, so an offset of a few 10⁻⁵ is not excluded.
+
+(31 December 2026: with eight and then forty runs of the sampler the six were chance, and
+the question of an offset is taken up, with more runs, in "A redraw with a wall" below.)
 
 ## The model (Opus's derivation; not checked here)
 
@@ -324,6 +333,7 @@ December; see the correction under the table.)
 
 So the conjecture above is for rules with a run of length 2. For the others the mirror
 count still describes where the ant is, as far as measured, and not what it reads.
+(That line was redrawn on 31 December; see the note under the conjecture.)
 
 ### Since then: each of these ants is a shorter one going round every loop several times
 
@@ -440,7 +450,8 @@ where the two rules could have parted. That last is observed in the tests and no
 here for the redraw.
 
 **What this leaves.** The conjecture of this note stays as it was, for all-even rules
-with a run of length 2. A rule that is a shorter all-even rule with every letter repeated
+with a run of length 2 (as that stood when this was written; see the note under the
+conjecture). A rule that is a shorter all-even rule with every letter repeated
 inherits the shorter rule's ant, and with it whatever that ant follows. All-even rules of
 neither kind were not tried here: runs of 4 and 6, say, or `RLLLLRRR`, whose runs are
 multiples of 4 but which begins inside one. (Three rules with runs of 4 and 6 were tried
@@ -565,8 +576,10 @@ are reported below.
 
 `mirror.c` has a fourth mode, the *walled* redraw: as the mirror redraw, except that a
 cell that has never been read is left as it is, colour 0, as it is for the ant. A slow
-version in the tests, given the program's own random numbers, reproduces both redraws
-count for count.
+version in the tests, given the program's own random numbers, reproduces for both
+redraws the program's counts of returns, steps at home, cells read and visits near the
+start exactly, over 30,000 steps of three rules. It follows the program line for line,
+so it is a second writing of the same thing and not a second definition.
 
 For rules with as many L's as R's the mirror redraw walked off a board 8,192 cells wide
 after between 2.8 and 10.2 million steps. The walled redraw does not. No run below reached the edge of
@@ -707,10 +720,12 @@ its family (above). `mirror_four_six.py` asks about its colours, with the tables
 | `RRLLRRLLLL` (control) | 2, 2, 2, 4 | 0.983 / 1.032 | 1.046, 1.078 / 1.132 | 1.025, 1.067 / 1.131 | 0.729, 1.17 / 1.961 | 331 / 331, 331 / 331 |
 | `RRRRLLRRLL` (control) | 4, 2, 2, 2 | 0.967 / 1.002 | 1.009, 1.112 / 1.178 | 1.04, 1.141 / 1.121 | 0.689, 1.522 / 1.763 | 356 / 356, 356 / 356 |
 
-All three read the colours of a class equally often above the line (the repeated rules
-gave ten thousand in that column), are as close to a run of the mirror redraw as two
-such runs are to each other, and show every colouring counted from the symmetry. So they
-follow the count as far as these tables go, like the rules with a run of length 2.
+All three read the colours of a class equally often above the line (two of the repeated
+rules gave ten thousand in that column), are about as close to a run of the mirror redraw
+as two such runs are to each other (never more than 3% farther), and show every
+colouring counted from the symmetry. So they follow the count as far as these tables go,
+like the rules with a run of length 2. There are two different rules here, not three:
+`RRLLLLLLRR` is `RRRRLLLLLL` begun at another pair.
 
 ### What this changes
 
@@ -735,8 +750,9 @@ follow the count as far as these tables go, like the rules with a run of length 
   tested its three parts in simulation.
 - That the ant follows the count over mirror-symmetric states is not proved, and it is
   false for the colours of rules whose runs are all multiples of 4. The evidence for it
-  is three rules and a control, each with a run of length 2, one start, 10⁹ steps (10⁸
-  for the control), three tables, and two seeds of the sampler.
+  was, on 25 December, three rules and a control, each with a run of length 2, one
+  start, 10⁹ steps (10⁸ for the control), three tables, and two seeds of the sampler.
+  What 31 December added is listed in the next point.
 - The sampler's measure is shown to be stationary, not unique.
 - The Potts model with its boundary, the direct sampling of it, and the argument for the
   certain letter are Opus's and were not checked here. At the critical point its first

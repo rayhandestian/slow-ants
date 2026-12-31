@@ -138,19 +138,24 @@ def board(rule, steps):
     return {cell: c for cell, c in grid.items() if c}
 
 
-def redraw_walk(rule, steps, seed):
+def redraw_walk(rule, steps, seed, walled=False, by_letter=False):
     """A slow reference for the mirror redraw of mirror.c (mode "mirror"): before a cell's first read since
     the last return its colour is redrawn within its class, and its mirror image (x, 1 - y) is given the same
     colour. Every redraw uses one random number U, and takes the colour at place floor(U * size) in the
     ascending list of its class, so that two rules can be given the same choices. Returns the poses
     (x, y, heading) at the start of each step, the number of returns, the number of returns at which the board
     was not its own mirror image, how many times a cell was read a second time within a loop (`twice`), and
-    how many of those cells had been first read at an odd colour (`odd_twice`)."""
+    how many of those cells had been first read at an odd colour (`odd_twice`).
+    walled: a cell that has never been read is left as it is, as in mirror.c's mode "walled".
+    by_letter: the list of a class's colours has those that show R first, so that two rules with the same
+    share of R's among the colours of each class are given the same letters."""
     import random
     rng = random.Random(seed)
     n, classes = len(rule), classes_string(rule)
     members = {q: [c for c in range(n) if classes[c] == q] for q in set(classes)}
-    grid, stamp, first, reads = {}, {}, {}, {}
+    if by_letter:
+        members = {q: sorted(mine, key=lambda c: (rule[c] != "R", c)) for q, mine in members.items()}
+    grid, stamp, first, reads, visited = {}, {}, {}, {}, set()
     x = y = d = tour = returns = asymmetric = twice = odd_twice = 0
     poses = []
     for _ in range(steps):
@@ -160,10 +165,13 @@ def redraw_walk(rule, steps, seed):
             asymmetric += any(c != grid.get((cx, 1 - cy), 0) for (cx, cy), c in grid.items())
         p, m = (x, y), (x, 1 - y)
         c = grid.get(p, 0)
+        fresh = p not in visited
+        visited.add(p)
         if stamp.get(p) != tour:
-            mine = members[classes[c]]
-            c = mine[int(rng.random() * len(mine))]
-            grid[m] = c
+            if not (walled and fresh):
+                mine = members[classes[c]]
+                c = mine[int(rng.random() * len(mine))]
+                grid[m] = c
             stamp[p] = stamp[m] = tour
             first[p] = first[m] = c
             reads[p] = reads[m] = 0
