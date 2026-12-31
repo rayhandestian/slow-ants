@@ -152,3 +152,78 @@ def test_common_factor_of_the_runs():
     assert mirror.run_gcd("RRRRRRRRLLLL") == 4 and mirror.run_gcd("RRLLLLRRRRRR") == 4 and mirror.run_gcd("RRRRLLLL") == 4
     assert mirror.run_gcd("RRRRRRLLLLLL") == 6
     assert mirror.run_gcd("RRRLL") == 1 and mirror.run_gcd("RLLR") == 2
+
+
+def test_dilate_repeats_each_letter():
+    assert mirror.dilate("RRLL", 3) == "RRRRRRLLLLLL" and mirror.dilate("RLLR", 2) == "RRLLLLRR" and mirror.dilate("RRRLL", 1) == "RRRLL"
+
+
+def test_laps_of_the_reference_ant():
+    found = mirror.laps("RRRRLL", 100)
+    assert found[0] == [(0, 0, 0), (1, 0, 1), (1, 1, 2), (0, 1, 3)]          # the first lap circles home
+    assert sum(len(lap) for lap in found) <= 100
+    assert all(lap[0] == (0, 0, 0) for lap in found)
+
+
+@pytest.mark.parametrize("rule,k", [("RRRRLL", 2), ("RRLLLL", 2), ("RRLL", 2), ("RRLL", 3), ("RLLR", 2)])
+def test_a_rule_with_every_letter_repeated_does_each_lap_of_the_shorter_rule_that_often(rule, k):
+    # Liam Welsh's lap-repetition theorem (docs/mirror.md), for rules whose runs are all even
+    base = mirror.laps(rule, 20000)
+    longer = mirror.laps(mirror.dilate(rule, k), 20000 * k)
+    assert len(base) > 200 and len(longer) >= k * len(base)
+    for i, lap in enumerate(base):
+        for m in range(k):
+            assert longer[k * i + m] == lap
+
+
+def test_repeating_the_letters_of_a_rule_with_an_odd_run_does_not_repeat_its_laps():
+    base = mirror.laps("RRRLL", 20000)
+    longer = mirror.laps(mirror.dilate("RRRLL", 2), 40000)
+    assert any(longer[2 * i:2 * i + 2] != [lap, lap] for i, lap in enumerate(base[:len(longer) // 2]))
+
+
+def test_board_of_the_reference_ant():
+    # RRRRLL circles home once in its first four steps and leaves colour 1 on the four cells it read
+    assert mirror.board("RRRRLL", 4) == {(0, 0): 1, (1, 0): 1, (1, 1): 1, (0, 1): 1}
+    assert mirror.board("RRRRLL", 0) == {}
+
+
+@pytest.mark.parametrize("rule,k", [("RRRRLL", 2), ("RRLLLL", 2), ("RRLL", 3), ("RLLR", 2)])
+def test_when_the_longer_rule_has_done_each_lap_k_times_its_colours_are_k_times_those_of_the_shorter(rule, k):
+    ends, t = [], 0
+    for lap in mirror.laps(rule, 20000):
+        t += len(lap)
+        ends.append(t)
+    for t in ends[:3] + ends[len(ends) // 2:len(ends) // 2 + 2] + ends[-2:]:
+        shorter = mirror.board(rule, t)
+        assert mirror.board(mirror.dilate(rule, k), k * t) == {cell: k * c for cell, c in shorter.items()}
+
+
+def colours_read(rule, steps):
+    """The colours a slow ant reads, step by step."""
+    n, grid, out = len(rule), {}, []
+    x = y = d = 0
+    for _ in range(steps):
+        c = grid.get((x, y), 0)
+        out.append(c)
+        d = (d + (1 if rule[c] == "R" else 3)) % 4
+        grid[(x, y)] = (c + 1) % n
+        x, y = x + (0, 1, 0, -1)[d], y + (-1, 0, 1, 0)[d]
+    return out
+
+
+@pytest.mark.parametrize("rule,k", [("RRRRLL", 2), ("RRLLLL", 2), ("RRLL", 3), ("RLLR", 2)])
+def test_what_the_longer_rule_reads_follows_from_the_laps_of_the_shorter(rule, k):
+    # in its m-th time round a lap (m = 0 .. k-1) it reads k times the colour the cell had for the shorter rule
+    # when the lap began, plus m times the visits the lap pays the cell, plus the visits so far this time round
+    n, shorter, expected = len(rule), {}, []
+    for lap in mirror.laps(rule, 20000):
+        visits = Counter((x, y) for x, y, _ in lap)
+        for m in range(k):
+            so_far = Counter()
+            for x, y, _ in lap:
+                expected.append((k * shorter.get((x, y), 0) + m * visits[(x, y)] + so_far[(x, y)]) % (k * n))
+                so_far[(x, y)] += 1
+        for cell, v in visits.items():
+            shorter[cell] = (shorter.get(cell, 0) + v) % n
+    assert len(expected) > 15000 * k and colours_read(mirror.dilate(rule, k), len(expected)) == expected

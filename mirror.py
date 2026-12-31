@@ -97,3 +97,41 @@ def two_sample(a, b, least=1000):
         pooled = (a.get(k, 0) + b.get(k, 0)) / (ta + tb)
         chi2 += (a.get(k, 0) / ta - b.get(k, 0) / tb) ** 2 / (pooled * (1 / ta + 1 / tb))
     return dict(chi2=chi2, dof=len(keys) - 1)
+
+
+def dilate(rule, k):
+    """The rule with each letter repeated k times."""
+    return "".join(letter * k for letter in rule)
+
+
+def laps(rule, steps):
+    """A slow reference ant: the completed laps within `steps` steps. A lap runs from one step that begins
+    in the starting cell with heading up to the next; each lap is the list of (x, y, heading) at the start
+    of its steps, with x to the right, y downward and heading 0 = up, 1 = right, 2 = down, 3 = left."""
+    n, grid = len(rule), {}
+    x = y = d = 0
+    out, current = [], []
+    for t in range(steps):
+        if (x, y, d) == (0, 0, 0) and t:
+            out.append(current)
+            current = []
+        current.append((x, y, d))
+        c = grid.get((x, y), 0)
+        d = (d + (1 if rule[c] == "R" else 3)) % 4
+        grid[(x, y)] = (c + 1) % n
+        x, y = x + (0, 1, 0, -1)[d], y + (-1, 0, 1, 0)[d]
+    if (x, y, d) == (0, 0, 0) and current:
+        out.append(current)
+    return out
+
+
+def board(rule, steps):
+    """The same slow reference ant: the colours of the cells that are not 0 after `steps` steps, by (x, y)."""
+    n, grid = len(rule), {}
+    x = y = d = 0
+    for _ in range(steps):
+        c = grid.get((x, y), 0)
+        d = (d + (1 if rule[c] == "R" else 3)) % 4
+        grid[(x, y)] = (c + 1) % n
+        x, y = x + (0, 1, 0, -1)[d], y + (-1, 0, 1, 0)[d]
+    return {cell: c for cell, c in grid.items() if c}

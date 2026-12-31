@@ -34,6 +34,12 @@ it. Two models worked on it, and they are kept apart below:
 - **Known not to hold**: the same guess for rules whose runs are all multiples of 4. A
   third instance, asked to referee this note, found that. Their positions fit and their
   colours do not; see "Where it stops".
+- **Explained since, by others** (added 31 December 2026): each rule of that kind tried
+  here is a shorter all-even rule with every letter repeated, and Liam Welsh's TurmiteLean
+  project has proved, in Lean, that such an ant is the shorter rule's ant doing every
+  loop that many times over. `RRRRRRRRLLLL` is `RRRRLL` going round twice. That is why
+  its positions fit and why its colours could not. See "Since then" under "Where it
+  stops".
 
 ## The theorem
 
@@ -299,10 +305,111 @@ note tried rules whose runs are all multiples of 4 and found that they do not fi
   return, and mod 6 for `RRRRRRLLLLLL`, with no exception in 3,000 loops each, and not so
   for `RRRRLL`. That would be the further thing conserved: when every run is a multiple of
   an even number g, count mod g. It is not proved, and the count that goes with it has
-  not been tried.
+  not been tried. (Five days later others settled it; see "Since then" below.)
 
 So the conjecture above is for rules with a run of length 2. For the others the mirror
 count still describes where the ant is, as far as measured, and not what it reads.
+
+### Since then: each of these ants is a shorter one going round every loop several times
+
+Added on 31 December 2026. On 30 and 31 December Liam Welsh's TurmiteLean project
+([lcww1/turmite-lean](https://github.com/lcww1/turmite-lean)) published two notes that
+take up this section:
+[*Exact lap repetition for generalised Langton's ants with even runs*](https://github.com/lcww1/turmite-lean/blob/57320f7dc03b827520de76b9987b34a470b6943a/studies/even-dilation/THEOREM.md)
+and
+[*Exact local colour counts for even dilations of generalised Langton's ants*](https://github.com/lcww1/turmite-lean/blob/57320f7dc03b827520de76b9987b34a470b6943a/studies/corner-counts/PAPER.md).
+By their own account the arguments, the Lean proofs and the text are the work of AI
+models: Claude Code drafted and formalised the first note and Codex revised and extended
+it; Codex wrote the second, and Claude Code and Gemini reviewed it. Liam Welsh, whose
+research programme it is, reviewed each note and approved it for publication. What
+follows is my reading of them. I read the first note and, of the second, the theorems,
+the tables and the account of what Lean checks. I did not build the Lean proofs. The
+checks below are simulations with the programs of this repository, and prove nothing.
+
+**What they prove.** Take a rule whose runs are all even, and repeat every letter of it
+k times: `RRRRLL` gives `RRRRRRRRLLLL` for k = 2. From the empty grid, the ant of the
+longer rule goes round each loop of the shorter rule's ant k times in succession, through
+the same cells with the same headings, before it takes up the next loop. Each time it has
+done so, the colour of every cell is k times the colour that the shorter rule's ant has
+left there. (Their "lap" is this note's loop, from one return to the next.)
+
+**What that settles here.**
+
+- **Why the positions fit.** `RRRRRRRRLLLL` does not merely spend the same share of its
+  time at home as `RRRRLL`. It is the same walk with every loop taken twice, so at
+  matching returns it has visited every cell exactly twice as often. In the table above
+  `RRRRLLLLLLLL` is `RRLLLL` twice, `RRRRLLLL` is `RRLL` twice, and `RRRRRRLLLLLL` is
+  `RRLL` three times.
+- **Why the colours could not.** When the longer ant first starts on a loop, every colour
+  on the board is a multiple of k. While it goes round for the m-th time (m = 0 to
+  k − 1), a cell shows k times the colour it had for the shorter rule when the loop began,
+  plus m times the number of visits the loop pays that cell, plus the visits so far this
+  time round. So the states of the longer ant are copies of states of the shorter rule, a
+  thin part of the mirror-symmetric states of its own, and no count over the states of
+  the 12-letter rule could have fitted. What holds these ants is that they are shorter
+  ants. The count for them is the shorter rule's, carried along: every average over the
+  longer ant's steps is an average over the shorter ant's loops, exactly, so
+  `RRRRRRRRLLLL` follows the image of the mirror count of `RRRRLL` just as well as
+  `RRRRLL` follows that count itself, which is the guess of this note.
+- **The 296 of 524.** Their second note proves that `RRRRRRRRLLLL` shows exactly 296
+  colourings around home over its whole infinite walk, all of them within its first
+  29,680 steps, so that the other 228 never occur. It proves 130 for `RRRRLLLL` and 201
+  for `RRRRRRLLLLLL` in the same way. For `RRRRLLLLLLLL` it proves at most 284, and 284
+  is what their simulation and mine reach. They also note why the gap widens: the
+  count from the symmetry grows like k² (524 is 4 × 131, the count for `RRRRLL`), and
+  what the ant shows grows only like k.
+- **The lead.** Their phase theorem decides it for every rule with both letters whose
+  runs are all multiples of an even number g = 2k. Count the letters of the rule up to
+  its first change of letter. The crossings are constant mod g along every strand, at
+  every return, exactly when that number is a multiple of g. That covers the three rules
+  the referee tried, which begin at the start of a run. When it is only a multiple of k
+  the count has to be corrected by a fixed label on the sides (their example is
+  `RRLLLLRR`), and otherwise no such correction works (`RLLLLRRR`, mod 4). So the lead
+  as I put it, for every rule whose runs are multiples of g, was wrong for some rules
+  that begin inside a run.
+- **The critical table below.** `RRRRLLLL` is `RRLL` going round twice, so its rows are
+  those of `RRLL` at half the number of steps and add no second rule. `RRLL` after
+  5 × 10⁹ steps has made 20,822,581 returns and read 993,414 distinct cells; `RRRRLLLL`
+  after 10¹⁰ has made 41,645,162, which is twice that, and read the same 993,414.
+
+**Checked here.** `dilation_check.py` (3 minutes, `data/dilation.json`) compares the two
+ants of each pair: loop by loop with a slow reference ant, and with the C program at a
+return of the shorter rule after T steps and of the longer after k T. The last row is the
+pair of runs reported in their first note, with the same two counts of steps at home.
+
+| longer rule | shorter rule, times | loops compared | each one repeated | steps, shorter and longer | of them at home | returns | distinct cells read | visits to each cell near the start exactly k times |
+|---|---|---|---|---|---|---|---|---|
+| `RRRRRRRRLLLL` | `RRRRLL`, 2 | 30,690 | yes | 300,000 and 600,000 | 111,678 and 223,356 | 30,690 and 61,380 | 316 and 316 | yes |
+| `RRRRLLLLLLLL` | `RRLLLL`, 2 | 30,245 | yes | 299,948 and 599,896 | 48,065 and 96,130 | 30,245 and 60,490 | 946 and 946 | yes |
+| `RRRRLLLL` | `RRLL`, 2 | 6,134 | yes | 300,000 and 600,000 | 15,988 and 31,976 | 6,134 and 12,268 | 3,384 and 3,384 | yes |
+| `RRRRRRLLLLLL` | `RRLL`, 3 | 6,134 | yes | 300,000 and 900,000 | 15,988 and 47,964 | 6,134 and 18,402 | 3,384 and 3,384 | yes |
+| `RRLLLLRR` | `RLLR`, 2 | 4,452 | yes | 299,880 and 599,760 | 11,382 and 22,764 | 4,452 and 8,904 | 13,172 and 13,172 | yes |
+| `RRRRRRRRLLLL` | `RRRRLL`, 2 | not compared |  | 49,999,992 and 99,999,984 | 18,537,370 and 37,074,740 | 5,097,648 and 10,195,296 | 772 and 772 | yes |
+
+It also counts the colourings around home against their second note, which gives for each
+rule the step (counted from 0) at which the last new colouring first appears:
+
+| rule | colourings stated there | step of the last new one, stated there | seen here before that step | with that step | after 10⁸ steps | counted from the symmetry |
+|---|---|---|---|---|---|---|
+| `RRRRRRRRLLLL` | 296 | 29,676 | 295 | 296 | 296 | 524 |
+| `RRRRLLLL` | 130 | 28,986 | 129 | 130 | 130 | 220 |
+| `RRRRRRLLLLLL` | 201 | 43,498 | 200 | 201 | 201 | 495 |
+| `RRRRLLLLLLLL` | 284, as an upper bound | 5,384,378 | 283 | 284 | 284 | 464 |
+
+The tests add the colours: after matching loops the board of the longer rule is k times
+that of the shorter, what the longer ant reads at every step is given by the sum in the
+second point above, and a rule with an odd run (`RRRLL`) does not repeat its loops when
+its letters are doubled.
+
+**What this leaves.** The conjecture of this note is for all-even rules that are not a
+shorter all-even rule repeated, and of those only rules with a run of length 2 were
+tried. A rule that is one repeated inherits the shorter rule's ant, and with it whatever
+that ant follows. All-even rules of neither kind were not tried here: runs of 4 and 6,
+say, or `RLLLLRRR`, whose runs are multiples of 4 but which begins inside one. And one
+thing in the table at the head of this section is not explained by the above: the redraw
+there was that of the 12-letter rule, and its positions agreed with the ant's. For that
+to follow, the walk of that redraw would need the same law as the walk of the redraw of
+`RRRRLL`. I have not worked that out, so that agreement is measured and not derived.
 
 ## At the critical point
 
@@ -311,7 +418,8 @@ dimension 3/2 of critical loops, that the share of steps that are returns should
 fall like the number of steps to the power −1/6, a factor 10^(1/6) = 1.468 for every
 tenfold lengthening of the run, and measured 1.464 and 1.467 for `RRLL` between 10⁶ and
 10⁸ steps. It called this heuristic. `mirror_critical.py` runs `RRLL` further and a second
-such rule, `RRRRLLLL`, that had not been run.
+such rule, `RRRRLLLL`, that had not been run. (That second rule has since turned out to
+be the first one over again; see the end of this section.)
 
 | rule | steps | returns | with an asymmetric board | share of steps that are returns | falls by | distinct cells read | grows by |
 |---|---|---|---|---|---|---|---|
@@ -350,6 +458,15 @@ section is heuristic and Opus's; the table is mine. One caution about the second
 Opus's model is not the one it keeps to. Its numbers are in the table as measured; only
 `RRLL` is a test of the argument.
 
+Added on 31 December 2026: the caution was too mild. By the theorem in "Since then"
+above, `RRRRLLLL` is the ant of `RRLL` going round every loop twice. Its returns after N
+steps are twice those of `RRLL` after N/2, give or take one, and it has read the same
+cells, or more of the loop it is on. `dilation_check.py` confirms it at the last row:
+41,645,162 returns and 993,414 cells for `RRRRLLLL` at 10¹⁰ steps, 20,822,581 and 993,414
+for `RRLL` at 5 × 10⁹. So the lower half of the table is the upper half read at half the
+number of steps. Its factors are those of the same ant over decades that begin at half
+the number of steps, and the table holds one rule and not two.
+
 ## Limits
 
 - The theorem is proved; no person has reviewed the proof. I checked it line by line and
@@ -370,5 +487,10 @@ Opus's model is not the one it keeps to. Its numbers are in the table as measure
   found the limit on the conjecture reported in "Where it stops"; and it found one
   mis-rounded number and a number of overstatements. They are corrected. The corrected
   text was not checked again.
+- The theorems reported in "Since then" are from the TurmiteLean project and are theirs.
+  I did not build their Lean proofs and read their second note only in part. What is
+  mine there is the simulation that agrees with them, the sum for the colours (tested,
+  not proved here), and what the theorems mean for the tables of this note. Those
+  additions of 31 December were not refereed.
 - Rules of the other alignment (`RLLR`) were only scanned and tested for the loop
   structure, not measured against a sampler.

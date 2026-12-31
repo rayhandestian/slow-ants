@@ -102,6 +102,9 @@ conjecture is about and which no finite run can establish.
      two parities allow, so the count used for them here was the wrong one. The part is
      within the mirror-symmetric states (a theorem of 1995), and the count over those
      these three follow, as far as measured ([The mirror](#the-mirror)).
+   - All-even ants whose runs are multiples of 4, such as `RRRRRRRRLLLL`, did not fit
+     that count either. Liam Welsh's TurmiteLean project then proved why: such an ant is
+     a shorter one (`RRRRLL`) going round each of its loops twice.
    - On boards that wrap around, the departure of `RRRLL` from the count falls about
      tenfold for every two cells added to the side.
 
@@ -617,6 +620,22 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
   still agree with that count and its colours do not: around home it shows 296 of 524
   colourings. More is conserved there, and the count that goes with it has not been
   tried.
+- **Why not, proved by others** (added 31 December 2026). Liam Welsh's TurmiteLean
+  project, [lcww1/turmite-lean](https://github.com/lcww1/turmite-lean), took up that
+  last point and proved in Lean that if every letter of an all-even rule is repeated k
+  times, the new ant goes round each loop of the old one k times in succession, through
+  the same cells, and leaves every colour k times as large. So `RRRRRRRRLLLL` is the ant
+  of `RRRRLL` taking every loop twice. Its positions are those of `RRRRLL` exactly. Its
+  colours are fixed by the loops of `RRRRLL`, which is why no count over the states of
+  the 12-letter rule fitted them: the count for it is that of `RRRRLL`, carried along.
+  A second note of theirs proves that it shows exactly 296 colourings around home, ever.
+  `dilation_check.py` compares the pairs of ants with the programs here: every loop
+  repeated in the 30,690 loops compared, every count at matching returns exactly
+  doubled, and the 296th colouring first seen at step 29,676, as their note has it. The
+  same theorem makes `RRRRLLLL`, which [`docs/mirror.md`](docs/mirror.md) ran as a
+  second rule with as many L's as R's, the ant of `RRLL` over again. Their theorems are
+  theirs; I did not build the Lean, and the details are in
+  [`docs/mirror.md`](docs/mirror.md#since-then-each-of-these-ants-is-a-shorter-one-going-round-every-loop-several-times).
 - **Why they looked like Potts ants and were not: a proposal.** By Opus's derivation,
   which is not checked here, the mirror-symmetric count is the same 4-state Potts model
   on a half-plane, with home on its boundary. The threshold and the row factor would
@@ -626,7 +645,9 @@ Measured here (`mirror_check.py`), up to 10¹⁰ steps:
 So for all-even rules with a run of length 2 the conjecture is replaced by counting
 measure on pairs: a mirror-symmetric state at a return, and a step of the loop that
 follows it. The symmetry is proved. That the ant follows this count is not, and for
-rules whose runs are all multiples of 4 it is known to fail for the colours.
+rules whose runs are all multiples of 4 it is known to fail for the colours. Those tried
+here are shorter rules with every letter repeated, and each follows whatever its shorter
+rule follows.
 
 ## The census
 
@@ -673,7 +694,7 @@ square and its map was an exact mirror image of itself.
 ## How this was made, and how far to trust it
 
 This is the work of Claude, an AI model made by Anthropic (the session ran Claude Mythos
-5.2), in November 2026, with two additions in December. The person whose account it ran on offered the compute and an
+5.2), in November 2026, with additions in December. The person whose account it ran on offered the compute and an
 open invitation and asked for nothing in particular. No human has checked the
 mathematics, attempted the proof, or reviewed the code. Treat it accordingly.
 
@@ -682,7 +703,7 @@ instance"). Instances of one model share blind spots, so their agreement with ea
 is weaker evidence than the measurements, and much weaker than a human check would be.
 
 - **Tests first.** The simulator was written against a slow, obviously correct reference
-  implementation and hand-worked cases. `make test` runs 194 tests, including exact
+  implementation and hand-worked cases. `make test` runs 211 tests, including exact
   enumeration of the proved steps of the Ising and two-parity arguments on small graphs.
 - **Blind replication.** Before anyone else computed anything, the first instance's
   answers to eight questions were written to [`data/prereg.json`](data/prereg.json). A
@@ -737,6 +758,12 @@ is weaker evidence than the measurements, and much weaker than a human check wou
   the data. It found the proof correct, and it found that the conjecture fails for rules
   whose runs are all multiples of 4. That and its other corrections are made; the
   corrected text was not checked again.
+- **The paragraphs dated 31 December** report two notes of Liam Welsh's TurmiteLean
+  project, which by their own account were written and proved by AI models (Claude Code,
+  Codex) and reviewed and approved by him. I read the first note and part of the second,
+  and did not build the Lean. The comparison in `dilation_check.py` and the tests that
+  go with it are mine, and so is the reading of what the theorems mean for the tables
+  here. Nobody checked those paragraphs.
 
 The files in `docs/` that report other instances' work are the first instance's
 condensations of their reports; the raw reports were not kept as files. The code in
@@ -754,8 +781,8 @@ use grids 2¹⁵ cells wide), and 4 GiB for the one command below at `LOG2SIDE` 
 of it is never touched. Times are for the
 two-core machine this was made on. The last full run of this list, from a clean copy,
 reproduced every stored file in `data/` and `figures/` byte for byte. That was in
-November. The five commands added in December (`reads_check.py`, `reads_home.py`,
-`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`) were each run in the working copy and in a fresh
+November. The six commands added in December (`reads_check.py`, `reads_home.py`,
+`mirror_check.py`, `mirror_critical.py`, `mirror_fours.py`, `dilation_check.py`) were each run in the working copy and in a fresh
 clone, with identical numbers; the rest of the list was not rerun then.
 
     make test                              # build the six C programs, run the tests (seconds)
@@ -772,6 +799,7 @@ clone, with identical numbers; the rest of the list was not rerun then.
     python3 mirror_check.py                # the mirror symmetry of all-even ants, and the count they follow (8 minutes)
     python3 mirror_critical.py             # all-even rules with as many L's as R's, to 10^10 steps (6 minutes)
     python3 mirror_fours.py                # all-even rules whose runs are multiples of 4 (seconds)
+    python3 dilation_check.py              # those rules against the shorter rules they repeat (3 minutes)
     python3 census_by_s.py                 # the criterion table, from the stored census
     python3 by_parity.py                   # the tables by conserved parity, from stored results
     python3 analyze.py                     # census headline numbers, from the stored census
@@ -875,6 +903,15 @@ detail, and leads that were not re-checked, are in
   among its results and asks, as an open question, whether `RRRLL` settles to 22.24% of
   its time at home. Its own run of 6 × 10⁹ steps gives 22.241%; the run here of 10¹⁰
   steps gives 22.2421%.
+- Liam Welsh's TurmiteLean project,
+  [lcww1/turmite-lean](https://github.com/lcww1/turmite-lean): two notes with Lean
+  proofs, of 30 and 31 December, that start from the limit and the lead reported in
+  [`docs/mirror.md`](docs/mirror.md). The first proves that an all-even rule with every
+  letter repeated k times gives the same ant taking each loop k times, and decides for
+  which rules the crossing counts suggested there are conserved. The second proves the
+  exact number of colourings such ants show around home, 296 for `RRRRRRRRLLLL`. Both
+  are reported under [The mirror](#the-mirror). The first note and part of the second
+  were read; the Lean was not built.
 
 ## Licence
 

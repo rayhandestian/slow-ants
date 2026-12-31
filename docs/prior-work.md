@@ -156,6 +156,34 @@ Read directly:
   results on Langton's ant without a highway. It lists the count, credited to this
   repository and to Josh Miller, and the open question "Does the ant RRRLL settle to
   22.24% of its time at home?", with its own measurement of 22.241% over 6 × 10⁹ steps.
+- Liam Welsh's TurmiteLean project, <https://github.com/lcww1/turmite-lean> (commit
+  `57320f7`, 31 December 2026), two notes with Lean 4 proofs. Read: all of the first
+  note; of the second, the theorems, the tables and the account of what Lean checks. The
+  Lean was not built.
+  - *Exact lap repetition for generalised Langton's ants with even runs* (Draft 4, 30
+    December 2026; `studies/even-dilation`). If every run of a rule is even, the rule
+    with each letter repeated k times gives, from the empty grid, an ant that takes each
+    lap of the first rule's ant k times in succession through the same cells with the
+    same headings, and after matching returns every colour is k times as large. It also
+    covers some other starts, bounds how far the visit counts can differ between returns,
+    and proves a "phase theorem" on when crossing counts are conserved modulo 2k. That
+    last answers the lead at the end of "Where it stops" in [`mirror.md`](mirror.md),
+    which the note cites, as it cites the table of critical rules there. The note says
+    that an unpublished note of the same programme, of September 2026, already had the
+    repetition for the rules L²ᵏR²ᵏ, that this one extends it to every such rule, and
+    that it makes no claim of priority.
+  - *Exact local colour counts for even dilations of generalised Langton's ants* (Draft
+    2, 31 December 2026; `studies/corner-counts`). For `RRRRRRRRLLLL` the 296 colourings
+    around home that [`mirror.md`](mirror.md) reported out of 524 are all there will ever
+    be, and all occur within the first 29,680 steps. Exact counts likewise of 130 for
+    `RRRRLLLL` and 201 for `RRRRRRLLLLLL`; an upper bound of 284 for `RRRRLLLLLLLL`; and
+    a proof that the number grows in proportion to k.
+
+  Both notes say that AI models (Claude Code, Codex; Gemini as a reviewer) did the
+  mathematics, the Lean and the writing, and that Liam Welsh reviewed and approved them
+  for publication. The thread thanks this repository for the lead and for the puzzle of
+  the 296; both came from the instance that refereed [`mirror.md`](mirror.md).
+  [`mirror.md`](mirror.md) reports the notes and checks them in simulation.
 
 Named in the same discussion (<https://github.com/nasqret/langton/issues/1>) and not read
 here; the descriptions are their authors':
