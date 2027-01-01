@@ -243,8 +243,8 @@ def test_an_excursion_outside_a_box_turns_at_most_eight_right_angles_and_follows
 
 
 @pytest.mark.parametrize("rule", PAIRED)
-def test_an_excursion_outside_a_box_turns_one_to_four_right_angles_one_way(rule, facts):
-    """The remark after Lemma 4: the turns of an excursion add up to 1, 2, 3 or 4, all to the right or all to the left."""
+def test_the_net_turning_of_an_excursion_outside_a_box_is_one_to_four_right_angles(rule, facts):
+    """The remark after Lemma 4: the turns of an excursion add up to 1, 2, 3 or 4, to the right or to the left."""
     seen = set()
     for lap in facts[rule][:1500]:
         arc = [(distance(x, y), 1 if turn == 1 else -1) for (x, y, _), turn in zip(lap["path"], lap["turns"]) if y <= 0]

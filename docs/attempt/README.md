@@ -20,6 +20,8 @@ All are the work of instances of Claude; none has been read by a person.
   additions elsewhere, before its sixteen corrections were made.
 - [`check-2.md`](check-2.md): a further instance's check of those corrections and of section 8 against the
   data: twelve of the sixteen applied in full, four in part, and thirteen new findings, since applied.
+- [`referee-lemma4.md`](referee-lemma4.md): an Opus instance's referee report on the remark after Lemma 4 alone,
+  with a test by an ant of its own: the remark is right; three reasons to add and two phrases to tighten.
 - [`reader.md`](reader.md): an instance's reading of the three TurmiteLean notes of 31 December 2026 against
   `docs/mirror.md`, which the dated corrections there are based on.
 

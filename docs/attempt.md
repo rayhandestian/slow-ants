@@ -360,15 +360,27 @@ Lemma 8 (loop by loop) for nine rules, and Lemma 9 for every pair of rings at ev
 the runs in the table (worked out from the data file after the run: the lemma is younger than the
 predictions). The largest turning of an excursion met in those tests is 4, against the bound 8.
 
-(A remark of mine, made after the refereeing; nobody has checked the argument. The 8 of Lemma 4
-can be replaced by 4. In the closed curve of its proof the two joins always turn the way the curve does,
-so they give exactly 2 of its 4 right angles, and the stretch of the boundary, run so that Q is on
-the side the curve encloses, turns by −2, −1, 0 or 1 the same way; that leaves 1, 2, 3 or 4 for
-the excursion, with the sign of the curve. So an excursion never turns nothing, and never more
-than 4. Then θ = 4/(4 + δ) in Theorem 5, which is 0.923 for `RRRRLL`. Nothing in this note uses
-it. The statement is tested by `tests/test_turning.py` on the same loops, and in a run of mine that is not in a data file, 2 × 10⁶ steps of each of nine rules had
-2,145,187 excursions, every one of them turning 1, 2, 3 or 4 right angles one way; the long runs
-of `turning_check.py` satisfy A_r ≤ θ · A₍r₋₁₎ with the smaller θ at every checkpoint.)
+(A remark of mine, made after the refereeing of the note; an instance has since refereed it
+alone and found it right, [`attempt/referee-lemma4.md`](attempt/referee-lemma4.md), and the
+reasons in brackets are the ones it asked for. The 8 of Lemma 4 can be replaced by 4. Take the
+closed curve of its proof. Its two ends are midpoints of different sides [a side is only crossed
+one way, so an excursion cannot leave and come back through the same one], and it encloses a part
+of Q [what is left of the plane is connected, unbounded and not met by the curve]. The excursion
+meets the boundary at right angles from inside Q, so with the enclosed region kept on the left
+both joins are turns to the left: they give exactly 2 of the curve's 4 right angles. The stretch
+of the boundary, run the same way round, turns by −2, −1, 0 or 1, counted positive in the curve's
+own sense: its corners in order give +1, −1, −1, +1, and a stretch takes some that follow one
+another. That leaves 1, 2, 3 or 4 for the excursion, with the sign of the curve. So the net
+turning of an excursion is never 0 and never more than 4, though its single turns may go both
+ways. The referee adds that the value is fixed by where the two ends lie (2 if both are on one
+side of the box, 4 from one upright side to the other, and so on), and that 4 is attained. Then
+θ = 4/(4 + δ) in Theorem 5, which is 0.923 for `RRRRLL`. Nothing in this note uses it. The
+statement is tested by `tests/test_turning.py` on the same loops. In a run of mine that is not in
+a data file, 2 × 10⁶ steps of each of nine rules had 2,145,187 excursions, each with a net turning
+of 1, 2, 3 or 4 right angles, to the right or to the left; the referee's own ant counted 2,145,554
+for the same run, a difference of 367 that neither of us traced, and found none outside that
+range in 4.3 million excursions of seven rules and 2.8 million on boards of random letters. The
+long runs of `turning_check.py` satisfy A_r ≤ θ · A₍r₋₁₎ with the smaller θ at every checkpoint.)
 
 For the two rules with as many L's as R's the theorems say nothing and the ant wanders: 388,246
 cells after 10⁹ steps of `RRLL`. (Lemma 8 holds for them too, and gives only that the ant is
@@ -900,4 +912,6 @@ them the study that section 2 cites for the whole family.)
   good comparisons of the exact count with the sampler were quoted; one factor in a table was
   rounding noise; the short version said that the count in a box obeys the turning identity
   exactly. Those are corrected too. It did not check proofs. The remark after Lemma 4 is later
-  than both checks, and the text as it stands has not been read again.
+  than both checks; a further instance refereed that remark alone and found it right, with
+  three reasons to add and two phrases to tighten, which is done. The text as a whole has not
+  been read again.

@@ -1099,7 +1099,10 @@ detail, and leads that were not re-checked, are in
   [`docs/attempt.md`](docs/attempt.md) proves the same kind of statement by another
   argument for the rules in pairs with unequal numbers of L's and R's, most of which are
   not in that family, and says what is and is not new in it. Only the READMEs of the two
-  TurmiteLean studies were read; Miller's repository was not.
+  TurmiteLean studies were read; Miller's repository was not. (Later on 1 January 2027
+  the project's own checks of `studies/logarithmic`, the one for 167 rules, were run
+  here and passed, and I read the Lean statement of its theorem;
+  [`docs/prior-work.md`](docs/prior-work.md). `studies/delayed` was not built.)
 
 ## Licence
 
