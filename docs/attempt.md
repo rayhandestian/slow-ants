@@ -121,6 +121,11 @@ are 1 and the others 0. The next loop is the strand through e₀ on the new boar
 along a strand, so every side of it is 1, and the side where it comes down is a side of the line
 labelled 1 other than e₀: that is e_j. It changes both back to 0. ∎
 
+(Added on 1 January 2027. The first sentence, for the randomised ant of section 4, is Theorem 2 of
+TurmiteLean's *Paired exits and infinite means in the mirror redraw*, announced at 21:24 UTC on
+31 December, three quarters of an hour before this note was first pushed. Neither refers to the
+other. [`prior-work.md`](prior-work.md).)
+
 (The second sentence was known for one rule. TurmiteLean's "axis-zero theorem", in a report of
 22 October 2026 with a Lean proof, says of `LLRR` that at every return from the blank board each
 strand that meets the mirror line, other than the one through e₀, has label 0, and that the label
@@ -522,6 +527,18 @@ by others, and two by Opus.
   how far each loop is from reversible; so most loops are nearly reversible, and the limit is
   identified from that. It uses two published theorems on the
   random-cluster model, which the referee checked against their sources through extracts.
+- **By others, since** (TurmiteLean, 1 January 2027, after the rest of this note; see
+  [`prior-work.md`](prior-work.md)). *Any bias keeps the mirror ant near home* names the ring
+  argument of section 2 (Lemmas 3, 4 and 9 and Theorem 10) as its starting point, adds two
+  estimates for the randomness, and proves that the sampler on a board without an edge stays near
+  home for every ρ ≠ 1/2: with probability one its farthest distance after K loops lies between
+  two multiples of log K. By its own table that statement, and the turning of an arc under it, are
+  proved in Lean for the sampler. Theorem E stops at ρ = 2/3 and ρ = 1/3 for want of a bound of that
+  kind in between (the first note's "Missing Lemma 1", which asks for it in expectation, with a
+  bound on the lengths of loops). Whether theirs is enough to carry Theorem E to every ρ ≠ 1/2,
+  the 2/3 of `RRRRLL` included, I have not worked out. Four more of their notes are about the
+  lengths of the sampler's loops, its locked cells, and whether its board is ever wholly free
+  again. I have read the statements and not the proofs.
   `RRRRLL` has ρ = 2/3 exactly and is not covered; nor is the sampler with a wall.
 
 So for ρ > 2/3 the right-hand side of the guess is now on firm ground: the sampler from the blank
@@ -862,7 +879,11 @@ them the study that section 2 cites for the whole family.)
 ## 10. What was not done, and how far to trust this
 
 - No person has read any of it, and no proof assistant has checked any proof. Every proof here was
-  written by an instance of Claude and read by one or two others.
+  written by an instance of Claude and read by one or two others. (Added later on 1 January 2027:
+  the turning of an arc and the ring argument of section 2 have since been taken up by TurmiteLean
+  for the randomised ant, and by their account proved in Lean there. That is the idea checked by
+  other hands in another setting. It is not a check of the proofs in this note, which are about
+  the ant itself.)
 - I checked line by line, and rewrote: Proposition 1 and its corollary, Lemmas 3, 4, 8 and 9,
   Theorems 5 and 10 and their corollaries, Proposition 11 and Theorem 12. I did not check line by
   line: the count on the whole plane (the first note's Lemma 7 and Theorem C), the sampler

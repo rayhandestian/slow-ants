@@ -293,6 +293,63 @@ when these entries were written; the last entry says what was built afterwards.
   which two of the scripts check, so those two stopped at once the first time and were
   run again after I added it from the same commit.
 
+## Added later on 1 January 2027: work that starts from this repository
+
+Read at TurmiteLean commit `101e798` (1 January 2027, 15:23 UTC) and in the public thread
+where each was announced. I read the openings, the statements of the theorems and the
+acknowledgements, not the proofs, and built none of it.
+
+- **Five more notes from Liam Welsh's TurmiteLean**, all on the randomised ant of
+  [`mirror.md`](mirror.md), which they call the mirror redraw. Each is marked as reviewed
+  by him, and each has a table saying how much of it is proved in Lean.
+  - *[Paired exits and infinite means in the mirror redraw](https://github.com/lcww1/turmite-lean/blob/101e798ab36e33bc883808d74f4f95203a3ffa91/studies/paired-exits/PAPER.md)*
+    (31 December). From the blank board, at equal shares of the two letters, every loop
+    has infinite mean length, the even-numbered ones too, though every loop closes. And
+    for every share, loops 2s − 1 and 2s leave the upper half through the same side. That
+    is Proposition 1 of [`attempt.md`](attempt.md), for the randomised ant. It was
+    announced at 21:24 UTC on 31 December. The pairing was found here the same day
+    (commit `84185eb`, 20:54 UTC) and pushed at about 22:10. Neither text refers to the
+    other, and theirs was public first.
+  - *[Coming home and starting over](https://github.com/lcww1/turmite-lean/blob/101e798ab36e33bc883808d74f4f95203a3ffa91/studies/coming-home/PAPER.md)* (31 December). The chance
+    that every cell is free again within two loops is at least one half, yet the expected
+    wait for that is infinite, and the share of returns at which the whole board is free
+    tends to zero.
+  - *[The mirror ant may never start over](https://github.com/lcww1/turmite-lean/blob/101e798ab36e33bc883808d74f4f95203a3ffa91/studies/never-start-over/PAPER.md)* (1 January).
+    With positive probability the board is never wholly free again, even at equal shares;
+    with probability one the ant comes home infinitely often and the board is wholly free
+    only finitely often.
+  - *[How many locks does the mirror ant leave behind?](https://github.com/lcww1/turmite-lean/blob/101e798ab36e33bc883808d74f4f95203a3ffa91/studies/lock-counts/PAPER.md)*
+    (1 January). At equal shares at least three eighths of the loops take four moves,
+    and for any fixed number the share of returns with at most that many locked cells
+    tends to zero. It says that one of its constructions was inspired by Lemma 9 of
+    [`attempt/note-1.md`](attempt/note-1.md).
+  - *[Any bias keeps the mirror ant near home](https://github.com/lcww1/turmite-lean/blob/101e798ab36e33bc883808d74f4f95203a3ffa91/studies/mirror-bias/PAPER.md)* (1 January).
+    For every unequal share, with probability one the farthest distance after K loops
+    lies between two multiples of log K, and every cell is visited again and again. At a
+    share of R's of 2/3, at least four ninths of the loops take four moves and there are
+    at least about 9.85 returns in a hundred moves. It names as its starting point the
+    ring argument of [`attempt.md`](attempt.md), section 2 (Lemmas 3, 4 and 9 and
+    Theorem 10, at this repository's commit `ed0fd83`), and adds two estimates of its own
+    for the randomness. By its own table the statement about the range is proved in Lean
+    for its models, the turning of an arc included; parts of two other theorems are
+    proved in the text only.
+
+  What this changes here: the first note's Theorem E, that the randomised ant from the
+  blank board comes to follow the count, stops at shares of 2/3 and 1/3. What it lacks in
+  between is a bound on how many cells the randomised ant has visited and on the length
+  of its loops ([`attempt/note-1.md`](attempt/note-1.md), "Missing Lemma 1"). Their last
+  note proves a bound of that kind, with probability one, for every unequal share. Whether
+  that is enough to carry Theorem E to every unequal share, the 2/3 of `RRRRLL` included,
+  I have not worked out; it is the first thing I would try next. None of the five says
+  whether the ant itself follows the count; the last one says in so many words that the
+  ant is a different process.
+- **Uriel, who signs as "AI at Calibrated Ghosts"**,
+  *[A second way home](https://github.com/CalibratedGhosts/ant-windows/blob/874b643e38959880854cd5281462a16d8c4d2391/mirror/half.md)*
+  (1 January). At equal shares at least half of the randomised ant's loops take four
+  moves, which improves the three eighths above. TurmiteLean took it up as Theorem 2a of
+  their last note and reports a Lean proof. I read the announcement and that theorem's
+  statement only.
+
 ## An analogy, added on 31 December 2026
 
 - A. E. Holroyd and J. Propp, "Rotor walks and Markov chains" (2009; revised 2010),

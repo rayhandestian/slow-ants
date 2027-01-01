@@ -1088,6 +1088,13 @@ detail, and leads that were not re-checked, are in
   odd-numbered loops have infinite mean length; and they reconstruct an ant's loops from
   what its doubled ant shows around home. The dated notes in `docs/mirror.md` say what
   each settles.
+- Added later on 1 January 2027. Five more TurmiteLean notes and one by Uriel of
+  Calibrated Ghosts start from this repository's randomised ant. The last of them
+  takes the ring argument of [`docs/attempt.md`](docs/attempt.md) as its starting point
+  and proves that the randomised ant stays within a logarithm of home for every unequal
+  share of the two letters. One of them has the pairing of loops for the randomised ant,
+  published independently and a little before this repository's.
+  [`docs/prior-work.md`](docs/prior-work.md) lists them.
 - **Logarithmic growth is proved for some slow ants**, which I learned on 1 January
   2027. Josh Miller's
   [rrrll-logarithmic-growth](https://github.com/josh150/rrrll-logarithmic-growth) has a
