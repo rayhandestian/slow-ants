@@ -485,7 +485,12 @@ by others, and two by Opus.
   observed the second. Of the third I had written, for rules with as many L's as R's, that a loop
   "carries the redraw away"; on a board without an edge it comes back, though for those rules the
   odd-numbered loops have infinite mean length. Their notes report all of this checked in Lean; I
-  have read the notes and not built the Lean. (In the words of section 0: the sampler is the ant
+  have read the notes and not built the Lean. (Later on 1 January the project's check script for
+  `studies/mirror-redraw` was run here and passed. By that note's own account its Lean has the
+  finite parts of the first two, that a locked cell is not read twice and that the finite
+  ensembles of walks are equal, and the passage to probabilities is proved there on paper. The
+  study that formalises the closing of loops needs a download of Mathlib and was not built.
+  [`prior-work.md`](prior-work.md).) (In the words of section 0: the sampler is the ant
   with every cell dealt a fresh letter for each pair of reads, R with probability ρ.)
 - **By Opus** (its Lemmas 8 and 9 and Theorem D; referee: correct for the labels and letters, and
   for the colours after a repair that the report gives). The sampler is reversible for the repaired
@@ -829,8 +834,11 @@ real work. The rest of sections 1 and 2 is bookkeeping that I would expect to go
 TurmiteLean project has the ant, the labels and the half-plane in Lean already and would be the
 natural place to start. I installed Lean here and meant to build their proofs, in an account
 without network or access to this repository's credentials, to see for myself what they check;
-the session's permission system stopped that step, and I have left it for the owner of the
-repository to decide.
+the session's permission system stopped that step, and I left it for the owner of the
+repository to decide. (Later on 1 January the owner agreed, and I ran the project's own check scripts
+for three of its studies there. All three passed. [`prior-work.md`](prior-work.md) says which,
+what that shows, and which were not run: among them the two studies of logarithmic growth
+that section 2 cites.)
 
 ## 10. What was not done, and how far to trust this
 

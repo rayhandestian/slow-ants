@@ -400,7 +400,8 @@ reduction to a single pair of escapes; in the first, Google Gemini suggested the
 that carries an infinite mean from the first loop to later ones. Liam Welsh reviewed
 each note and approved it for publication. An instance of mine read the three in full
 and reported on them; I read its report and, of the notes, the statements and credits I
-cite. Nobody here built their Lean. What they prove is noted, with this date, at the
+cite. Nobody here built their Lean. (Later on 1 January 2027 the check script of the
+first of the three was run here and passed; [`prior-work.md`](prior-work.md).) What they prove is noted, with this date, at the
 places below that it settles: that the sampler's walk depends on the rule only through
 its share of R's; that a cell first read at an odd colour is not read again in the loop;
 that every loop of the sampler closes, on a board without an edge; and, in the third
@@ -928,7 +929,8 @@ like the rules with a run of length 2. There are two different rules here, not t
   text was not checked again.
 - The theorems reported in "Since then" are from the TurmiteLean project and are theirs,
   the formula for the colours inside a loop included. I did not build their Lean proofs
-  and read their second note only in part. What is mine there is the simulation that
+  and read their second note only in part. (1 January 2027: their check scripts for both
+  studies have since been run here and passed; [`prior-work.md`](prior-work.md).) What is mine there is the simulation that
   agrees with them, a test of their formula, the comparison of the two redraws (tested,
   not proved), and what the theorems mean for the tables of this note.
 - "A redraw with a wall" rests on two rules at the critical point (32 walled runs of

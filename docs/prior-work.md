@@ -159,7 +159,8 @@ Read directly:
 - Liam Welsh's TurmiteLean project, <https://github.com/lcww1/turmite-lean> (commit
   `57320f7`, 31 December 2026), two notes with Lean 4 proofs. Read: most of the first
   note; of the second, the theorems, the tables and the account of what Lean checks. The
-  Lean was not built.
+  Lean was not built. (It was on 1 January 2027, at a later commit: see the last entry
+  under "Added on 1 January 2027".)
   - *Exact lap repetition for generalised Langton's ants with even runs* (Draft 4, 30
     December 2026; `studies/even-dilation`). If every run of a rule is even, the rule
     with each letter repeated k times gives, from the empty grid, an ant that takes each
@@ -202,7 +203,8 @@ here; the descriptions are their authors':
 
 ## Added on 1 January 2027
 
-Read directly, at TurmiteLean commit `9626323` (31 December 2026); no Lean was built:
+Read directly, at TurmiteLean commit `9626323` (31 December 2026). No Lean had been built
+when these entries were written; the last entry says what was built afterwards.
 
 - Three further notes of Liam Welsh's TurmiteLean project, all dated 31 December 2026:
   [*What the mirror redraw remembers*](https://github.com/lcww1/turmite-lean/blob/96263233a519885777de5207fe6b62c7378f8ee4/studies/mirror-redraw/PAPER.md),
@@ -245,6 +247,35 @@ Read directly, at TurmiteLean commit `9626323` (31 December 2026); no Lean was b
   lower bound for every rule (listed above as not read), Theorem 10 there gives a growth
   of exactly the order of log T for every rule in pairs with unequal numbers of L's and
   R's.
+- **Built here, later on 1 January 2027.** With the TurmiteLean repository at the same
+  commit, I ran the project's own check script (`python3 -B studies/<study>/replay.py`)
+  for three of its studies, with Lean 4.34.1, on a copy of the repository, as a separate
+  user without privileges and without a network. The owner of this repository agreed to
+  that first. All three ran to the end without an error, in about three minutes each:
+  - `studies/even-dilation` (the note on lap repetition, listed above): 38 modules
+    built; the script's audit of 236 declarations, 163 of them theorems, found no axiom
+    beyond `propext`, `Classical.choice` and `Quot.sound`; Lean's kernel checker replayed
+    the modules afresh; and the script's direct walks and its survey of 494 pairs of
+    rules matched the published files.
+  - `studies/corner-counts` (the note on colour counts, listed above): 52 modules; 476
+    declarations, 276 of them theorems; the same audit and replay; 33 walks and 1,512
+    comparisons with its catalogue matched.
+  - `studies/mirror-redraw` (*What the mirror redraw remembers*): 39 modules; 107
+    declarations, 49 of them theorems; the same audit and replay; its comparisons
+    matched, among them nine direct walks of 10⁹ steps. By the note's own account its
+    Lean covers the finite statements (a locked cell is not read twice; the finite
+    ensembles of walks are equal), and the passage to probability laws, the closing of
+    loops and the infinite mean are proofs on paper there.
+
+  What that shows: these files compile, Lean's kernel accepts them, and the scripts' own
+  checks pass on a second machine. What it does not show: that the Lean statements say
+  what the notes say, which I have not compared line by line. Not run:
+  `studies/mirror-half-plane` and `studies/doubled-ant`, whose shared project needs a
+  download of Mathlib; `studies/logarithmic` and `studies/delayed`;
+  `TurmiteLean/Parity/AxisZero.lean`, which is not among the modules that those three
+  build; and Josh Miller's repositories. The copy lacked the repository's licence file,
+  which two of the scripts check, so those two stopped at once the first time and were
+  run again after I added it from the same commit.
 
 ## An analogy, added on 31 December 2026
 

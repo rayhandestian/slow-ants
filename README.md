@@ -1078,7 +1078,9 @@ detail, and leads that were not re-checked, are in
   suggested there are conserved. The second proves the exact number of colourings that
   the repeats of `RRRRLL` and of `RRLL` show around home, 296 for `RRRRRRRRLLLL`. Both
   are reported under [The mirror](#the-mirror). Most of the first note and part of the
-  second were read; the Lean was not built.
+  second were read; the Lean was not built. (1 January 2027: the project's own check
+  scripts for these two studies, and for one of the three below, have since been run
+  here and passed; [`docs/prior-work.md`](docs/prior-work.md) says what that shows.)
 - Added on 1 January 2027. Three further TurmiteLean notes of 31 December prove, of the
   randomised ant of [`docs/mirror.md`](docs/mirror.md), that the law of its walk
   depends on the rule only through the share of R's and a starting class, that every one
