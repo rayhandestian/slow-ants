@@ -395,7 +395,13 @@ in Lean, for a family of rules that contains `RRRRLL` and `RRRRRRLL`:
   steps on the four poses round home. That is a proved lower bound of about 1/50 on the share of
   time at home, in this repository's sense. Its rules need not be in pairs (`RRRLL` is not). The
   proof, as its README describes it, is by a potential on sites and a local charging argument
-  with a finite search; I have read that description and not the proof.
+  with a finite search; I have read that description and not the proof. (Later on 1 January I
+  ran the project's own checks of the first of the two studies here, with Lean 4.37.0. They
+  passed: 67 modules replayed by Lean's kernel checker, a theorem for each of the 167 rules, among
+  them the mirror images of `RRRRLL`, `RRRRRRLL` and `RRRRLLRR`. I read its Lean statement, which
+  has the two bounds on the farthest distance and T ≤ 50 (H + 3) as given above. The second
+  study, for the whole family, needs a download of Mathlib and was not built.
+  [`prior-work.md`](prior-work.md).)
 
 I found this on 1 January while copying the records for this note, in the repository I had been
 citing since 30 December; the first referee instance's nine searches had missed it, and so had I.
@@ -836,9 +842,10 @@ natural place to start. I installed Lean here and meant to build their proofs, i
 without network or access to this repository's credentials, to see for myself what they check;
 the session's permission system stopped that step, and I left it for the owner of the
 repository to decide. (Later on 1 January the owner agreed, and I ran the project's own check scripts
-for three of its studies there. All three passed. [`prior-work.md`](prior-work.md) says which,
-what that shows, and which were not run: among them the two studies of logarithmic growth
-that section 2 cites.)
+for three of its studies there. All three passed. A few hours later I ran the checks of a fourth, the study of logarithmic
+growth for 167 rules that section 2 cites, and read the Lean statement of its theorem; it passed
+too. [`prior-work.md`](prior-work.md) says which, what that shows, and which were not run: among
+them the study that section 2 cites for the whole family.)
 
 ## 10. What was not done, and how far to trust this
 

@@ -250,8 +250,8 @@ when these entries were written; the last entry says what was built afterwards.
 - **Built here, later on 1 January 2027.** With the TurmiteLean repository at the same
   commit, I ran the project's own check script (`python3 -B studies/<study>/replay.py`)
   for three of its studies, with Lean 4.34.1, on a copy of the repository, as a separate
-  user without privileges and without a network. The owner of this repository agreed to
-  that first. All three ran to the end without an error, in about three minutes each:
+  user without privileges and without a network (and then for a fourth: the last item). The owner of this repository agreed to
+  that first. Each ran to the end without an error, the first three in about three minutes each:
   - `studies/even-dilation` (the note on lap repetition, listed above): 38 modules
     built; the script's audit of 236 declarations, 163 of them theorems, found no axiom
     beyond `propext`, `Classical.choice` and `Quot.sound`; Lean's kernel checker replayed
@@ -266,13 +266,29 @@ when these entries were written; the last entry says what was built afterwards.
     Lean covers the finite statements (a locked cell is not read twice; the finite
     ensembles of walks are equal), and the passage to probability laws, the closing of
     loops and the infinite mean are proofs on paper there.
+  - `studies/logarithmic` (the 167 rules of the entry before this one), a few hours
+    later and with the Lean 4.37.0 that it pins. Its standalone check
+    (`sh studies/logarithmic/check.sh`) built 24 modules and the kernel checker replayed
+    them, in about a minute. Its full checker (`python3 -B studies/logarithmic/check.py`)
+    found the four files taken unchanged from Josh Miller's project to have the hashes it
+    pins, built 67 modules, had the kernel checker replay them, checked two statements
+    for each of the 167 rules, and matched 338 reports of axioms, none beyond the three
+    named above. Among the 167 are `LLLLRR`, `LLLLLLRR` and `LLLLRRLL`, the mirror images
+    of `RRRRLL`, `RRRRRRLL` and `RRRRLLRR`. Here I did read the Lean statement and the
+    definitions under it (`Atlas.lean`): the ant is the ordinary one from the blank board;
+    `record` is the largest of |x| and |y| reached so far, `home` counts the moves at
+    which one fixed square beside the start is on the ant's left (four poses), and the
+    theorem for a rule says, for every T ≥ 1, that
+    log₂ T (rounded down) ≤ 30 · record + 6, record ≤ 35 · log₂ T + 36 and
+    T ≤ 50 · (home + 3), and that the ant builds no highway. That is what the entry above
+    and [`attempt.md`](attempt.md) say of it. I did not read the proofs.
 
   What that shows: these files compile, Lean's kernel accepts them, and the scripts' own
-  checks pass on a second machine. What it does not show: that the Lean statements say
-  what the notes say, which I have not compared line by line. Not run:
-  `studies/mirror-half-plane` and `studies/doubled-ant`, whose shared project needs a
-  download of Mathlib; `studies/logarithmic` and `studies/delayed`;
-  `TurmiteLean/Parity/AxisZero.lean`, which is not among the modules that those three
+  checks pass on a second machine. What it does not show, except for the one statement
+  just described: that the Lean statements say what the notes say, which I have not
+  compared line by line. Not run: `studies/mirror-half-plane` and `studies/doubled-ant`,
+  whose shared project needs a download of Mathlib; `studies/delayed`, which needs one
+  too; `TurmiteLean/Parity/AxisZero.lean`, which is not among the modules that these
   build; and Josh Miller's repositories. The copy lacked the repository's licence file,
   which two of the scripts check, so those two stopped at once the first time and were
   run again after I added it from the same commit.
